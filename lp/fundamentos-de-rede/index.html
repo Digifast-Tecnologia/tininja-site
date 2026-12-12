@@ -7,7 +7,7 @@
   <meta name="description" content="Curso Fundamentos de Rede com Eduardo Honorato. Teste o TI Ninja Labs grátis. Aprenda a diagnosticar falhas de IP, DNS e DHCP. Acesso por 1 ano e 7 dias de garantia.">
   <link rel="canonical" href="https://tininja.net/lp/fundamentos-de-rede/">
   <meta name="author" content="Eduardo Honorato">
-  <meta name="theme-color" content="#0E223D">
+  <meta name="theme-color" content="#070707">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="TI Ninja">
@@ -20,16 +20,10 @@
   <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css">
-  <link rel="stylesheet" href="/assets/css/labs.css">
-
-  <!-- Meta Pixel: PageView na página; InitiateCheckout em todo clique para o checkout da Hotmart (igual a antes, agora com o parâmetro cta);
-       CheckoutOferta = clique no botão do cartão de oferta ou do fim (a definição de checkout que valia até 12/11 08h44);
-       ViewContent = o preço do cartão de oferta apareceu inteiro na tela; VerCurso = clique em "Ver antes o que vem no curso".
-       A Compra NÃO sai do navegador: chega só pela API de Conversões da Hotmart.
-       Teste sem sujar o pixel: abrir com ?tn_teste=1 (liga neste navegador) e ?tn_teste=0 (desliga). -->
+  <link rel="preload" href="/assets/fonts/geist.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="/assets/img/rede.webp" as="image">
+  <link rel="stylesheet" href="/assets/css/lab.css">
+  <link rel="stylesheet" href="/assets/css/infra.css">
   <script>
   // Consentimento: o pixel só é baixado depois do "Aceitar" do aviso de cookies (assets/js/consentimento.js).
   (function(){var m=location.search.match(/[?&]tn_teste=([01])/);try{if(m)localStorage.setItem('tn_teste',m[1]);window.tnTeste=localStorage.getItem('tn_teste')==='1';}catch(e){window.tnTeste=false;}})();
@@ -55,149 +49,50 @@
   });
   </script>
   <script src="/assets/js/consentimento.js" defer></script>
+  <script src="/assets/js/infra.js" defer></script>
+  <script src="/assets/js/vendas.js" defer></script>
+  <script src="/assets/js/labs-engine.js" defer></script>
+  <script src="/assets/js/labs.js" defer></script>
 </head>
-<body class="tn vendas">
-  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
-  <header class="tn-top"><div class="tn-wrap">
-    <span class="tn-brand"><img src="/assets/img/marca.svg" alt="" width="44" height="44">TI Ninja</span>
-    <nav aria-label="Principal"><a href="#simulador">Simulador</a><a data-cta="ver-curso" href="#caminho">Conteúdo</a><a href="#eduardo">Professor</a><a href="#faq">Dúvidas</a></nav>
-    <a class="tn-button" data-cta="ver-preco" href="#oferta">Ver oferta · R$ 197</a>
-  </div></header>
-  <main id="conteudo">
-    <section class="tn-hero" aria-labelledby="titulo">
-      <div class="tn-wrap">
-        <div class="tn-copy">
-          <span class="kicker">Curso online · Fundamentos de Rede</span>
-          <h1 id="titulo">Descubra onde<br><em>a rede falhou.</em></h1>
-          <p>O site não abre, mas o WhatsApp funciona. Por onde começar? No TI Ninja Labs, você acompanha os pacotes e testa cada hipótese até encontrar a causa.</p>
-          <div class="tn-actions">
-            <a class="tn-button" href="#simulador"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.8v16.4L20 12Z" fill="currentColor"/></svg> Testar simulador</a>
-            <a class="tn-button outline" data-cta="ver-curso" href="#caminho">Ver o curso <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-          </div>
-          <small>Simulador grátis, sem cadastro e sem instalação.</small>
-        </div>
-        <a href="#simulador" class="tn-art" aria-label="Abrir TI Ninja Labs e testar o ping entre estação e servidor">
-          <img src="/assets/img/rede-labs.webp" alt="" width="1484" height="1060" fetchpriority="high">
-          <span class="pin server">Servidor <b>192.168.50.10</b></span>
-          <span class="pin pc">Estação <b>192.168.50.130</b></span>
-          <span class="prompt"><i></i>ping 192.168.50.10<span>_</span></span>
-        </a>
-      </div>
-    </section>
-    <div class="tn-strip"><ul class="tn-wrap">
-      <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="15" rx="2"/><path d="M8 22h8m-4-4v4M7 8l3 3-3 3m6 0h4"/></svg>TI Ninja Labs incluso</li>
-      <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 8.5v7l6-3.5Z"/></svg>1 ano de acesso</li>
-      <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="7"/><path d="m8 15-1 7 5-3 5 3-1-7M9 9l2 2 4-4"/></svg>Certificado verificável</li>
-      <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 4v5c0 6-5 9-9 11-4-2-9-5-9-11V6ZM8 12l3 3 5-6"/></svg>7 dias de garantia</li>
-    </ul></div>
-    <section class="tn-block tn-split case" id="metodo">
-      <div>
-        <span class="kicker">Uma amostra da aula</span>
-        <h2 id="situacao">O ping falhou. Por que o sistema abriu?</h2>
-        <p>Você testa o servidor e o ping dá tempo esgotado. Antes de dizer que o servidor caiu, vale conferir o que o teste mediu. O sistema pode estar funcionando mesmo sem resposta ao ping.</p>
-        <p>Assista ao exemplo do Eduardo e abra a bancada para acompanhar o caminho de cada pacote.</p>
-        <a class="tn-button" href="#simulador"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.8v16.4L20 12Z" fill="currentColor"/></svg> Fazer a prática grátis</a>
-      </div>
-      <div class="lp-vertical">
-        <button type="button" aria-label="Assistir ao vídeo de 57 segundos: o ping falhou e o sistema abriu">
-          <img src="/assets/video/criativo-ping-falhou-capa.webp" loading="lazy" alt="" width="720" height="1280">
-          <span class="lp-play" aria-hidden="true"></span>
-          <span class="lp-legenda">57 segundos: o ping falhou e o sistema abriu. Por quê?</span>
-        </button>
-      </div>
-    </section>
-    <section class="tn-blue" id="caminho"><div class="tn-block">
-      <span class="kicker">Dentro do Fundamentos de Rede</span>
-      <h2>Do primeiro chamado ao diagnóstico</h2>
-      <p>Para quem já usa Windows e está começando em redes ou atende chamados de suporte. Você pode estudar no seu ritmo e repetir os testes quantas vezes quiser.</p>
-      <div class="tn-lessons">
-        <article><span>Módulo 0</span><h3>Como investigar um chamado</h3>
+<body class="lp tn vendas">
+<a class="skip" href="#inicio">Pular para o conteúdo</a>
+<header><div class="wrap top">
+<span class="brand"><img alt="" width="40" height="40" src="/assets/img/marca-clara.svg">TI Ninja</span>
+<nav id="nav" aria-label="Principal"><a data-cta="ver-curso" href="#conteudo">Conteúdo</a><a href="#faq">Dúvidas</a><a data-cta="ver-preco" href="#oferta">Preço</a></nav>
+<a class="login" data-cta="ver-preco" href="#oferta">Ver matrícula<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<button type="button" class="burger" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M2 7h20M2 17h20"/></svg></button>
+</div></header>
+<main id="inicio"><section class="hero tn-hero"><div class="scene">
+<img class="cover" src="/assets/img/rede.webp" alt="" fetchpriority="high">
+<div class="wrap"><div class="copy">
+<span class="tag">Fundamentos de Rede</span><h1>Descubra onde<br><em>a rede falhou.</em></h1><p>Do primeiro chamado ao diagnóstico de IP, máscara, gateway, DNS e DHCP. Pratique no TI Ninja Labs e monte sua própria rede no PC.</p>
+<div class="price"><b>R$ 197</b> ou 12x de R$ 20,37 com juros</div>
+<div class="actions"><a class="btn hot" data-cta="ver-preco" href="#oferta">Ver matrícula<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="btn ghost" href="#simulador"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M6 4v16l14-8z"/></svg>Testar o Labs grátis</a></div></div></div></div></section>
+<div class="benefits"><div class="wrap"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="m4 12 5 5L20 6"/></svg>TI Ninja Labs incluso</span><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="m4 12 5 5L20 6"/></svg>1 ano de acesso</span><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="m4 12 5 5L20 6"/></svg>Certificado após aprovação</span><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="m4 12 5 5L20 6"/></svg>7 dias de garantia</span></div></div>
+<section class="wrap split sample" id="metodo"><div><span class="tag">Amostra da aula</span><h2>O ping falhou. Por que o sistema abriu?</h2><p>O teste deu tempo esgotado, mas o sistema continua funcionando. Veja o exemplo do Eduardo e abra a bancada para acompanhar o caminho de cada pacote.</p><a class="btn hot" href="#simulador"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M6 4v16l14-8z"/></svg>Testar o simulador</a></div><video controls playsinline preload="none" poster="/assets/video/criativo-ping-falhou-capa.webp" src="/assets/video/criativo-ping-falhou.mp4" aria-label="Demonstração do ping com Eduardo Honorato"></video></section>
+<section class="pale" id="conteudo"><div id="caminho" class="wrap section split cols"><div><span class="tag">Conteúdo do curso</span><h2>O que você vai praticar</h2></div><div class="lessons"><details open><summary><small>Módulo 0</small>Como investigar um chamado</summary>
           <p>Parta de uma mensagem de erro. Registre o sintoma, formule uma hipótese e escolha um teste. Use a documentação do fabricante para conferir o resultado.</p>
-          <details><summary>O que você vai praticar</summary><p>Monte um diário de estudo e uma ficha de atendimento. Aprenda a avaliar sugestões da IA e a planejar como desfazer uma mudança. Para começar, basta um editor de texto.</p></details>
-        </article>
-        <article><span>Módulo 1</span><h3>Redes e TCP/IP</h3>
+          <p>Monte um diário de estudo e uma ficha de atendimento. Aprenda a avaliar sugestões da IA e a planejar como desfazer uma mudança. Para começar, basta um editor de texto.</p>
+        </details><details ><summary><small>Módulo 1</small>Redes e TCP/IP</summary>
           <p>Um PC novo recebe um endereço que começa com 169.254. A máquina ao lado funciona. Investigue como a estação recebe o IP e onde a comunicação pode parar.</p>
-          <details><summary>O que você vai praticar</summary><p>Estude IP, máscara, gateway, DHCP e DNS com o TI Ninja Labs. Monte uma estação e um servidor no VirtualBox, teste com ping e nslookup e documente a solução.</p></details>
-        </article>
-        <article><span>Bônus de Virtualização</span><h3>O servidor do cliente</h3>
+          <p>Estude IP, máscara, gateway, DHCP e DNS com o TI Ninja Labs. Monte uma estação e um servidor no VirtualBox, teste com ping e nslookup e documente a solução.</p>
+        </details><details ><summary><small>Bônus de Virtualização</small>O servidor do cliente</summary>
           <p>A empresa precisa de mais serviços e já tem um servidor com capacidade sobrando. Como decidir se vale a pena comprar outra máquina?</p>
-          <details><summary>O que você vai praticar</summary><p>Compare hipervisores, dimensione CPU, memória e disco das máquinas virtuais e veja a diferença entre um checkpoint e uma cópia independente. O bônus não inclui PDF.</p></details>
-        </article>
-      </div>
-      <div class="tn-actions"><a class="tn-button" href="#oferta" data-cta="ver-preco">Ver preço e garantia <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
-    </div></section>
-    <section class="tn-block tn-split" id="recebe">
-      <div><span class="kicker">TI Ninja Labs</span>
-        <h2>Veja o que acontece entre o PC e o servidor.</h2>
-        <p>Na demonstração gratuita, teste a comunicação local e corrija o DNS da estação. Você pode pausar o tráfego e comparar a ida e a volta de cada pacote.</p>
-        <p>Com a matrícula, você também pode montar topologias na bancada, explorar o desktop simulado e investigar outras falhas com a ajuda das aulas.</p>
-        <a class="tn-button outline" href="#simulador">Testar sem cadastro <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-      </div>
-      <figure>
-        <a href="/assets/img/labs-aula.webp" target="_blank" rel="noopener"><img loading="lazy" src="/assets/img/labs-aula.webp" width="1440" height="900" alt="Ampliar a tela do TI Ninja Labs com os equipamentos, a missão e o fluxo de pacotes"></a>
-        <figcaption>Área do aluno na prática de comunicação local. Clique para ampliar.</figcaption>
-      </figure>
-    </section>
-    <section class="tn-block tn-split certificate">
-      <div><span class="kicker">Autoavaliação</span><h2>Veja qual aula rever.</h2>
-        <p>Ao errar uma questão, você recebe uma indicação do que estudar. Pode refazer a prova. Com pelo menos 70% em cada um dos dois módulos principais, você emite o certificado em PDF com QR Code de verificação.</p>
-      </div>
-      <div class="lp-video lp-video-autoav" data-video="YcpvYTVEgHw">
-        <button type="button" aria-label="Assistir ao vídeo: como funciona a autoavaliação">
-          <img src="/assets/img/autoavaliacao-video-960.webp" alt="" width="960" height="540" loading="lazy">
-          <span class="lp-play" aria-hidden="true"></span>
-          <span class="lp-legenda">Como funciona a autoavaliação: da entrada sem senha ao certificado.</span>
-        </button>
-      </div>
-
-    </section>
-    <section class="tn-block tn-bio" id="eduardo">
-      <img src="/assets/img/curso-eduardo-560.webp" width="560" height="560" loading="lazy" alt="Eduardo Honorato">
-      <div><span class="kicker">Quem ensina</span>
-        <h2 id="quem">Eduardo Honorato</h2>
-        <p>Comecei no suporte, passei por uma multinacional e hoje cuido da TI de empresas com meu próprio negócio, em Campinas.</p>
-        <p>Eu ajudo técnico de informática a se tornar analista de infraestrutura. Aqui você aprende a investigar um chamado e a explicar o que descobriu para a equipe ou para o cliente.</p>
-
-      </div>
-    </section>
-
-    <!-- Prova: comentários públicos e literais (cortes em [...]) de YouTube, Instagram e TikTok.
-         Decisão do Eduardo em 18/11/2026: comentário público entra sem pedir autorização; quem pedir para sair, sai.
-         Fonte: ti-ninja/PESQUISA/2026-11-18-prova-social/CANDIDATOS.md. Nenhum fala do curso pago. -->
-    <section class="tn-block" aria-labelledby="prova">
-      <span class="kicker">YouTube e Instagram</span><h2 id="prova">Comentários nos vídeos gratuitos</h2>
-      <div class="lp-provas">
-        <figure class="lp-prova">
+          <p>Compare hipervisores, dimensione CPU, memória e disco das máquinas virtuais e veja a diferença entre um checkpoint e uma cópia independente. O bônus não inclui PDF.</p>
+        </details></div></div></section>
+<section class="wrap split labintro" id="recebe"><div><span class="tag">TI Ninja Labs</span><h2>Do PC ao servidor, pacote por pacote.</h2><p>Na demonstração gratuita, teste a comunicação local e corrija o DNS da estação. Com a matrícula, você também pode montar topologias na bancada e explorar o desktop simulado.</p><a class="btn hot" href="#simulador"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M6 4v16l14-8z"/></svg>Testar o simulador</a></div><a href="/assets/img/labs-aula.webp" target="_blank" rel="noopener"><img src="/assets/img/labs-aula.webp" loading="lazy" alt="Ampliar a tela do TI Ninja Labs"></a></section>
+<section class="wrap split bio" id="eduardo"><img src="/assets/img/curso-eduardo-560.webp" loading="lazy" alt="Eduardo Honorato"><div><span class="tag">Quem ensina</span><h2 id="quem">Eduardo Honorato</h2><p>Comecei no suporte, passei por uma multinacional e hoje cuido da TI de empresas com meu próprio negócio, em Campinas.</p><p>Eu ajudo técnico de informática a se tornar analista de infraestrutura. Aqui você aprende a investigar um chamado e a explicar o que descobriu para a equipe ou para o cliente.</p></div></section>
+<section class="pale"><div class="wrap section"><span class="tag">Comentários públicos</span><h2 id="prova">Quem acompanha as aulas abertas</h2><div class="grid quotes"><figure class="lp-prova">
           <blockquote>"Ontem resolvi um problema no Hospital que trabalho só vendo seus vídeos [...] quando vir aparecer a mensagem problema no seu DHCP ja corri ver seus vídeos e resolvi o problema."</blockquote>
           <figcaption><strong>@ricardo_silva_ns</strong> no Instagram, no Reel "Aprenda todos os conceitos de rede em 2 minutos"</figcaption>
-        </figure>
-        <figure class="lp-prova">
+        </figure><figure class="lp-prova">
           <blockquote>"Acabei de fechar 2 chamados exatamente por problema de cache na placa de rede, só executei o comando e reiniciei kk"</blockquote>
           <figcaption><strong>@joselio.samy</strong> no Instagram, no Reel sobre erro de DNS</figcaption>
-        </figure>
-        <figure class="lp-prova">
+        </figure><figure class="lp-prova">
           <blockquote>"Trabalho como suporte técnico e vi um erro desse ontem que loucura kkk no final de tudo deu /flush e voltou a funcionar."</blockquote>
           <figcaption><strong>@jr.g0mes</strong> no Instagram, no Reel sobre erro de DNS</figcaption>
-        </figure>
-        <figure class="lp-prova">
-          <blockquote>"não sou de comentar em vídeo nenhum, normalmente assisto e saio fora. [...] Vou enviar esse vídeo para meus estagiarios aqui da empresa."</blockquote>
-          <figcaption><strong>@rafaellfariass</strong> no YouTube, no vídeo "Todos os conceitos de rede explicados"</figcaption>
-        </figure>
-        <figure class="lp-prova">
-          <blockquote>"Sou ANALISTA, e o conteúdo e a didática estão excelentes!"</blockquote>
-          <figcaption><strong>@silvioluizsilva</strong> no YouTube, no vídeo "Todos os conceitos de rede explicados"</figcaption>
-        </figure>
-        <figure class="lp-prova">
-          <blockquote>"Trabalho na área de Cybersecurity e TI nos Estados Unidos, [...] Ouvir esse tipo de explicação em português desata qualquer nó que ainda exista na cabeça."</blockquote>
-          <figcaption><strong>@projetoutah</strong> no YouTube, no vídeo "Todos os conceitos de rede explicados"</figcaption>
-        </figure>
-      </div>
-
-    </section>
-    <section class="tn-blue" id="oferta" aria-labelledby="oferta-titulo">
-      <div class="tn-block tn-split">
-        <div><span class="kicker">Matrícula individual</span>
-          <h2 id="oferta-titulo">Fundamentos de Rede <em>+ TI Ninja Labs</em></h2>
+        </figure></div></div></section>
+<section class="dark" id="oferta"><div class="wrap split section"><div><span class="tag">Matrícula individual</span><h2>Fundamentos de Rede</h2>
           <ul class="tn-list">
             <li>Método e Redes e TCP/IP com material de prática em PDF</li>
             <li>Simulador no navegador e laboratório guiado no VirtualBox</li>
@@ -205,19 +100,10 @@
             <li>Autoavaliações e certificado mediante aprovação</li>
             <li>Tutor da Hotmart, fórum e grupo de alunos no WhatsApp</li>
             <li>Respostas do Eduardo nos comentários às quartas e aos sábados</li>
-          </ul>
-        </div>
-        <div class="tn-buy">
-          <p class="lp-preco">R$ 197 <small>à vista</small></p>
-          <p>Ou 12x de R$ 20,37 no cartão, com juros. Uma única compra dá 1 ano de acesso.</p>
-          <a class="tn-button" href="https://pay.hotmart.com/C108187267L?off=zfw2ue6n&amp;checkoutMode=10" rel="noopener">Quero me matricular <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-          <p><strong>7 dias de garantia.</strong> Se decidir sair nesse prazo, peça o reembolso integral pela Hotmart.</p>
-          <p>Após a confirmação do pagamento, a Hotmart envia o acesso por e-mail. Para entrar no Labs, use o e-mail da compra e digite o código na mesma janela.</p>
-        </div>
-      </div>
-    </section>
-    <section class="tn-block tn-faq" aria-labelledby="faq">
-      <h2 id="faq">Dúvidas frequentes</h2>
+          </ul></div>
+<div class="buy"><div class="price lp-preco"><b>R$ 197</b> ou 12x de R$ 20,37 com juros</div><p>Um ano de acesso. Você tem sete dias para experimentar o curso e pedir reembolso integral pela Hotmart.</p>
+<a class="btn hot" rel="noopener" href="https://pay.hotmart.com/C108187267L?off=zfw2ue6n&amp;checkoutMode=10">Quero me matricular<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M5 19 19 5M6 5h13v13"/></svg></a><small>Pagamento pela Hotmart</small></div></div></section>
+<section id="faq" class="wrap section split cols"><div><span class="tag">Perguntas frequentes</span><h2>Ficou com alguma dúvida?</h2></div><div>
       <details><summary>Posso testar o TI Ninja Labs antes de comprar?</summary><p>Sim. <a href="#simulador">Abra a prática gratuita</a> no navegador. Os exercícios da área do aluno exigem matrícula ativa. A demonstração é independente e não conta para o certificado.</p></details>
       <details><summary>Estou começando do zero em redes. Vou acompanhar?</summary><p>Você precisa saber usar o Windows no dia a dia. As aulas começam pelo método de diagnóstico e explicam os conceitos de rede com exemplos de suporte. Este é um curso introdutório, sem preparação específica para provas de certificação.</p></details>
       <details><summary>Preciso instalar alguma coisa?</summary><p>O simulador funciona no navegador, inclusive no celular. Para as práticas com máquinas virtuais, use um PC com Windows de 64 bits e virtualização. Com 8 GB de memória, ligue uma máquina por vez. Com 16 GB, você pode ligar as duas juntas.</p></details>
@@ -227,77 +113,18 @@
       <details><summary>Como posso pagar?</summary><p>Você pode pagar à vista ou parcelar no cartão. No Pix e no boleto, a Hotmart libera o acesso quando o pagamento compensa. Para compras de Portugal, confira o valor em euros no checkout.</p></details>
       <details><summary>Por quanto tempo posso assistir?</summary><p>O acesso é de 1 ano a partir da compra. Você pode rever as aulas na Hotmart pelo celular ou computador.</p></details>
       <details><summary>Como funciona a garantia?</summary><p>Você tem 7 dias a partir da compra para experimentar o curso e solicitar o reembolso integral pela Hotmart.</p></details>
-    </section>
-    <section class="tn-end lp-fim">
-      <h2 id="fim">Fundamentos de Rede + TI Ninja Labs</h2>
-      <p>R$ 197 à vista · 1 ano de acesso · 7 dias de garantia</p>
-      <a class="tn-button" href="https://pay.hotmart.com/C108187267L?off=zfw2ue6n&amp;checkoutMode=10" rel="noopener">Começar o curso <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-    </section>
-  </main>
-  <noscript><p class="tn-block" id="simulador">Ative o JavaScript para abrir as práticas do TI Ninja Labs.</p></noscript>
-  <script src="/assets/js/labs-engine.js" defer></script>
-  <script src="/assets/js/labs.js" defer></script>
-  <footer class="rodape">
-    <p><a href="/politica-de-privacidade/">Política de Privacidade</a> · DIGITAL RAPIDO COMERCIO E SERVICOS LTDA · CNPJ 10.491.185/0001-38 · <a href="mailto:contato@tininja.net">contato@tininja.net</a></p>
-    <p>© 2026 TI Ninja · Pagamento processado pela Hotmart</p>
-  </footer>
-  <script>
-    // Origem da venda: as utm_* da página seguem para o checkout; src leva fonte_meio (instagram_anuncio, instagram_bio) e sck (que a Hotmart mostra em
-    // cada venda) leva o criativo (utm_content) ou, sem ele, a fonte. O fbclid (da URL ou do cookie _fbc do pixel)
-    // também segue: sem ele o pixel no checkout da Hotmart registra a Compra sem saber de qual anúncio veio.
-    (() => {
-      const q = new URLSearchParams(location.search);
-      const campos = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "utm_id"];
-      const daUrl = (k) => (q.get(k) || "").trim().slice(0, 200);
-      // Quem clica num link com UTM e volta depois sem ele mantém a origem por 30 dias.
-      let salvo = {};
-      try {
-        salvo = JSON.parse(localStorage.getItem("tn_origem")) || {};
-        if (Date.now() - (salvo.t || 0) > 30 * 864e5) salvo = {};
-      } catch {}
-      const veioComUtm = campos.some(daUrl);
-      const v = (k) => (veioComUtm ? daUrl(k) : salvo[k] || "");
-      if (veioComUtm) {
-        try {
-          localStorage.setItem("tn_origem", JSON.stringify(Object.fromEntries([["t", Date.now()], ...campos.map((k) => [k, daUrl(k)])])));
-        } catch {}
-      }
-      const utm = campos.filter(v);
-      const fbc = (document.cookie.match(/(?:^|;\s*)_fbc=fb\.\d+\.\d+\.([^;]+)/) || [])[1];
-      const fbclid = (q.get("fbclid") || (fbc ? decodeURIComponent(fbc) : "")).trim().slice(0, 500);
-      let ref = "";
-      try { ref = new URL(document.referrer).hostname.replace(/^www\./, ""); } catch {}
-      if (ref === location.hostname) ref = "site";
-      document.querySelectorAll('a[href*="pay.hotmart.com"]').forEach((a) => {
-        const u = new URL(a.href);
-        utm.forEach((k) => u.searchParams.set(k, v(k)));
-        // 13/11: o posicionamento (utm_term) vira o 3º pedaço do src (ex.: ig_anuncio_Instagram_Reels); os 2 primeiros não mudam.
-        u.searchParams.set("src", [v("utm_source"), v("utm_medium"), v("utm_term")].filter(Boolean).join("_").slice(0, 80) || ref || "direto");
-        u.searchParams.set("sck", v("utm_content") || v("utm_source") || v("utm_campaign") || v("utm_medium") || ref || "direto");
-        if (fbclid) u.searchParams.set("fbclid", fbclid);
-        a.href = u.toString();
-      });
-    })();
-    document.querySelectorAll(".lp-vertical").forEach((box) => {
-      box.querySelector("button").addEventListener("click", () => {
-        const v = document.createElement("video");
-        v.src = "/assets/video/criativo-ping-falhou.mp4";
-        v.poster = "/assets/video/criativo-ping-falhou-capa.webp";
-        v.controls = true; v.playsInline = true; v.autoplay = true;
-        box.replaceChildren(v);
-        v.play().catch(() => {});
-      });
-    });
-    document.querySelectorAll(".lp-video").forEach((box) => {
-      box.querySelector("button").addEventListener("click", () => {
-        const f = document.createElement("iframe");
-        f.src = `https://www.youtube-nocookie.com/embed/${box.dataset.video}?autoplay=1&rel=0`;
-        f.title = "Vídeo do método TI Ninja";
-        f.allow = "autoplay; encrypted-media; picture-in-picture";
-        f.allowFullscreen = true;
-        box.replaceChildren(f);
-      });
-    });
-  </script>
-</body>
-</html>
+    </div></section>
+<section class="pale lp-fim" id="fim">
+  <div class="wrap footrow">
+    <div><h3>Fundamentos de Rede + TI Ninja Labs</h3>
+      <p>R$ 197 à vista ou 12x de R$ 20,37 com juros · 1 ano de acesso · 7 dias de garantia</p>
+    </div>
+    <a class="btn hot" rel="noopener" href="https://pay.hotmart.com/C108187267L?off=zfw2ue6n&amp;checkoutMode=10">Quero me matricular<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </div>
+</section>
+<noscript><p class="wrap" id="simulador">Ative o JavaScript para abrir as práticas do TI Ninja Labs.</p></noscript>
+</main>
+<footer><div class="wrap">
+<div class="footrow"><span class="brand"><img alt="" width="40" height="40" src="/assets/img/marca-clara.svg">TI Ninja</span><a href="#inicio">Voltar ao topo</a></div>
+<div class="legal"><span>Digital Rápido Comércio e Serviços Ltda. · CNPJ 10.491.185/0001-38</span><a href="mailto:contato@tininja.net">contato@tininja.net</a><a href="/politica-de-privacidade/">Privacidade</a></div></div></footer>
+</body></html>

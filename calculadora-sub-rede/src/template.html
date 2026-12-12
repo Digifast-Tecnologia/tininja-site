@@ -7,7 +7,7 @@
 <meta name="description" content="Calculadora de sub-rede grátis e online: digite o IP com /CIDR ou a máscara e veja rede, broadcast, faixa de hosts e binário na hora. Divida a rede por setor com VLSM. Explicação em português.">
 <link rel="canonical" href="https://tininja.net/calculadora-sub-rede/">
 <meta name="author" content="Eduardo Honorato">
-<meta name="theme-color" content="#0E223D">
+<meta name="theme-color" content="#070707">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="TI Ninja">
@@ -27,154 +27,85 @@
 <link rel="icon" href="/assets/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preload" href="/assets/fonts/chakra-petch-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css">
-<style>
-:root{--bg:var(--prancha);--bg2:var(--prancha-sutil);--card:var(--prancha);--line:var(--linha-forte);--tx:var(--nanquim);--mut:var(--cota);--ac:var(--marcador);--ac2:var(--enlace-ok);--net:var(--cobalto);--host:#7C4800;--err:var(--enlace-erro);--on:var(--marcador-tinta);--vf:var(--enlace-ok);--r:var(--raio)}
-*{box-sizing:border-box}
-a{color:var(--cobalto-escuro);font-weight:700}a:hover{text-decoration-thickness:2px}
-.w{width:min(1120px,calc(100% - var(--margem) * 2));margin:24px auto;padding:24px 20px;background:var(--prancha);border:1px solid var(--linha-forte)}
-@media(min-width:720px){.w{padding:32px 36px}}
-main p,main dd,main li{max-width:none}
-nav.crumb{font-size:.9rem;color:var(--mut);margin:0 0 10px}nav.crumb ol{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}nav.crumb li+li:before{content:"/";margin-right:6px}nav.crumb a{font-weight:400;color:var(--mut)}
-main h1{font-size:clamp(1.9rem,4.4vw,2.9rem);margin:.1em 0 .35em;max-width:22ch}
-main h2{font-size:clamp(1.45rem,2.8vw,2rem);margin:2em 0 .6em;padding-top:.8em;border-top:1px solid var(--linha)}
-main h2.sr{border:0;padding:0;margin:-1px}
-main h3{font-family:var(--display);font-weight:700;letter-spacing:-.02em;line-height:1.2;font-size:1.25rem;margin:1.2em 0 .4em}
-.lead{color:var(--mut);max-width:64ch;margin:0 0 18px;font-size:1.0625rem;line-height:1.5}
-.ponte,.meio{color:var(--mut);max-width:64ch;margin:0 0 20px}
-.meio{margin:28px 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
-.grid{display:grid;gap:14px}
-@media(min-width:760px){.g2{grid-template-columns:1fr 1fr}.form{grid-template-columns:2fr 1.3fr}}
-label{display:block;font-family:var(--display);font-weight:700;font-size:1rem;margin-bottom:6px;color:var(--tx)}
-.hint{font-size:.875rem;color:var(--mut);margin-top:6px;line-height:1.45}
-input,select,textarea{width:100%;font:inherit;font-family:var(--mono);color:var(--tx);background:var(--prancha);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;min-height:44px}
-input:hover,select:hover,textarea:hover{border-color:var(--cobalto)}
-input:focus,select:focus,textarea:focus{border-color:var(--cobalto);outline:2px solid var(--cobalto);outline-offset:-1px}
-textarea{min-height:130px;resize:vertical}
-input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--cobalto);outline-offset:2px}
-button{font-family:var(--display);font-weight:700;font-size:.9375rem;cursor:pointer;border-radius:var(--r);border:1px solid var(--line);background:var(--prancha);color:var(--tx);padding:8px 14px;min-height:44px}
-button:hover{background:var(--cobalto-suave);border-color:var(--cobalto);color:var(--cobalto-escuro)}
-button.pri{background:var(--marcador);color:var(--marcador-tinta);border-color:#B86E00}
-button.pri:hover{background:var(--marcador-hover);color:var(--marcador-tinta)}
-.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}.tabs button[aria-selected=true]{background:var(--cobalto);color:#FFFFFF;border-color:var(--cobalto-escuro)}
-.err{color:var(--err);font-weight:700;margin:8px 0 0}.err:empty{margin:0}
-dl.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:16px 0 0}
-dl.res div{background:var(--prancha-sutil);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;position:relative}
-dl.res div:first-child{background:var(--enlace-ok);border-color:var(--enlace-ok);color:#FFFFFF;grid-column:1/-1}
-dl.res div:first-child dt{color:#EAF6EF;font-weight:700}
-dl.res div:first-child dd{font-size:clamp(1.05rem,4.4vw,2rem);font-weight:700;letter-spacing:-.02em;line-height:1.32}
-dl.res div:first-child .cp{background:#FFFFFF;color:var(--nanquim);border-color:var(--nanquim)}
-dt{padding-right:76px;font-size:.78rem;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;font-weight:700}
-dd{margin:4px 0 0;position:static;font-family:var(--mono);font-size:1rem;overflow-wrap:break-word;padding-right:76px}
-.cp{position:absolute;right:6px;top:6px;min-height:44px;padding:6px 10px;font-size:.8125rem;background:var(--prancha);border:1px solid var(--line)}
-.tag{display:inline-block;white-space:nowrap;padding:2px 9px;border-radius:var(--r);font-family:var(--mono);font-size:.8125rem;font-weight:700;border:1px solid var(--line)}
-.tag.priv{color:var(--enlace-ok);border-color:var(--enlace-ok);background:var(--enlace-ok-suave)}.tag.pub{color:var(--cobalto);border-color:var(--cobalto);background:var(--cobalto-suave)}.tag.esp{color:#7C4800;border-color:#B86E00;background:var(--marcador-suave)}
-.bin{font-family:var(--mono);font-size:clamp(.72rem,2.3vw,.95rem);overflow-x:auto;background:var(--prancha-sutil);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-top:14px;line-height:1.9}
-.bin .n{color:var(--net);font-weight:700}.bin .h{color:var(--host);font-weight:700}.bin .k{display:inline-block;width:9.5ch;color:var(--mut);font-family:var(--texto);font-weight:700}
-.leg{font-size:.875rem;color:var(--mut);line-height:1.5}.leg b.n{color:var(--net)}.leg b.h{color:var(--host)}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
-.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);margin-top:14px;padding:8px;background:var(--prancha)}
-table{border-collapse:collapse;width:100%;font-size:.9375rem}th,td{padding:10px;text-align:left;border-bottom:1px solid var(--linha);white-space:nowrap}
-th{background:var(--prancha-sutil);font-size:.8125rem;text-transform:uppercase;letter-spacing:.04em;color:var(--nanquim)}td{font-family:var(--mono)}td.t{font-family:var(--texto)}
-tbody tr:last-child td{border-bottom:0}
-tbody tr:hover{background:var(--prancha-sutil)}tr.sel,tr.sel:hover{background:var(--enlace-ok-suave)}
-.ref button{min-height:44px;padding:6px 10px;font-family:var(--mono)}
-.video{max-width:860px;margin:0 auto;position:relative;aspect-ratio:16/9;border-radius:var(--r);border:1px solid var(--nanquim);overflow:hidden;background:var(--nanquim) center/cover no-repeat}
-.video button{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0;background:rgba(14,34,61,.55);color:#FFFFFF;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;font-weight:700}
-.video button:hover{background:rgba(14,34,61,.72)}
-.video .play{width:70px;height:50px;border-radius:var(--r);background:var(--marcador);color:var(--marcador-tinta);border:2px solid var(--nanquim);display:grid;place-items:center}
-.video .play svg path{fill:var(--marcador-tinta)}
-.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.tips{display:grid;gap:14px}@media(min-width:760px){.tips{grid-template-columns:1fr 1fr}}
-.tips .card h3{margin-top:0}
-details{border:1px solid var(--line);border-radius:var(--r);background:var(--prancha);margin:10px 0}summary{cursor:pointer;font-family:var(--display);font-weight:700;padding:14px 16px;min-height:44px;list-style-position:inside;color:var(--nanquim)}details[open] summary{border-bottom:1px solid var(--linha);margin-bottom:12px}details p{margin:0;padding:0 16px 14px;color:var(--cota)}
-code{font-family:var(--mono);background:var(--prancha-sutil);border:1px solid var(--linha);border-radius:var(--r);padding:1px 6px;font-size:.9em;color:var(--nanquim)}
-.fig{margin:22px 0}.fig img{width:100%;height:auto;display:block;border-radius:var(--r);border:1px solid var(--linha-forte);background:var(--prancha)}.fig figcaption{font-size:.9rem;color:var(--mut);margin-top:8px}
-.duas{display:grid;gap:18px}.duas .fig-larga{grid-column:1/-1}@media(min-width:760px){.duas{grid-template-columns:1fr 1fr;align-items:start}}
-.prosa p{max-width:68ch}
-.cta{border:1px solid var(--nanquim);background:var(--cobalto-escuro);color:#FFFFFF;padding:28px 24px}
-.cta h2{margin-top:0;padding-top:0;border-top:0;font-size:clamp(1.5rem,3vw,2.1rem);color:#FFFFFF}
-.cta p{max-width:62ch;color:#EAF2FB}
-.cta .placa{margin-top:12px}
-.miudo-cta{font-size:.9rem;margin:12px 0 0;color:#DCEBFA}
-.priv-note{font-size:.875rem;color:var(--mut)}
-.mt{margin-top:14px}.mt40{margin-top:36px}
-@media (prefers-reduced-motion:no-preference){button,dl.res div{transition:background .15s,border-color .15s}}
-</style>
+<link rel="stylesheet" href="/assets/css/internas.css">
+<link rel="stylesheet" href="/assets/css/lab.css">
+<link rel="stylesheet" href="/assets/css/infra.css">
+<link rel="stylesheet" href="/assets/css/sub-rede.css">
+<script defer src="/assets/js/infra.js"></script>
+<script defer src="/assets/js/labs-engine.js"></script>
+<script defer src="/assets/js/labs.js"></script>
+<script defer src="/assets/js/sub-rede.js"></script>
+<script type="application/ld+json">
+JSONLD
+</script>
+<script type="application/ld+json" id="ld-video">{"@context": "https://schema.org", "@type": "VideoObject", "name": "O que é sub-rede, máscara e /24 (e por que a impressora só imprime pra metade)", "description": "Eduardo, do TI Ninja, explica o que é sub-rede, a máscara 255.255.255.0, o /24 e o CIDR, como calcular /25, /26 e /30, as faixas de IP privado e como separar a rede de uma empresa pequena.", "thumbnailUrl": "https://i.ytimg.com/vi/RhcK3UOElqQ/hqdefault.jpg", "uploadDate": "2026-10-20T03:35:00-03:00", "duration": "PT11M14S", "embedUrl": "https://www.youtube-nocookie.com/embed/RhcK3UOElqQ", "contentUrl": "https://www.youtube.com/watch?v=RhcK3UOElqQ", "inLanguage": "pt-BR"}</script>
 </head>
-<body>
-<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<body class="inside">
+<a class="skip" href="#inicio">Pular para o conteúdo</a>
 <!-- nav:inicio -->
-  <header class="fascia">
-    <a class="marca" href="/">
-      <img src="/assets/img/marca.svg" alt="" width="64" height="64">
-      TI Ninja
-    </a>
-    <nav aria-label="Principal">
-      <a href="/">Início</a>
-      <a href="/calculadora-sub-rede/" aria-current="page">Sub-rede</a>
-      <a href="/artigos/">Artigos</a>
-      <a href="/minha-hora/">Minha hora</a>
-      <a href="/quanto-cobrar/">E-book</a>
-      <a href="https://comunidade.tininja.net/">Comunidade</a>
-      <a href="https://avaliacao.tininja.net/">Autoavaliação</a>
-      <a href="/lp/fundamentos-de-rede/">Curso</a>
-    </nav>
-  </header>
-  <!-- nav:fim -->
-<main id="conteudo" class="w">
-<nav class="crumb" aria-label="Trilha de navegação"><ol><li><a href="https://tininja.net/">Início</a></li><li aria-current="page">Calculadora de sub-rede</li></ol></nav>
-<h1>Calculadora de sub-rede online (IP, CIDR, máscara e VLSM)</h1>
-<p class="lead">Quatro números que quase ninguém lê: a máscara. Digite o IP com a barra (<code>192.168.1.10/24</code>) ou com a máscara (<code>255.255.255.0</code>) e a rede, o broadcast, a faixa de hosts e a conta em binário aparecem na hora. Para dividir a rede por setor, o VLSM está logo abaixo.</p>
-<p class="ponte">Prefere começar pela história? A impressora que atende só metade do escritório está <a href="#t-video">em vídeo, mais abaixo</a>.</p>
-
-<section class="card" aria-labelledby="t-calc">
-<h2 id="t-calc" class="sr">Calcular sub-rede</h2>
+<header><div class="wrap top">
+<a class="brand" href="/"><img alt="" width="40" height="40" src="/assets/img/marca-clara.svg">TI Ninja</a>
+<nav id="nav" aria-label="Principal">
+<details class="drop"><summary>Cursos<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M5 9l7 7 7-7"/></svg></summary><div><a href="/lp/fundamentos-de-rede/">Fundamentos de Rede<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="/lp/proxmox-na-pratica/">Proxmox na Prática<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="/lp/agente-ia-fundamentos/">Assistente TI Ninja<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details>
+<a href="/lp/labs/">TI Ninja Labs</a>
+<details class="drop"><summary>Ferramentas<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M5 9l7 7 7-7"/></svg></summary><div><a href="/calculadora-sub-rede/" aria-current="page">Sub-rede<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="/minha-hora/">Valor da hora<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="/comandos/">Comandos<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="/quanto-cobrar/">E-book de preços<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></details>
+<a href="/artigos/">Artigos</a><a href="/#eduardo">Sobre</a></nav>
+<a class="login" href="https://alunos.tininja.net/">Área do aluno<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<button type="button" class="burger" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M2 7h20M2 17h20"/></svg></button>
+</div></header>
+<!-- nav:fim -->
+<main id="inicio">
+<div class="subnet wrap">
+<div class="sn-intro">
+<span class="tag">Ferramentas gratuitas</span>
+<h1>Calculadora de sub-rede<span>.</span></h1>
+<p>Digite um IP e escolha a máscara. O resultado muda na hora, no seu navegador.</p>
+<div class="sn-links"><a href="#t-vlsm">Dividir a rede ↓</a><a href="#t-tab">Tabela CIDR ↓</a><a href="#t-video">Ver aula ↗</a></div>
+</div>
+<section class="sn-first" aria-label="Cálculo de sub-rede">
 <div class="tabs" role="tablist" aria-label="Versão do IP">
 <button type="button" role="tab" id="tab4" aria-selected="true" aria-controls="p4">IPv4</button>
-<button type="button" role="tab" id="tab6" aria-selected="false" aria-controls="p6" tabindex="-1">IPv6 (básico)</button>
+<button type="button" role="tab" id="tab6" aria-selected="false" aria-controls="p6" tabindex="-1">IPv6</button>
 </div>
-<div id="p4" role="tabpanel" aria-labelledby="tab4">
-<div class="grid form">
-<div><label for="ip">Endereço IP (pode incluir /prefixo ou máscara)</label>
-<input type="text" id="ip" inputmode="decimal" autocomplete="off" spellcheck="false" value="192.168.1.10/24" aria-describedby="ip-h err4">
-<p class="hint" id="ip-h">Ex.: 10.0.0.1/8, 172.16.5.4 255.255.240.0</p></div>
-<div><label for="mk">Prefixo / máscara</label><select id="mk" aria-describedby="mk-h"></select>
-<p class="hint" id="mk-h">Usado quando o IP não traz /prefixo.</p></div>
+<div id="p4" class="sn-duo" role="tabpanel" aria-labelledby="tab4">
+<div class="sn-edit">
+<label for="ip">Endereço IP</label>
+<input id="ip" type="text" autocomplete="off" spellcheck="false" value="192.168.1.10" aria-describedby="ip-h err4">
+<p class="hint" id="ip-h">Também aceita o prefixo, como 192.168.1.10/24.</p>
+<label for="mk">Prefixo e máscara</label><select id="mk"></select>
+<p id="err4" class="err" role="alert"></p>
+<div class="sn-bits"><div id="sn-track" aria-hidden="true"></div>
+<div class="sn-key"><span id="sn-net"></span><span id="sn-host"></span></div></div>
+<div class="row"><button type="button" class="pri" id="copyall">Copiar resumo</button><button type="button" id="share">Copiar link</button></div>
 </div>
-<p class="err" id="err4" role="alert"></p>
-<div id="out4" aria-live="polite" aria-atomic="true">
-<dl class="res" id="res"></dl>
+<div id="out4" class="sn-results" aria-live="polite">
+<h2>Resultado</h2><dl class="res" id="res"></dl>
+<details><summary>Mais detalhes e binário</summary>
+<dl class="res" id="sn-rest"></dl>
 <div class="bin" id="bin" role="img" aria-label="Visão em binário do IP, da máscara, da rede e do broadcast"></div>
-<p class="leg"><b class="n">■ bits de rede</b> · <b class="h">■ bits de host</b>. A rede é o resultado do AND entre o IP e a máscara: onde a máscara tem 1, o bit do IP fica; onde tem 0, vira 0.</p>
+<p class="leg"><b class="n">■ Rede</b> · <b class="h">■ Host</b> &nbsp; A operação AND mantém os bits do IP onde a máscara tem 1 e zera os demais.</p>
+</details>
 </div>
-<div class="row"><button type="button" class="pri" id="share">Copiar link deste cálculo</button><button type="button" id="copyall">Copiar resumo</button><span id="st" class="priv-note" aria-live="polite"></span></div>
 </div>
-<div id="p6" role="tabpanel" aria-labelledby="tab6" hidden>
-<label for="ip6">Endereço IPv6 com prefixo</label><input type="text" id="ip6" autocomplete="off" spellcheck="false" value="2001:db8:abcd:12::1/64" aria-describedby="err6">
+<div id="p6" class="sn-duo" role="tabpanel" aria-labelledby="tab6" hidden>
+<div class="sn-edit"><label for="ip6">Endereço IPv6 com prefixo</label><input type="text" id="ip6" autocomplete="off" spellcheck="false" value="2001:db8:abcd:12::1/64" aria-describedby="err6">
 <p class="err" id="err6" role="alert"></p>
-<div aria-live="polite"><dl class="res" id="res6"></dl></div>
-<p class="hint">Forma comprimida segue a RFC 5952. Em LAN, o padrão é /64 por sub-rede (RFC 4291). <code>2001:db8::/32</code> é reservado para documentação (RFC 3849).</p>
-</div>
-<p class="priv-note">Tudo roda no seu navegador. Nada do que você digita é enviado.</p>
+<p class="hint">A forma comprimida segue a RFC 5952. Em LAN, o padrão é /64 por sub-rede (RFC 4291). O bloco <code>2001:db8::/32</code> é reservado para documentação (RFC 3849).</p></div>
+<div class="sn-results" aria-live="polite"><h2>Resultado</h2><dl class="res" id="res6"></dl></div></div>
 </section>
-
 <section aria-labelledby="t-vlsm">
 <h2 id="t-vlsm">Dividir a rede por setor (VLSM)</h2>
-<p>Uma /24 pra tudo é o jeito mais rápido de configurar e o mais lento de arrumar depois. Aqui você informa a rede e, linha por linha, o setor e quantos aparelhos ele tem. A calculadora aloca da maior pra menor, sem sobreposição. Conte o gateway e deixe folga pra crescer.</p>
+<p>Informe a rede de origem e quantos aparelhos cada setor precisa conectar. Inclua o gateway e deixe uma folga para crescer.</p>
 <div class="card">
 <div class="tabs" role="tablist" aria-label="Modo de divisão">
-<button type="button" role="tab" id="tabv" aria-selected="true" aria-controls="pv">VLSM por hosts</button>
-<button type="button" role="tab" id="tabe" aria-selected="false" aria-controls="pe" tabindex="-1">N sub-redes iguais</button>
+<button type="button" role="tab" id="tabv" aria-selected="true" aria-controls="pv">Por hosts</button>
+<button type="button" role="tab" id="tabe" aria-selected="false" aria-controls="pe" tabindex="-1">Sub-redes iguais</button>
 </div>
-<div class="grid g2">
-<div><label for="vnet">Rede de origem</label><input type="text" id="vnet" inputmode="decimal" autocomplete="off" spellcheck="false" value="192.168.10.0/24"></div>
+<div class="sn-inputs">
+<div><label for="vnet">Rede de origem</label><input type="text" id="vnet"  autocomplete="off" spellcheck="false" value="192.168.10.0/24"></div>
 <div id="pe" role="tabpanel" aria-labelledby="tabe" hidden><label for="vn">Quantidade de sub-redes</label><input id="vn" type="number" min="1" max="4096" value="4"><p class="hint">Arredonda para a próxima potência de 2.</p></div>
 </div>
-<div id="pv" role="tabpanel" aria-labelledby="tabv"><label for="vlist" class="mt">Sub-redes (uma por linha: nome e nº de hosts)</label>
+<div id="pv" role="tabpanel" aria-labelledby="tabv"><label for="vlist" class="mt">Setores e quantidade de hosts por linha</label>
 <textarea id="vlist" spellcheck="false">Wi-Fi visitantes 100
 Financeiro 50
 Câmeras 20
@@ -185,17 +116,12 @@ Link ponto a ponto 2</textarea><p class="hint">Para 2 hosts usamos /30. Se o equ
 </div>
 </section>
 
-<p class="meio">Máscara, gateway, DNS e DHCP: se quiser aprender a achar a falha nas quatro, o Fundamentos de Rede está com as inscrições abertas. <a href="https://tininja.net/lp/fundamentos-de-rede/?utm_source=site&amp;utm_medium=calculadora&amp;utm_content=sub-rede-meio">Conhecer o curso</a></p>
-
 <section class="prosa" aria-labelledby="t-oque">
 <h2 id="t-oque">O que é sub-rede (e o que a máscara faz)</h2>
-<figure class="fig"><picture><source type="image/webp" srcset="/assets/img/sub-rede-hero-640.webp 640w, /assets/img/sub-rede-hero-960.webp 960w, /assets/img/sub-rede-hero-1280.webp 1280w" sizes="(min-width: 1080px) 1000px, 94vw"><img src="/assets/img/sub-rede-hero-1280.jpg" width="1280" height="720" alt="Rede de escritório dividida em três grupos de computadores e impressora, cada um sobre um piso de cor diferente, ligados a um roteador no meio" loading="lazy" decoding="async"></picture><figcaption>Uma rede recortada em três sub-redes. Quem passa de uma pra outra passa pelo roteador do meio.</figcaption></figure>
+
 <p>Um endereço IP tem duas partes. Uma diz qual é a rede; a outra, qual é o aparelho dentro dela. Bairro e número da casa.</p>
 <p>A máscara diz onde termina o bairro. Em <code>192.168.10.50</code> com <code>255.255.255.0</code>, os três primeiros números são a rede e o último é o aparelho. Na forma curta, <code>/24</code>: 24 bits de rede, 8 de aparelho, 256 endereços. O primeiro é o endereço da rede, o último é o broadcast. Sobram 254.</p>
-<div class="duas">
-<figure class="fig fig-larga"><img src="/assets/img/sub-rede-mascara.svg" width="1274" height="330" alt="Os 32 bits de uma máscara /24 em quatro grupos de 8: os 24 primeiros, em azul, são a rede; os 8 últimos, vazios, são o aparelho. Uma parede preta separa as duas partes." loading="lazy" decoding="async"><figcaption>A máscara é essa parede: de um lado os bits da rede, do outro os do aparelho.</figcaption></figure>
-<figure class="fig"><picture><source type="image/webp" srcset="/assets/img/sub-rede-gateway-640.webp 640w, /assets/img/sub-rede-gateway-960.webp 960w, /assets/img/sub-rede-gateway-1280.webp 1280w" sizes="(min-width: 760px) 500px, 94vw"><img src="/assets/img/sub-rede-gateway-1280.jpg" width="1280" height="720" alt="Dois grupos de computadores, um sobre piso verde e outro sobre piso azul, com um roteador entre eles e um cabo laranja saindo dele em direção à internet" loading="lazy" decoding="async"></picture><figcaption>O gateway é a porta. Destino fora do bloco passa por ele, e ele precisa morar dentro do bloco.</figcaption></figure>
-</div>
+
 <p>Antes de mandar qualquer pacote, o computador faz uma conta: o destino está no meu bloco? Se está, ele descobre a placa do vizinho e entrega direto. Se não está, ele manda pro gateway, que precisa ser um vizinho do mesmo bloco.</p>
 <p>É por isso que máscara errada quase nunca derruba tudo. Derruba pela metade: a impressora que atende metade do escritório, o servidor que uns acessam e outros não. Nenhum cabo errado, nenhum switch ruim. Quatro números.</p>
 <h3>Classes A, B e C ainda importam?</h3>
@@ -204,17 +130,13 @@ Link ponto a ponto 2</textarea><p class="hint">Para 2 hosts usamos /30. Se o equ
 <p><code>10.0.0.0/8</code>, <code>172.16.0.0/12</code> e <code>192.168.0.0/16</code>. São as faixas reservadas pra uso interno; quem leva o pacote delas pra internet é o firewall, com NAT. Dentro delas você recorta as sub-redes que quiser.</p>
 </section>
 
-<section aria-labelledby="t-video">
-<h2 id="t-video">O vídeo: a impressora que atendia metade da empresa</h2>
+<section aria-labelledby="t-video" class="sn-video">
+<h2 id="t-video">A impressora que atendia metade da empresa</h2>
 <p>A explicação completa, com a história da impressora, a conta na mão e o desenho das sub-redes de uma empresa pequena, está no vídeo do canal.</p>
-<div class="video" id="video" data-id="RhcK3UOElqQ" data-title="O que é sub-rede, máscara e /24 (e por que a impressora só imprime pra metade) (TI Ninja)">
-<button type="button" aria-label="Assistir à explicação: o que é sub-rede"><span class="play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span><span>Assistir à explicação</span></button>
-</div>
-<p class="hint">O vídeo só carrega quando você clica (youtube-nocookie.com).</p>
-</section>
+<a href="https://www.youtube.com/watch?v=RhcK3UOElqQ" target="_blank" rel="noopener" class="btn hot">Assistir à aula no YouTube ↗</a></section>
 
 <section aria-labelledby="t-mao">
-<h2 id="t-mao">Como calcular sub-rede na mão (contagem, não álgebra)</h2>
+<h2 id="t-mao">Como calcular à mão</h2>
 <p>O prefixo diz quantos bits, da esquerda pra direita, pertencem à rede. O resto identifica os hosts. Cada bit que sai do host e vai pra rede dobra o número de redes e corta cada uma pela metade. Exemplo com <code>192.168.1.77/26</code>:</p>
 <ol>
 <li><strong>Bits de host:</strong> 32 − 26 = 6 bits.</li>
@@ -227,7 +149,7 @@ Link ponto a ponto 2</textarea><p class="hint">Para 2 hosts usamos /30. Se o equ
 </section>
 
 <section aria-labelledby="t-tab">
-<h2 id="t-tab">Tabela de máscaras de /8 a /32: quantos hosts tem cada rede</h2>
+<h2 id="t-tab">Tabela de máscaras de /8 a /32</h2>
 <p>Clique no prefixo para aplicá-lo ao IP da calculadora.</p>
 <div class="tw ref"><table><thead><tr><th scope="col">CIDR</th><th scope="col">Máscara</th><th scope="col">Wildcard</th><th scope="col">Endereços</th><th scope="col">Hosts utilizáveis</th></tr></thead><tbody id="ref"></tbody></table></div>
 </section>
@@ -258,108 +180,23 @@ Link ponto a ponto 2</textarea><p class="hint">Para 2 hosts usamos /30. Se o equ
 <details><summary>Como descobrir a máscara de sub-rede no PC ou no celular?</summary><p>No Windows, rode ipconfig no Prompt de Comando e leia as linhas Endereço IPv4, Máscara de Sub-rede e Gateway Padrão. No Linux, ip a; no macOS, ifconfig. No iPhone, vá em Ajustes, Wi-Fi e toque no (i) da rede. No Android, abra os detalhes da rede Wi-Fi conectada.</p></details>
 <details><summary>Qual a diferença entre máscara de sub-rede e gateway?</summary><p>A máscara define o tamanho da sua rede local, ou seja, quais endereços estão "do seu lado". O gateway é o endereço do roteador ou firewall que leva o tráfego pra fora dessa rede, e ele precisa estar dentro da mesma sub-rede.</p></details>
 <details><summary>Quais são as faixas de IP privado?</summary><p>10.0.0.0/8, 172.16.0.0/12 e 192.168.0.0/16, definidas na RFC 1918. Esses endereços não circulam na internet pública. A faixa 100.64.0.0/10 é o espaço compartilhado usado por provedores em CGNAT (RFC 6598) e não deve ser usada em rede interna comum.</p></details>
-<details><summary>O que é VLSM?</summary><p>É usar máscaras de tamanhos diferentes dentro da mesma rede, para dar a cada setor ou VLAN só o tamanho de que ele precisa, em vez de dividir tudo em partes iguais. O modo "VLSM por hosts" desta página faz essa conta.</p></details>
+<details><summary>O que é VLSM?</summary><p>É usar máscaras de tamanhos diferentes dentro da mesma rede, para dar a cada setor ou VLAN só o tamanho de que ele precisa, em vez de dividir tudo em partes iguais. O modo "Por hosts" desta página faz essa conta.</p></details>
 <details><summary>O que é máscara curinga (wildcard)?</summary><p>É o inverso bit a bit da máscara: para 255.255.255.0, a wildcard é 0.0.0.255. Aparece em listas de acesso e em protocolos de roteamento de alguns equipamentos.</p></details>
 </div>
 </section>
 
-<section class="card cta mt40" aria-labelledby="t-cta">
-<h2 id="t-cta">Máscara, gateway, DNS e DHCP. Na minha experiência, quase toda rede que funciona pela metade cai numa dessas quatro.</h2>
-<p>Calcular a sub-rede é a primeira. As outras três têm a mesma cara: o cabo está bom, o switch está bom, e mesmo assim não anda. O Fundamentos de Rede é um curso de diagnóstico de rede: endereço, máscara, gateway, DNS e DHCP, com método, pra achar o que está errado antes de trocar peça.</p>
-<a class="placa placa-lima" href="https://tininja.net/lp/fundamentos-de-rede/?utm_source=site&amp;utm_medium=calculadora&amp;utm_content=sub-rede">Conhecer o Fundamentos de Rede</a>
-<p class="miudo-cta">7 dias de garantia.</p>
-</section>
+<section class="sn-end"><span class="tag">Fundamentos de Rede</span><h2>Quer praticar o diagnóstico de rede?</h2>
+<p>Investigue falhas de endereço, máscara, gateway, DNS e DHCP com o Eduardo.</p>
+<a class="btn hot" href="/lp/fundamentos-de-rede/?utm_source=site&amp;utm_medium=calculadora&amp;utm_content=sub-rede">Conhecer o curso →</a>
+</section></div>
 </main>
 <!-- rodape:inicio -->
-  <footer class="rodape">
-    <div class="rodape-marca">
-      <a class="marca" href="/">
-        <img src="/assets/img/marca.svg" alt="" width="64" height="64">
-        TI Ninja
-      </a>
-      <p>TI Ninja · Campinas/SP</p>
-    </div>
-    <nav aria-label="No rodapé">
-      <a href="/">Início</a>
-      <a href="/calculadora-sub-rede/" aria-current="page">Sub-rede</a>
-      <a href="/artigos/">Artigos</a>
-      <a href="/minha-hora/">Minha hora</a>
-      <a href="/quanto-cobrar/">E-book</a>
-      <a href="https://comunidade.tininja.net/">Comunidade</a>
-      <a href="https://avaliacao.tininja.net/">Autoavaliação</a>
-      <a href="/lp/fundamentos-de-rede/">Curso</a>
-      <a href="/comandos/">Comandos dos vídeos</a>
-    </nav>
-    <nav aria-label="Redes">
-      <a href="https://www.youtube.com/@tininjaconsult">YouTube</a>
-      <a href="https://www.instagram.com/consult.tininja/">Instagram</a>
-    </nav>
-    <p><a href="/politica-de-privacidade/">Política de Privacidade</a> · DIGITAL RAPIDO COMERCIO E SERVICOS LTDA · CNPJ 10.491.185/0001-38 · <a href="mailto:contato@tininja.net">contato@tininja.net</a></p>
-    <p>© 2026 TI Ninja</p>
-  </footer>
-  <!-- rodape:fim -->
-<script type="application/ld+json">
-JSONLD
-</script>
-<script type="application/ld+json" id="ld-video">{"@context": "https://schema.org", "@type": "VideoObject", "name": "O que é sub-rede, máscara e /24 (e por que a impressora só imprime pra metade)", "description": "Eduardo, do TI Ninja, explica o que é sub-rede, a máscara 255.255.255.0, o /24 e o CIDR, como calcular /25, /26 e /30, as faixas de IP privado e como separar a rede de uma empresa pequena.", "thumbnailUrl": "https://i.ytimg.com/vi/RhcK3UOElqQ/hqdefault.jpg", "uploadDate": "2026-10-20T03:35:00-03:00", "duration": "PT11M14S", "embedUrl": "https://www.youtube-nocookie.com/embed/RhcK3UOElqQ", "contentUrl": "https://www.youtube.com/watch?v=RhcK3UOElqQ", "inLanguage": "pt-BR"}</script>
+<footer><div class="wrap">
+<div class="footrow"><span class="brand"><img alt="" width="40" height="40" src="/assets/img/marca-clara.svg">TI Ninja</span><a href="/lp/comunidade/">Comunidade</a><a href="/lp/avaliacao/">Autoavaliação</a><a href="https://www.youtube.com/@tininjaconsult">YouTube</a><a href="https://www.instagram.com/consult.tininja/">Instagram</a></div>
+<div class="legal"><span>Digital Rápido Comércio e Serviços Ltda. · CNPJ 10.491.185/0001-38</span><a href="mailto:contato@tininja.net">contato@tininja.net</a><a href="/politica-de-privacidade/">Privacidade</a></div></div></footer>
+<!-- rodape:fim -->
 <script>
 /*CORE*/
-(function(){
-var N=Net,$=function(i){return document.getElementById(i)},F=N.fIP,fmt=function(n){return Number(n).toLocaleString('pt-BR')};
-var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
-function copy(t,b){var done=function(){var o=b.textContent;b.textContent='Copiado!';setTimeout(function(){b.textContent=o},1400)};if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,function(){});else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();done()}}
-var mk=$('mk'),h='';for(var p=32;p>=0;p--)h+='<option value="'+p+'">/'+p+' · '+F(N.mask(p))+'</option>';mk.innerHTML=h;mk.value='24';
-var last=null;
-function tabs(a,b,pa,pb,cb){[a,b].forEach(function(t){t.addEventListener('click',function(){var on=t===a;a.setAttribute('aria-selected',on);b.setAttribute('aria-selected',!on);a.tabIndex=on?0:-1;b.tabIndex=on?-1:0;$(pa).hidden=!on;$(pb).hidden=on;cb&&cb(on)});t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var o=t===a?b:a;o.click();o.focus()}})})}
-tabs($('tab4'),$('tab6'),'p4','p6',function(on){if(!on)run6()});
-var vmode='v';tabs($('tabv'),$('tabe'),'pv','pe',function(on){vmode=on?'v':'e';runV()});
-function binRow(k,n,p){var b=N.bin(n),s='<span class="k">'+k+'</span>';for(var i=0;i<32;i++){s+='<span class="'+(i<p?'n':'h')+'">'+b[i]+'</span>';if(i%8===7&&i<31)s+='.'}return s+'<br>'}
-function run(){var ipv=$('ip').value,hasP=/[\/\s]/.test(ipv.trim());mk.disabled=hasP;var r=N.parse(ipv,hasP?null:mk.value);
- if(r.error){$('err4').textContent=r.error;$('out4').style.opacity=.35;last=null;return}
- $('err4').textContent='';$('out4').style.opacity=1;if(hasP)mk.value=String(r.p);var c=N.calc(r.ip,r.p);last=c;
- var note=c.prefix===31?' (ponto a ponto, RFC 3021)':c.prefix===32?' (host único)':'';
- var items=[['Endereço de rede',F(c.network)+'/'+c.prefix],['Broadcast',c.prefix>=31?'— (não há em /'+c.prefix+')':F(c.broadcast)],['Primeiro host',F(c.first)],['Último host',F(c.last)],['Hosts utilizáveis',fmt(c.usable)+note],['Total de endereços',fmt(c.total)],['Máscara',F(c.mask)],['Wildcard',F(c.wildcard)],['CIDR','/'+c.prefix],['Faixa',F(c.network)+' – '+F(c.broadcast)],['Classe (histórica)',c.cls,1],['Tipo de endereço','<span class="tag '+c.type.kind+'">'+esc(c.type.label)+'</span>',2]];
- $('res').innerHTML=items.map(function(x,i){return'<div><dt>'+x[0]+'</dt><dd>'+(x[2]===2?x[1]:esc(x[1]))+(x[2]?'':'<button type="button" class="cp" data-i="'+i+'" aria-label="Copiar '+x[0]+'">Copiar</button>')+'</dd></div>'}).join('');
- $('res').querySelectorAll('.cp').forEach(function(b){b.onclick=function(){copy(items[b.dataset.i][1].replace(/ \(.*$/,''),b)}});
- $('bin').innerHTML=binRow('IP',c.ip,c.prefix)+binRow('Máscara',c.mask,c.prefix)+binRow('Rede',c.network,c.prefix)+binRow('Broadcast',c.broadcast,c.prefix);
- document.querySelectorAll('#ref tr').forEach(function(t){t.classList.toggle('sel',+t.dataset.p===c.prefix)});
- var q=new URLSearchParams(location.search);q.set('ip',F(c.ip));q.set('p',c.prefix);history.replaceState(null,'','?'+q)}
-function summary(c){return['IP: '+F(c.ip)+'/'+c.prefix,'Rede: '+F(c.network),'Broadcast: '+F(c.broadcast),'Hosts: '+F(c.first)+' – '+F(c.last)+' ('+c.usable+')','Máscara: '+F(c.mask),'Wildcard: '+F(c.wildcard),'Tipo: '+c.type.label].join('\n')}
-$('ip').addEventListener('input',run);mk.addEventListener('change',run);
-$('share').onclick=function(){if(last)copy(location.origin+location.pathname+'?ip='+F(last.ip)+'&p='+last.prefix,$('share'))};
-$('copyall').onclick=function(){if(last)copy(summary(last),$('copyall'))};
-function run6(){var r=N.calc6($('ip6').value);if(r.error){$('err6').textContent=r.error;$('res6').innerHTML='';return}$('err6').textContent='';
- var it=[['Endereço (RFC 5952)',r.address],['Forma expandida',r.full],['Prefixo de rede',r.network+'/'+r.prefix],['Último endereço',r.last],['Total de endereços',r.prefix>=64?fmt(r.total):'2^'+(128-r.prefix)],['Sub-redes /64',r.n64?fmt(r.n64):'— (prefixo maior que /64)']];
- $('res6').innerHTML=it.map(function(x){return'<div><dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd></div>'}).join('')}
-$('ip6').addEventListener('input',run6);
-var vrows=[];
-function parseList(t){var out=[],bad=null;t.split('\n').forEach(function(l,i){l=l.trim();if(!l)return;var m=/^(.*?)[\s:=,;]+(\d+)$/.exec(l)||/^()(\d+)$/.exec(l);if(!m){bad='Linha '+(i+1)+': escreva o nome e o número de hosts, ex.: "Financeiro 50".';return}var n=+m[2];if(n<1){bad='Linha '+(i+1)+': o número de hosts precisa ser 1 ou mais.';return}out.push({name:m[1].trim()||'Sub-rede '+(out.length+1),hosts:n})});return{list:out,error:bad}}
-function runV(){var r=N.parse($('vnet').value,null),e=$('errv');vrows=[];$('vtb').innerHTML='';$('vsum').textContent='';
- if(r.error){e.textContent=/prefixo/.test(r.error)?'Informe a rede com prefixo, ex.: 192.168.10.0/24.':r.error;return}
- var base=(r.ip&N.mask(r.p))>>>0,res,head;
- if(vmode==='v'){var pl=parseList($('vlist').value);if(pl.error){e.textContent=pl.error;return}if(!pl.list.length){e.textContent='Adicione ao menos uma sub-rede.';return}
-  res=N.vlsm(base,r.p,pl.list);e.textContent=res.error||'';vrows=res.rows;head=['Nome','Pedidos','Rede','Máscara','Primeiro host','Último host','Broadcast','Utilizáveis'];
-  $('vsum').textContent='Usado: '+fmt(res.used)+' de '+fmt(res.size)+' endereços ('+Math.round(res.used/res.size*100)+'%). Livre a partir de '+(res.used<res.size?F(base+res.used):'—')+'.'}
- else{res=N.equal(base,r.p,+$('vn').value);if(res.error){e.textContent=res.error;return}e.textContent='';vrows=res.rows.map(function(c,i){c.name='Sub-rede '+(i+1);return c});head=['Nome','','Rede','Máscara','Primeiro host','Último host','Broadcast','Utilizáveis'];
-  $('vsum').textContent=res.count+' sub-redes /'+res.prefix+' com '+fmt(res.rows[0].usable)+' hosts utilizáveis cada.'}
- $('vth').innerHTML='<tr>'+head.map(function(x){return'<th scope="col">'+x+'</th>'}).join('')+'</tr>';
- $('vtb').innerHTML=vrows.map(function(c){return'<tr><td class="t">'+esc(c.name)+'</td><td>'+(c.need||'')+'</td><td>'+F(c.network)+'/'+c.prefix+'</td><td>'+F(c.mask)+'</td><td>'+F(c.first)+'</td><td>'+F(c.last)+'</td><td>'+(c.prefix>=31?'—':F(c.broadcast))+'</td><td>'+fmt(c.usable)+'</td></tr>'}).join('')}
-['vnet','vlist','vn'].forEach(function(i){$(i).addEventListener('input',runV)});
-function vlink(){var u=location.origin+location.pathname+'?vnet='+encodeURIComponent($('vnet').value.trim());if(vmode==='v')u+='&vlsm='+encodeURIComponent(parseList($('vlist').value).list.map(function(x){return x.name+':'+x.hosts}).join(';'));else u+='&n='+$('vn').value;return u}
-$('vshare').onclick=function(){copy(vlink(),$('vshare'))};
-$('vcsv').onclick=function(){copy('nome;hosts;rede;mascara;primeiro;ultimo;broadcast;utilizaveis\n'+vrows.map(function(c){return[c.name,c.need||'',F(c.network)+'/'+c.prefix,F(c.mask),F(c.first),F(c.last),F(c.broadcast),c.usable].join(';')}).join('\n'),$('vcsv'))};
-var rh='';for(p=8;p<=32;p++){var t=Math.pow(2,32-p),u=p===32?1:p===31?2:t-2;rh+='<tr data-p="'+p+'"><td><button type="button" aria-label="Aplicar /'+p+'">/'+p+'</button></td><td>'+F(N.mask(p))+'</td><td>'+F(~N.mask(p)>>>0)+'</td><td>'+fmt(t)+'</td><td>'+fmt(u)+(p===31?' (RFC 3021)':'')+'</td></tr>'}
-$('ref').innerHTML=rh;$('ref').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var p=b.closest('tr').dataset.p,ip=$('ip').value.trim().split(/[\/\s]/)[0]||'192.168.1.10';$('ip').value=ip+'/'+p;run();$('ip').scrollIntoView({behavior:'smooth',block:'center'});$('ip').focus({preventScroll:true})});
-var v=$('video'),id=v.dataset.id;if(/^[\w-]{11}$/.test(id))v.style.backgroundImage='url(https://i.ytimg.com/vi/'+id+'/hqdefault.jpg)';
-v.querySelector('button').onclick=function(){if(!/^[\w-]{11}$/.test(id)){this.lastChild.textContent='Vídeo em breve';return}var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';f.title=v.dataset.title;f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;v.innerHTML='';v.appendChild(f)};
-var q=new URLSearchParams(location.search);
-if(q.get('ip')){$('ip').value=q.get('ip')+(q.get('p')?'/'+q.get('p'):'')}
-if(q.get('vnet'))$('vnet').value=q.get('vnet');
-if(q.get('vlsm'))$('vlist').value=q.get('vlsm').split(';').map(function(x){var i=x.lastIndexOf(':');return x.slice(0,i)+' '+x.slice(i+1)}).join('\n');
-if(q.get('n')){$('vn').value=q.get('n');$('tabe').click()}
-if(q.get('ip6')){$('ip6').value=q.get('ip6');$('tab6').click()}
-run();runV();
-})();
 </script>
 </body>
 </html>

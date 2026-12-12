@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="TI Ninja">
+  <!-- Símbolo TI Ninja: frente de um RJ45 cuja fenda é a da máscara ninja; os 8 fios na ordem T568B. -->
+  <rect x="22" y="3" width="20" height="9" rx="2.5" fill="#FFFFFF"/>
+  <rect x="5" y="9" width="54" height="52" rx="11" fill="#FFFFFF"/>
+  <rect x="11" y="24" width="42" height="16" rx="3.5" fill="#101010"/>
+  <g>
+    <rect x="13.5" y="26.5" width="3.6" height="11" rx="1" fill="#F07F1A"/>
+    <rect x="13.5" y="29" width="3.6" height="2" fill="#101010"/>
+    <rect x="13.5" y="33.5" width="3.6" height="2" fill="#101010"/>
+    <rect x="18.3" y="26.5" width="3.6" height="11" rx="1" fill="#F07F1A"/>
+    <rect x="23.1" y="26.5" width="3.6" height="11" rx="1" fill="#2BA84A"/>
+    <rect x="23.1" y="29" width="3.6" height="2" fill="#101010"/>
+    <rect x="23.1" y="33.5" width="3.6" height="2" fill="#101010"/>
+    <rect x="27.9" y="26.5" width="3.6" height="11" rx="1" fill="#2B6CD9"/>
+    <rect x="32.7" y="26.5" width="3.6" height="11" rx="1" fill="#2B6CD9"/>
+    <rect x="32.7" y="29" width="3.6" height="2" fill="#101010"/>
+    <rect x="32.7" y="33.5" width="3.6" height="2" fill="#101010"/>
+    <rect x="37.5" y="26.5" width="3.6" height="11" rx="1" fill="#2BA84A"/>
+    <rect x="42.3" y="26.5" width="3.6" height="11" rx="1" fill="#7A4A26"/>
+    <rect x="42.3" y="29" width="3.6" height="2" fill="#101010"/>
+    <rect x="42.3" y="33.5" width="3.6" height="2" fill="#101010"/>
+    <rect x="47.1" y="26.5" width="3.6" height="11" rx="1" fill="#7A4A26"/>
+  </g>
+</svg>

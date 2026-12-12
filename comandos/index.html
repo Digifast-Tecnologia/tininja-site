@@ -7,7 +7,7 @@
   <meta name="description" content="Os comandos mostrados nos vídeos do TI Ninja, prontos para copiar, com a fonte oficial de cada um.">
   <link rel="canonical" href="https://tininja.net/comandos/">
   <meta name="author" content="Eduardo Honorato">
-  <meta name="theme-color" content="#0E223D">
+  <meta name="theme-color" content="#070707">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="TI Ninja">
@@ -19,69 +19,35 @@
   <link rel="icon" href="/assets/favicon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="preload" href="/assets/fonts/chakra-petch-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css">
+
+  <link rel="preload" href="/assets/fonts/geist.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/css/infra.css">
+  <link rel="stylesheet" href="/assets/css/internas.css">
+  <script defer src="/assets/js/infra.js"></script>
+
 </head>
-<body>
-  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
-  <!-- nav:inicio -->
-  <header class="fascia">
-    <a class="marca" href="/">
-      <img src="/assets/img/marca.svg" alt="" width="64" height="64">
-      TI Ninja
-    </a>
-    <nav aria-label="Principal">
-      <a href="/">Início</a>
-      <a href="/calculadora-sub-rede/">Sub-rede</a>
-      <a href="/artigos/">Artigos</a>
-      <a href="/minha-hora/">Minha hora</a>
-      <a href="/quanto-cobrar/">E-book</a>
-      <a href="https://comunidade.tininja.net/">Comunidade</a>
-      <a href="https://avaliacao.tininja.net/">Autoavaliação</a>
-      <a href="/lp/fundamentos-de-rede/">Curso</a>
-    </nav>
-  </header>
-  <!-- nav:fim -->
-
-  <main id="conteudo">
-    <section class="comandos-topo" aria-labelledby="pagina-titulo">
-      <h1 id="pagina-titulo">Comandos dos vídeos</h1>
-      <p class="lede">O que aparece na tela dos vídeos, pronto para copiar. Cada página traz a ordem de uso e a documentação oficial de onde o comando saiu.</p>
-      <ul class="lista-comandos">
-        <li><a href="/comandos/firewall-do-windows/"><strong>Firewall do Windows</strong><span>Porta, etiqueta da rede e regra: o ping que não volta, sem desligar o firewall.</span></a></li>
-      </ul>
-      <p class="miudo">Os vídeos de diagnóstico saem no YouTube. <a class="prosa-link" href="https://www.youtube.com/@tininjaconsult">Ver o canal</a></p>
-    </section>
-  </main>
-
-  <!-- rodape:inicio -->
-  <footer class="rodape">
-    <div class="rodape-marca">
-      <a class="marca" href="/">
-        <img src="/assets/img/marca.svg" alt="" width="64" height="64">
-        TI Ninja
-      </a>
-      <p>TI Ninja · Campinas/SP</p>
-    </div>
-    <nav aria-label="No rodapé">
-      <a href="/">Início</a>
-      <a href="/calculadora-sub-rede/">Sub-rede</a>
-      <a href="/artigos/">Artigos</a>
-      <a href="/minha-hora/">Minha hora</a>
-      <a href="/quanto-cobrar/">E-book</a>
-      <a href="https://comunidade.tininja.net/">Comunidade</a>
-      <a href="https://avaliacao.tininja.net/">Autoavaliação</a>
-      <a href="/lp/fundamentos-de-rede/">Curso</a>
-      <a href="/comandos/" aria-current="page">Comandos dos vídeos</a>
-    </nav>
-    <nav aria-label="Redes">
-      <a href="https://www.youtube.com/@tininjaconsult">YouTube</a>
-      <a href="https://www.instagram.com/consult.tininja/">Instagram</a>
-    </nav>
-    <p><a href="/politica-de-privacidade/">Política de Privacidade</a> · DIGITAL RAPIDO COMERCIO E SERVICOS LTDA · CNPJ 10.491.185/0001-38 · <a href="mailto:contato@tininja.net">contato@tininja.net</a></p>
-    <p>© 2026 TI Ninja</p>
-  </footer>
-  <!-- rodape:fim -->
+<body class="inside">
+<a class="skip" href="#inicio">Pular para o conteúdo</a>
+<!-- nav:inicio -->
+<header><div class="wrap top">
+<a class="brand" href="/"><img alt="" width="40" height="40" src="/assets/img/marca-clara.svg">TI Ninja</a>
+<nav id="nav" aria-label="Principal">
+<details class="drop"><summary>Cursos<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M5 9l7 7 7-7"/></svg></summary><div><a href="/lp/fundamentos-de-rede/">Fundamentos de Rede<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="/lp/proxmox-na-pratica/">Proxmox na Prática<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="/lp/agente-ia-fundamentos/">Assistente TI Ninja<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details>
+<a href="/lp/labs/">TI Ninja Labs</a>
+<details class="drop"><summary>Ferramentas<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M5 9l7 7 7-7"/></svg></summary><div><a href="/calculadora-sub-rede/">Sub-rede<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="/minha-hora/">Valor da hora<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="/comandos/" aria-current="page">Comandos<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="/quanto-cobrar/">E-book de preços<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></details>
+<a href="/artigos/">Artigos</a><a href="/#eduardo">Sobre</a></nav>
+<a class="login" href="https://alunos.tininja.net/">Área do aluno<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<button type="button" class="burger" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M2 7h20M2 17h20"/></svg></button>
+</div></header>
+<!-- nav:fim -->
+<main id="inicio"><section class="banner" style="--photo:url(/assets/img/teclado.webp)"><div class="wrap"><div class="intro"><span class="tag">Biblioteca TI Ninja</span><h1>Comandos <em>dos vídeos.</em></h1><p>Encontre o vídeo e copie os comandos na ordem em que aparecem na tela.</p></div></div></section>
+<div class="wrap catalog"><div id="results">
+<a href="/comandos/firewall-do-windows/"><small>PowerShell</small><div><h2>Firewall do Windows</h2><p>O ping não volta. Confira a porta, o perfil da rede e a regra sem desligar o firewall.</p></div><b>→</b></a>
+</div><div class="actions"><a href="https://www.youtube.com/@tininjaconsult" class="btn hot">Ver o canal ↗</a><a href="/artigos/">Explorar artigos →</a></div></div></main>
+<!-- rodape:inicio -->
+<footer><div class="wrap">
+<div class="footrow"><span class="brand"><img alt="" width="40" height="40" src="/assets/img/marca-clara.svg">TI Ninja</span><a href="/lp/comunidade/">Comunidade</a><a href="/lp/avaliacao/">Autoavaliação</a><a href="https://www.youtube.com/@tininjaconsult">YouTube</a><a href="https://www.instagram.com/consult.tininja/">Instagram</a></div>
+<div class="legal"><span>Digital Rápido Comércio e Serviços Ltda. · CNPJ 10.491.185/0001-38</span><a href="mailto:contato@tininja.net">contato@tininja.net</a><a href="/politica-de-privacidade/">Privacidade</a></div></div></footer>
+<!-- rodape:fim -->
 </body>
 </html>

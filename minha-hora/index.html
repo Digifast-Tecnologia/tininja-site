@@ -7,7 +7,7 @@
   <meta name="description" content="Calcule o custo e o preço mínimo da sua hora técnica a partir dos custos fixos, da retirada, das horas faturáveis, dos impostos e da margem.">
   <link rel="canonical" href="https://tininja.net/minha-hora/">
   <meta name="author" content="Eduardo Honorato">
-  <meta name="theme-color" content="#0E223D">
+  <meta name="theme-color" content="#070707">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="TI Ninja">
@@ -27,172 +27,100 @@
   <link rel="icon" href="/assets/favicon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="preload" href="/assets/img/calculadora-1280.webp" as="image" type="image/webp" imagesrcset="/assets/img/calculadora-640.webp 640w, /assets/img/calculadora-960.webp 960w, /assets/img/calculadora-1280.webp 1280w" imagesizes="(min-width: 900px) 52vw, 100vw">
-  <link rel="preload" href="/assets/fonts/chakra-petch-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/lab.css">
+  <link rel="stylesheet" href="/assets/css/infra.css">
+  <link rel="stylesheet" href="/assets/css/internas.css">
+  <link rel="stylesheet" href="/assets/css/hora.css">
+  <script defer src="/assets/js/infra.js"></script>
 </head>
 <body>
   <a class="skip" href="#conteudo">Ir para o conteúdo</a>
   <!-- nav:inicio -->
-  <header class="fascia">
-    <a class="marca" href="/">
-      <img src="/assets/img/marca.svg" alt="" width="64" height="64">
-      TI Ninja
-    </a>
-    <nav aria-label="Principal">
-      <a href="/">Início</a>
-      <a href="/calculadora-sub-rede/">Sub-rede</a>
-      <a href="/artigos/">Artigos</a>
-      <a href="/minha-hora/" aria-current="page">Minha hora</a>
-      <a href="/quanto-cobrar/">E-book</a>
-      <a href="https://comunidade.tininja.net/">Comunidade</a>
-      <a href="https://avaliacao.tininja.net/">Autoavaliação</a>
-      <a href="/lp/fundamentos-de-rede/">Curso</a>
-    </nav>
-  </header>
-  <!-- nav:fim -->
+<header><div class="wrap top">
+<a class="brand" href="/"><img alt="" width="40" height="40" src="/assets/img/marca-clara.svg">TI Ninja</a>
+<nav id="nav" aria-label="Principal">
+<details class="drop"><summary>Cursos<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M5 9l7 7 7-7"/></svg></summary><div><a href="/lp/fundamentos-de-rede/">Fundamentos de Rede<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="/lp/proxmox-na-pratica/">Proxmox na Prática<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="/lp/agente-ia-fundamentos/">Assistente TI Ninja<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details>
+<a href="/lp/labs/">TI Ninja Labs</a>
+<details class="drop"><summary>Ferramentas<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M5 9l7 7 7-7"/></svg></summary><div><a href="/calculadora-sub-rede/">Sub-rede<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="/minha-hora/" aria-current="page">Valor da hora<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="/comandos/">Comandos<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="/quanto-cobrar/">E-book de preços<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></details>
+<a href="/artigos/">Artigos</a><a href="/#eduardo">Sobre</a></nav>
+<a class="login" href="https://alunos.tininja.net/">Área do aluno<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<button type="button" class="burger" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M2 7h20M2 17h20"/></svg></button>
+</div></header>
+<!-- nav:fim -->
 
   <main id="conteudo">
-    <section class="fachada" aria-labelledby="pagina-titulo">
-      <div>
-        <h1 id="pagina-titulo">Quanto vale a sua hora</h1>
-        <p class="lede"><strong>Cobrar o que o vizinho cobra não é conta; é palpite.</strong> Aqui a conta tem cinco números: o que a operação custa, o que você quer retirar, as horas que de fato dá para faturar, o imposto e a margem. O preço mínimo aparece enquanto você digita.</p>
-        <a class="placa placa-lima" href="#conta">Fazer a minha conta</a>
+<section class="hr-page" aria-labelledby="hr-title">
+  <div class="wrap">
+    <span class="tag">Calculadora de serviços de TI</span>
+    <h1 id="hr-title">Quanto vale a sua hora?</h1>
+    <p>Troque os valores de exemplo pelos seus. O preço mínimo muda enquanto você digita.</p>
+    <form class="hr-form" data-calc id="conta" novalidate>
+      <div class="hr-rail" aria-hidden="true">Preço mínimo <strong data-out="preco">R$ 93,75</strong></div>
+      <div class="hr-inputs">
+        <div class="hr-top"><h2>Seu mês</h2><button type="reset"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10a8.5 8.5 0 1 1 1.7 8M4 4v6h6"/></svg>Restaurar exemplo</button></div>
+      <div class="hr-field">
+        <label for="hr-cf">Custos fixos mensais</label>
+        <span class="hr-control"><span aria-hidden="true">R$</span><input id="hr-cf" aria-describedby="hr-help-cf" name="cf" data-kind="money" inputmode="decimal" autocomplete="off" spellcheck="false" value="1.000,00"></span>
+        <span id="hr-help-cf" class="hr-hint">Internet, ferramentas, contador e outras despesas recorrentes.</span>
       </div>
-      <div class="janela">
-        <picture>
-          <source type="image/webp" srcset="/assets/img/calculadora-640.webp 640w, /assets/img/calculadora-960.webp 960w, /assets/img/calculadora-1280.webp 1280w" sizes="(min-width: 900px) 52vw, 100vw">
-          <img src="/assets/img/calculadora-1280.jpg" width="1280" height="960" alt="Vista de cima de um alicate de crimpar, conectores RJ45, um cabo descascado com os oito fios coloridos e uma calculadora." fetchpriority="high" decoding="async">
-        </picture>
+      <div class="hr-field">
+        <label for="hr-r">Retirada mensal</label>
+        <span class="hr-control"><span aria-hidden="true">R$</span><input id="hr-r" aria-describedby="hr-help-r" name="r" data-kind="money" inputmode="decimal" autocomplete="off" spellcheck="false" value="5.000,00"></span>
+        <span id="hr-help-r" class="hr-hint">Quanto você quer levar para casa todo mês.</span>
       </div>
-    </section>
-
-    <section class="conta" id="conta" aria-labelledby="conta-titulo">
-      <div class="faixa">
-        <form class="conta-grid" data-calc novalidate>
-          <div class="conta-intro">
-            <h2 id="conta-titulo">A conta</h2>
-            <p>Exemplo fictício: troque pelos seus números. Cada campo abaixo diz o que entra nele.</p>
-            <p class="nota">Custos fixos R$ 1.000, retirada R$ 5.000, 80 horas faturáveis, imposto 10% e margem 10%. A conta dá custo R$ 75,00 e preço mínimo R$ 93,75. Não é um preço sugerido.</p>
-          </div>
-
-          <div class="resultado">
-            <span class="tubo-fixo" aria-hidden="true"></span>
-            <p class="resultado-rotulo">Preço mínimo da hora</p>
-            <p class="preco-valor" data-out="preco">R$&nbsp;93,75</p>
-            <p class="custo-linha">Custo da hora <strong data-out="custo">R$&nbsp;75,00</strong></p>
-            <p class="formula">Custo = (CF + R) ÷ H. Preço mínimo = custo ÷ (1 − I − M).</p>
-            <div class="barra" data-bar role="img" aria-label="Divisão do preço mínimo: 80% cobre custo e retirada, 10% é imposto, 10% é margem.">
-              <span data-seg="custo"></span>
-              <span data-seg="imposto"></span>
-              <span data-seg="margem"></span>
-            </div>
-            <ul class="legenda">
-              <li><span class="amostra custo" aria-hidden="true"></span> Custo e retirada</li>
-              <li><span class="amostra imposto" aria-hidden="true"></span> Imposto</li>
-              <li><span class="amostra margem" aria-hidden="true"></span> Margem</li>
-            </ul>
-            <h3>No mês</h3>
-            <dl class="mes">
-              <div><dt>Faturamento mínimo</dt><dd data-out="faturamento">R$&nbsp;7.500,00</dd></div>
-              <div><dt>Impostos</dt><dd data-out="impostos">R$&nbsp;750,00</dd></div>
-              <div><dt>Margem</dt><dd data-out="margem-mes">R$&nbsp;750,00</dd></div>
-              <div><dt>Cobre custos e retirada</dt><dd data-out="cobertura">R$&nbsp;6.000,00</dd></div>
-            </dl>
-            <div class="acoes">
-              <button class="placa placa-lima" type="button" data-copy>Copiar resultado</button>
-              <button class="placa placa-vidro" type="button" data-share hidden>Compartilhar</button>
-            </div>
-            <p class="status" data-status role="status"></p>
-            <p class="erro" data-error role="alert" hidden></p>
-          </div>
-
-          <div class="fields">
-            <label class="field">
-              <span class="field-nome">Custos fixos mensais <small>CF</small></span>
-              <span class="controle">
-                <span class="adorn" aria-hidden="true">R$</span>
-                <input name="cf" data-kind="money" inputmode="decimal" autocomplete="off" spellcheck="false" value="1.000,00" aria-describedby="ajuda-cf">
-              </span>
-              <span class="field-help" id="ajuda-cf">O que sai todo mês mesmo sem chamado: ferramentas, contador, internet, deslocamento fixo. Não inclui o que você quer retirar para viver.</span>
-            </label>
-            <label class="field">
-              <span class="field-nome">Retirada desejada <small>R</small></span>
-              <span class="controle">
-                <span class="adorn" aria-hidden="true">R$</span>
-                <input name="r" data-kind="money" inputmode="decimal" autocomplete="off" spellcheck="false" value="5.000,00" aria-describedby="ajuda-r">
-              </span>
-              <span class="field-help" id="ajuda-r">O que você quer levar para casa no mês. Entra como salário da conta, não como lucro da empresa.</span>
-            </label>
-            <label class="field">
-              <span class="field-nome">Horas faturáveis, não trabalhadas <small>H</small></span>
-              <span class="controle">
-                <span class="adorn" aria-hidden="true">h</span>
-                <input name="h" data-kind="hours" inputmode="decimal" autocomplete="off" spellcheck="false" value="80" aria-describedby="ajuda-h">
-              </span>
-              <span class="field-help" id="ajuda-h">Só as que dá para cobrar de um cliente. Deslocamento, estudo e o tempo de organizar a semana não entram. Precisa ser maior que zero.</span>
-            </label>
-            <label class="field">
-              <span class="field-nome">Impostos <small>I</small></span>
-              <span class="controle">
-                <span class="adorn" aria-hidden="true">%</span>
-                <input name="i" data-kind="percent" inputmode="decimal" autocomplete="off" spellcheck="false" value="10" aria-describedby="ajuda-i">
-              </span>
-              <span class="field-help" id="ajuda-i">Percentual que sai da nota. Some os tributos que incidem sobre o serviço que você emite. O campo é a taxa, não o valor em reais.</span>
-            </label>
-            <label class="field">
-              <span class="field-nome">Margem de lucro <small>M</small></span>
-              <span class="controle">
-                <span class="adorn" aria-hidden="true">%</span>
-                <input name="m" data-kind="percent" inputmode="decimal" autocomplete="off" spellcheck="false" value="10" aria-describedby="ajuda-m">
-              </span>
-              <span class="field-help" id="ajuda-m">O percentual que sobra na empresa depois de cobrir custo, retirada e imposto. Imposto mais margem precisam ficar abaixo de 100%.</span>
-            </label>
-          </div>
-          <div class="dock" aria-hidden="true">
-            <span>Preço mínimo</span>
-            <strong data-out="preco">R$&nbsp;93,75</strong>
-          </div>
-        </form>
-        <p class="planilha"><a href="https://docs.google.com/spreadsheets/d/1T56l2xeBYylC_3cJQ-Hs3r6veyafsEjzD5A6wfoIFFw/copy" target="_blank" rel="noopener noreferrer">Prefere planilha? Faça uma cópia no Google Sheets<span class="sr"> (abre em outra aba)</span></a></p>
-        <div class="com-numero">
-          <h3>Com o número na mão</h3>
-          <p>O preço mínimo é o piso. O cliente só vê uma proposta. O guia gratuito mostra como fechar essa conta em uma página e o que fica fora dela.</p>
-          <p><a class="placa placa-lima" href="/quanto-cobrar/">Baixar o guia Quanto cobrar em TI</a></p>
+      <div class="hr-field">
+        <label for="hr-h">Horas faturáveis no mês</label>
+        <span class="hr-control"><span aria-hidden="true">h</span><input id="hr-h" aria-describedby="hr-help-h" name="h" data-kind="hours" inputmode="decimal" autocomplete="off" spellcheck="false" value="80"></span>
+        <span id="hr-help-h" class="hr-hint">Conte só as horas que você cobra dos clientes.</span>
+      </div>
+      <div class="hr-field">
+        <label for="hr-i">Impostos</label>
+        <span class="hr-control"><span aria-hidden="true">%</span><input id="hr-i" aria-describedby="hr-help-i" name="i" data-kind="percent" inputmode="decimal" autocomplete="off" spellcheck="false" value="10"></span>
+        <span id="hr-help-i" class="hr-hint">Some os percentuais dos tributos sobre a nota de serviço.</span>
+      </div>
+      <div class="hr-field">
+        <label for="hr-m">Margem de lucro</label>
+        <span class="hr-control"><span aria-hidden="true">%</span><input id="hr-m" aria-describedby="hr-help-m" name="m" data-kind="percent" inputmode="decimal" autocomplete="off" spellcheck="false" value="10"></span>
+        <span id="hr-help-m" class="hr-hint">O percentual que sobra para a empresa depois das despesas, da retirada e dos impostos.</span>
+      </div>
+        <p class="hr-error" data-error role="alert" hidden></p>
+      </div>
+      <div class="hr-output">
+        <h2>Preço mínimo por hora</h2>
+        <strong class="preco-valor" data-out="preco" aria-live="polite">R$ 93,75</strong>
+        <div class="hr-cost">Custo por hora <b data-out="custo">R$ 75,00</b></div>
+        <div class="hr-bar" data-bar role="img" aria-label="Composição do preço"><span></span><span></span><span></span></div>
+        <div class="hr-key" aria-hidden="true"><span>Custos e retirada</span><span>Impostos</span><span>Margem</span></div>
+        <dl>
+          <div><dt>Faturamento mínimo mensal</dt><dd data-out="faturamento">R$ 7.500,00</dd></div>
+          <div><dt>Custos e retirada</dt><dd data-out="cobertura">R$ 6.000,00</dd></div>
+          <div><dt>Impostos</dt><dd data-out="impostos">R$ 750,00</dd></div>
+          <div><dt>Margem de lucro</dt><dd data-out="margem-mes">R$ 750,00</dd></div>
+        </dl>
+        <div class="hr-copy">
+          <button type="button" class="btn hot" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg>Copiar resultado</button>
+          <button type="button" class="btn ghost" data-share hidden>Compartilhar</button>
         </div>
+        <span data-status role="status"></span>
       </div>
-    </section>
+    </form>
+    <div class="hr-extra">
+      <details><summary>Como funciona a conta?</summary>
+      <p>Some os custos fixos e a retirada mensal. Divida pelas horas faturáveis para descobrir o custo por hora.</p>
+      <p>No exemplo, R$ 6.000 divididos por 80 horas dão R$ 75 por hora. Se 10% do preço vão para impostos e 10% ficam de margem, sobram 80% para cobrir os R$ 75. Divida R$ 75 por 0,80 e você chega a R$ 93,75.</p></details>
+      <a href="https://docs.google.com/spreadsheets/d/1T56l2xeBYylC_3cJQ-Hs3r6veyafsEjzD5A6wfoIFFw/copy" target="_blank" rel="noopener noreferrer">Copiar planilha no Google Sheets ↗</a>
+    </div>
+    <div class="hr-guide"><div><h2>Da conta à proposta</h2><p>Veja como apresentar o orçamento ao cliente e deixar claro o que o serviço inclui.</p></div><a class="btn hot" href="/quanto-cobrar/">Ver o guia gratuito →</a></div>
+  </div>
+</section>
+<script defer src="/assets/js/hora.js"></script>
   </main>
 
   <!-- rodape:inicio -->
-  <footer class="rodape">
-    <div class="rodape-marca">
-      <a class="marca" href="/">
-        <img src="/assets/img/marca.svg" alt="" width="64" height="64">
-        TI Ninja
-      </a>
-      <p>TI Ninja · Campinas/SP</p>
-    </div>
-    <nav aria-label="No rodapé">
-      <a href="/">Início</a>
-      <a href="/calculadora-sub-rede/">Sub-rede</a>
-      <a href="/artigos/">Artigos</a>
-      <a href="/minha-hora/" aria-current="page">Minha hora</a>
-      <a href="/quanto-cobrar/">E-book</a>
-      <a href="https://comunidade.tininja.net/">Comunidade</a>
-      <a href="https://avaliacao.tininja.net/">Autoavaliação</a>
-      <a href="/lp/fundamentos-de-rede/">Curso</a>
-      <a href="/comandos/">Comandos dos vídeos</a>
-    </nav>
-    <nav aria-label="Redes">
-      <a href="https://www.youtube.com/@tininjaconsult">YouTube</a>
-      <a href="https://www.instagram.com/consult.tininja/">Instagram</a>
-    </nav>
-    <p><a href="/politica-de-privacidade/">Política de Privacidade</a> · DIGITAL RAPIDO COMERCIO E SERVICOS LTDA · CNPJ 10.491.185/0001-38 · <a href="mailto:contato@tininja.net">contato@tininja.net</a></p>
-    <p>© 2026 TI Ninja</p>
-  </footer>
-  <!-- rodape:fim -->
+<footer><div class="wrap">
+<div class="footrow"><span class="brand"><img alt="" width="40" height="40" src="/assets/img/marca-clara.svg">TI Ninja</span><a href="/lp/comunidade/">Comunidade</a><a href="/lp/avaliacao/">Autoavaliação</a><a href="https://www.youtube.com/@tininjaconsult">YouTube</a><a href="https://www.instagram.com/consult.tininja/">Instagram</a></div>
+<div class="legal"><span>Digital Rápido Comércio e Serviços Ltda. · CNPJ 10.491.185/0001-38</span><a href="mailto:contato@tininja.net">contato@tininja.net</a><a href="/politica-de-privacidade/">Privacidade</a></div></div></footer>
+<!-- rodape:fim -->
   <script type="module" src="/assets/js/site.js"></script>
 </body>
 </html>

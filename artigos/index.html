@@ -7,7 +7,7 @@
   <meta name="description" content="Artigos sobre DHCP, VLAN, roteadores, UPnP, segurança e carreira em redes, com exemplos práticos para técnicos de suporte e iniciantes em TI.">
   <link rel="canonical" href="https://tininja.net/artigos/">
   <meta name="author" content="Eduardo Honorato">
-  <meta name="theme-color" content="#0E223D">
+  <meta name="theme-color" content="#070707">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="TI Ninja">
@@ -30,9 +30,6 @@
   <link rel="icon" href="/assets/favicon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="preload" href="/assets/fonts/chakra-petch-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -123,91 +120,45 @@
     }
   ]
 }</script>
+
+  <link rel="preload" href="/assets/fonts/geist.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/css/infra.css">
+  <link rel="stylesheet" href="/assets/css/internas.css">
+  <script defer src="/assets/js/infra.js"></script>
+
+<script defer src="/assets/js/internas.js"></script>
+<script defer src="/assets/js/comandos.js"></script>
 </head>
-<body>
-  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
-  <!-- nav:inicio -->
-  <header class="fascia">
-    <a class="marca" href="/">
-      <img src="/assets/img/marca.svg" alt="" width="64" height="64">
-      TI Ninja
-    </a>
-    <nav aria-label="Principal">
-      <a href="/">Início</a>
-      <a href="/calculadora-sub-rede/">Sub-rede</a>
-      <a href="/artigos/" aria-current="page">Artigos</a>
-      <a href="/minha-hora/">Minha hora</a>
-      <a href="/quanto-cobrar/">E-book</a>
-      <a href="https://comunidade.tininja.net/">Comunidade</a>
-      <a href="https://avaliacao.tininja.net/">Autoavaliação</a>
-      <a href="/lp/fundamentos-de-rede/">Curso</a>
-    </nav>
-  </header>
-  <!-- nav:fim -->
-  <main id="conteudo" class="artigos artigos-hub">
-    <nav class="migalhas" aria-label="Migalha de pão"><ol><li><a href="/">Início</a></li><li><span aria-current="page">Artigos</span></li></ol></nav>
-    <article>
-      <header class="artigo-topo">
-        <h1>Artigos de redes e infraestrutura</h1>
-        <p class="lede">Do primeiro IP ao diagnóstico da rede. Explicações e exemplos para quem está começando em TI ou trabalha no suporte e quer avançar para Analista de Infraestrutura e Redes.</p>
-        <p class="nota artigo-meta">Por Eduardo Honorato · Publicado em <time datetime="2026-10-24">24/10/2026</time> · Atualizado em <time datetime="2026-10-24">24/10/2026</time></p>
-      </header>
-      <section aria-labelledby="categorias-titulo">
-<h2 id="categorias-titulo">Aprenda por assunto</h2>
-<div class="artigos-grade">
-<section class="artigo-card"><h3>Conceitos de rede</h3><p>Entenda a distribuição de endereços e a separação lógica da rede.</p><ul><li><a href="/artigos/o-que-e-dhcp/">O que é DHCP e como funciona: IP, máscara, gateway e DNS</a></li><li><a href="/artigos/o-que-e-vlan/">O que é VLAN e quando separar uma rede em VLANs</a></li></ul></section>
-<section class="artigo-card"><h3>Roteador e acesso</h3><p>Localize o gateway, entre no painel e configure o roteador.</p><ul><li><a href="/artigos/192-168-1-1-nao-abre/">192.168.1.1 não abre? Como achar o IP do roteador</a></li><li><a href="/artigos/como-configurar-roteador/">Como configurar um roteador do zero: WAN, LAN e Wi-Fi</a></li></ul></section>
-<section class="artigo-card"><h3>Segurança de redes</h3><p>Revise serviços, acessos, registros e recuperação.</p><ul><li><a href="/artigos/upnp-e-seguro-desativar/">UPnP é seguro? O que é e como desativar no roteador</a></li><li><a href="/artigos/seguranca-de-rede-pequena-empresa/">Segurança de rede para pequena empresa: checklist de TI</a></li></ul></section>
-<section class="artigo-card"><h3>Carreira em redes</h3><p>Pratique a base para avançar como Analista de Infraestrutura e Redes.</p><ul><li><a href="/artigos/carreira-em-redes/">Carreira em redes: por onde começar a estudar</a></li></ul></section>
-</div></section>
-<section class="passo" id="todos"><h2>Todos os artigos</h2>
-<ul class="lista-comandos">
-<li><a href="/artigos/o-que-e-dhcp/"><strong>O que é DHCP e como funciona: IP, máscara, gateway e DNS</strong><span>IP, máscara, gateway, DNS, concessão e diagnóstico da distribuição automática.</span></a></li>
-<li><a href="/artigos/o-que-e-vlan/"><strong>O que é VLAN e quando separar uma rede em VLANs</strong><span>Portas de acesso, trunk, sub-redes e comunicação entre grupos lógicos.</span></a></li>
-<li><a href="/artigos/192-168-1-1-nao-abre/"><strong>192.168.1.1 não abre? Como achar o IP do roteador</strong><span>Localize o gateway e confira a conexão antes de considerar o reset.</span></a></li>
-<li><a href="/artigos/como-configurar-roteador/"><strong>Como configurar um roteador do zero: WAN, LAN e Wi-Fi</strong><span>Organize WAN, LAN, DHCP, Wi-Fi e testes conforme o equipamento e a operadora.</span></a></li>
-<li><a href="/artigos/upnp-e-seguro-desativar/"><strong>UPnP é seguro? O que é e como desativar no roteador</strong><span>Identifique dependências e planeje a desativação do UPnP com testes.</span></a></li>
-<li><a href="/artigos/seguranca-de-rede-pequena-empresa/"><strong>Segurança de rede para pequena empresa: checklist de TI</strong><span>Inventário, acessos, firmware, segmentação, logs e recuperação.</span></a></li>
-<li><a href="/artigos/carreira-em-redes/"><strong>Carreira em redes: por onde começar a estudar</strong><span>Estude com laboratório, comandos e documentação.</span></a></li>
-</ul><p class="nota">Na prática: <a href="/calculadora-sub-rede/">calculadora de sub-rede</a> e <a href="/comandos/">comandos dos vídeos</a>.</p></section>
-      <section class="passo" id="perguntas"><h2>Perguntas frequentes</h2>
+<body class="inside">
+<a class="skip" href="#inicio">Pular para o conteúdo</a>
+<!-- nav:inicio -->
+<header><div class="wrap top">
+<a class="brand" href="/"><img alt="" width="40" height="40" src="/assets/img/marca-clara.svg">TI Ninja</a>
+<nav id="nav" aria-label="Principal">
+<details class="drop"><summary>Cursos<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M5 9l7 7 7-7"/></svg></summary><div><a href="/lp/fundamentos-de-rede/">Fundamentos de Rede<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="/lp/proxmox-na-pratica/">Proxmox na Prática<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="/lp/agente-ia-fundamentos/">Assistente TI Ninja<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details>
+<a href="/lp/labs/">TI Ninja Labs</a>
+<details class="drop"><summary>Ferramentas<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M5 9l7 7 7-7"/></svg></summary><div><a href="/calculadora-sub-rede/">Sub-rede<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="/minha-hora/">Valor da hora<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="/comandos/">Comandos<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="/quanto-cobrar/">E-book de preços<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></details>
+<a href="/artigos/" aria-current="page">Artigos</a><a href="/#eduardo">Sobre</a></nav>
+<a class="login" href="https://alunos.tininja.net/">Área do aluno<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<button type="button" class="burger" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M2 7h20M2 17h20"/></svg></button>
+</div></header>
+<!-- nav:fim -->
+<main id="inicio"><section class="banner" style="--photo:url(/assets/img/roteador.webp)"><div class="wrap"><div class="intro"><span class="tag">Biblioteca TI Ninja</span><h1>Artigos de <em>redes.</em></h1><p>Entenda como a rede funciona e investigue os problemas que aparecem no suporte.</p></div></div></section><div class="wrap catalog"><div class="filter"><div><button type="button" aria-pressed="true">Todos</button><button type="button" aria-pressed="false">Redes</button><button type="button" aria-pressed="false">Roteadores</button><button type="button" aria-pressed="false">Segurança</button><button type="button" aria-pressed="false">Carreira</button></div><input type="search" id="query" aria-label="Pesquisar artigos" placeholder="Buscar nos artigos"></div>
+    <div id="results"><a data-topic="Redes" href="/artigos/o-que-e-dhcp/"><small>Redes</small><div><h2>O que é DHCP e como funciona: IP, máscara, gateway e DNS</h2><p>IP, máscara, gateway, DNS, concessão e diagnóstico da distribuição automática.</p></div><b>→</b></a><a data-topic="Redes" href="/artigos/o-que-e-vlan/"><small>Redes</small><div><h2>O que é VLAN e quando separar uma rede em VLANs</h2><p>Portas de acesso, trunk, sub-redes e comunicação entre grupos lógicos.</p></div><b>→</b></a><a data-topic="Roteadores" href="/artigos/192-168-1-1-nao-abre/"><small>Roteadores</small><div><h2>192.168.1.1 não abre? Como achar o IP do roteador</h2><p>Localize o gateway e confira a conexão antes de considerar o reset.</p></div><b>→</b></a><a data-topic="Roteadores" href="/artigos/como-configurar-roteador/"><small>Roteadores</small><div><h2>Como configurar um roteador do zero: WAN, LAN e Wi-Fi</h2><p>Organize WAN, LAN, DHCP, Wi-Fi e testes conforme o equipamento e a operadora.</p></div><b>→</b></a><a data-topic="Segurança" href="/artigos/upnp-e-seguro-desativar/"><small>Segurança</small><div><h2>UPnP é seguro? O que é e como desativar no roteador</h2><p>Identifique dependências e planeje a desativação do UPnP com testes.</p></div><b>→</b></a><a data-topic="Segurança" href="/artigos/seguranca-de-rede-pequena-empresa/"><small>Segurança</small><div><h2>Segurança de rede para pequena empresa: checklist de TI</h2><p>Inventário, acessos, firmware, segmentação, logs e recuperação.</p></div><b>→</b></a><a data-topic="Carreira" href="/artigos/carreira-em-redes/"><small>Carreira</small><div><h2>Carreira em redes: por onde começar a estudar</h2><p>Estude com laboratório, comandos e documentação.</p></div><b>→</b></a></div><p id="empty" role="status" hidden>Nenhum artigo encontrado. <button>Limpar filtros</button></p>
+    <div class="prose"><section class="passo" id="perguntas"><h2>Perguntas frequentes</h2>
 <details><summary>Por onde começar a estudar redes?</summary><p>Comece pelo artigo sobre DHCP para entender como o computador recebe sua configuração. Depois, pratique a identificação do gateway no guia de acesso ao roteador e explore a calculadora de sub-rede.</p></details>
 <details><summary>Preciso comprar um curso para ler os artigos?</summary><p>Não. Os artigos e a calculadora de sub-rede são gratuitos. O Fundamentos de Rede tem página própria, acessível pelo link ao final.</p></details>
 </section>
-    </article>
+
     <section class="artigo-cta" id="proximo-passo" aria-labelledby="cta-titulo">
 <h2 id="cta-titulo">Quer praticar com método?</h2>
 <p>Conheça o Fundamentos de Rede, o curso de entrada da TI Ninja.</p>
 <a class="placa placa-lima" href="/lp/fundamentos-de-rede/?utm_source=site&amp;utm_medium=artigo&amp;utm_content=indice">Conhecer o Fundamentos de Rede</a>
-</section>
-  </main>
-  <!-- rodape:inicio -->
-  <footer class="rodape">
-    <div class="rodape-marca">
-      <a class="marca" href="/">
-        <img src="/assets/img/marca.svg" alt="" width="64" height="64">
-        TI Ninja
-      </a>
-      <p>TI Ninja · Campinas/SP</p>
-    </div>
-    <nav aria-label="No rodapé">
-      <a href="/">Início</a>
-      <a href="/calculadora-sub-rede/">Sub-rede</a>
-      <a href="/artigos/" aria-current="page">Artigos</a>
-      <a href="/minha-hora/">Minha hora</a>
-      <a href="/quanto-cobrar/">E-book</a>
-      <a href="https://comunidade.tininja.net/">Comunidade</a>
-      <a href="https://avaliacao.tininja.net/">Autoavaliação</a>
-      <a href="/lp/fundamentos-de-rede/">Curso</a>
-      <a href="/comandos/">Comandos dos vídeos</a>
-    </nav>
-    <nav aria-label="Redes">
-      <a href="https://www.youtube.com/@tininjaconsult">YouTube</a>
-      <a href="https://www.instagram.com/consult.tininja/">Instagram</a>
-    </nav>
-    <p><a href="/politica-de-privacidade/">Política de Privacidade</a> · DIGITAL RAPIDO COMERCIO E SERVICOS LTDA · CNPJ 10.491.185/0001-38 · <a href="mailto:contato@tininja.net">contato@tininja.net</a></p>
-    <p>© 2026 TI Ninja</p>
-  </footer>
-  <!-- rodape:fim -->
+</section></div></div></main>
+<!-- rodape:inicio -->
+<footer><div class="wrap">
+<div class="footrow"><span class="brand"><img alt="" width="40" height="40" src="/assets/img/marca-clara.svg">TI Ninja</span><a href="/lp/comunidade/">Comunidade</a><a href="/lp/avaliacao/">Autoavaliação</a><a href="https://www.youtube.com/@tininjaconsult">YouTube</a><a href="https://www.instagram.com/consult.tininja/">Instagram</a></div>
+<div class="legal"><span>Digital Rápido Comércio e Serviços Ltda. · CNPJ 10.491.185/0001-38</span><a href="mailto:contato@tininja.net">contato@tininja.net</a><a href="/politica-de-privacidade/">Privacidade</a></div></div></footer>
+<!-- rodape:fim -->
 </body>
 </html>
