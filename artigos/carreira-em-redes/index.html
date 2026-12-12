@@ -7,7 +7,7 @@
   <meta name="description" content="Por onde começar em redes: endereçamento, DHCP, VLAN e comandos de diagnóstico, com laboratório e registro do que você aprende.">
   <link rel="canonical" href="https://tininja.net/artigos/carreira-em-redes/">
   <meta name="author" content="Eduardo Honorato">
-  <meta name="theme-color" content="#0E223D">
+  <meta name="theme-color" content="#070707">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="TI Ninja">
@@ -30,9 +30,6 @@
   <link rel="icon" href="/assets/favicon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="preload" href="/assets/fonts/chakra-petch-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -127,36 +124,35 @@
     }
   ]
 }</script>
+
+  <link rel="preload" href="/assets/fonts/geist.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/css/infra.css">
+  <link rel="stylesheet" href="/assets/css/internas.css">
+  <script defer src="/assets/js/infra.js"></script>
+
+<script defer src="/assets/js/internas.js"></script>
+<script defer src="/assets/js/comandos.js"></script>
 </head>
-<body>
-  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
-  <!-- nav:inicio -->
-  <header class="fascia">
-    <a class="marca" href="/">
-      <img src="/assets/img/marca.svg" alt="" width="64" height="64">
-      TI Ninja
-    </a>
-    <nav aria-label="Principal">
-      <a href="/">Início</a>
-      <a href="/calculadora-sub-rede/">Sub-rede</a>
-      <a href="/artigos/">Artigos</a>
-      <a href="/minha-hora/">Minha hora</a>
-      <a href="/quanto-cobrar/">E-book</a>
-      <a href="https://comunidade.tininja.net/">Comunidade</a>
-      <a href="https://avaliacao.tininja.net/">Autoavaliação</a>
-      <a href="/lp/fundamentos-de-rede/">Curso</a>
-    </nav>
-  </header>
-  <!-- nav:fim -->
-  <main id="conteudo" class="artigos artigo">
-    <nav class="migalhas" aria-label="Migalha de pão"><ol><li><a href="/">Início</a></li><li><a href="/artigos/">Artigos</a></li><li><span aria-current="page">Carreira em redes: por onde começar a estudar</span></li></ol></nav>
-    <article>
-      <header class="artigo-topo">
+<body class="inside">
+<a class="skip" href="#inicio">Pular para o conteúdo</a>
+<!-- nav:inicio -->
+<header><div class="wrap top">
+<a class="brand" href="/"><img alt="" width="40" height="40" src="/assets/img/marca-clara.svg">TI Ninja</a>
+<nav id="nav" aria-label="Principal">
+<details class="drop"><summary>Cursos<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M5 9l7 7 7-7"/></svg></summary><div><a href="/lp/fundamentos-de-rede/">Fundamentos de Rede<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="/lp/proxmox-na-pratica/">Proxmox na Prática<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="/lp/agente-ia-fundamentos/">Assistente TI Ninja<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details>
+<a href="/lp/labs/">TI Ninja Labs</a>
+<details class="drop"><summary>Ferramentas<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M5 9l7 7 7-7"/></svg></summary><div><a href="/calculadora-sub-rede/">Sub-rede<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="/minha-hora/">Valor da hora<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="/comandos/">Comandos<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="/quanto-cobrar/">E-book de preços<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></details>
+<a href="/artigos/">Artigos</a><a href="/#eduardo">Sobre</a></nav>
+<a class="login" href="https://alunos.tininja.net/">Área do aluno<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<button type="button" class="burger" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M2 7h20M2 17h20"/></svg></button>
+</div></header>
+<!-- nav:fim -->
+<main id="inicio"><div class="readtop pale"><div class="wrap"><a href="/artigos/" class="tag">Artigos &nbsp;/&nbsp; Carreira</a>
         <h1>Carreira em redes: por onde começar a estudar rumo a Analista de Infraestrutura e Redes</h1>
         <p class="lede">Um computador mudou de mesa e perdeu acesso a um recurso. Em vez de reiniciar equipamentos, registre a conexão e compare com o plano da rede.</p>
         <p class="nota artigo-meta">Por Eduardo Honorato · Publicado em <time datetime="2026-10-24">24/10/2026</time> · Atualizado em <time datetime="2026-10-24">24/10/2026</time></p>
-      </header>
-      <nav class="artigo-sumario" aria-labelledby="sumario-titulo"><h2 id="sumario-titulo">Neste artigo</h2><ul><li><a href="#area">O que é infraestrutura e redes?</a></li><li><a href="#dia-a-dia">O dia a dia de um Analista de Infraestrutura e Redes</a></li><li><a href="#trilha">Trilha de estudo: da configuração ao monitoramento</a></li><li><a href="#ferramentas">Comandos para começar: ipconfig, ping, tracert e nslookup</a></li><li><a href="#laboratorio">Como praticar: laboratório simples e mudanças controladas</a></li><li><a href="#documentacao">Documente: diagrama de rede e caderno de comandos</a></li><li><a href="#erros">Erros de iniciante: decorar e pular endereçamento</a></li><li><a href="#depois">Para onde ir depois</a></li><li><a href="#perguntas">Perguntas frequentes</a></li><li><a href="#fontes">Fontes oficiais</a></li><li><a href="#leia-tambem">Leia também</a></li></ul></nav>
+      </div></div>
+    <div class="wrap reading"><aside class="artigo-sumario" aria-labelledby="sumario-titulo"><h2 id="sumario-titulo">Neste artigo</h2><ul><li><a href="#area">O que é infraestrutura e redes?</a></li><li><a href="#dia-a-dia">O dia a dia de um Analista de Infraestrutura e Redes</a></li><li><a href="#trilha">Trilha de estudo: da configuração ao monitoramento</a></li><li><a href="#ferramentas">Comandos para começar: ipconfig, ping, tracert e nslookup</a></li><li><a href="#laboratorio">Como praticar: laboratório simples e mudanças controladas</a></li><li><a href="#documentacao">Documente: diagrama de rede e caderno de comandos</a></li><li><a href="#erros">Erros de iniciante: decorar e pular endereçamento</a></li><li><a href="#depois">Para onde ir depois</a></li><li><a href="#perguntas">Perguntas frequentes</a></li><li><a href="#fontes">Fontes oficiais</a></li><li><a href="#leia-tambem">Leia também</a></li></ul></aside><article class="prose">
 <section class="passo" id="area"><h2>O que é infraestrutura e redes?</h2>
 <p>Para começar uma carreira em redes de computadores, vale entender o ambiente antes de decorar comandos. Infraestrutura e redes reúne o trabalho de manter a base tecnológica que permite aos dispositivos, sistemas e pessoas se comunicarem.</p>
 <p>Suporte técnico costuma começar pela dificuldade apresentada por uma pessoa; infraestrutura amplia o olhar para o ambiente compartilhado. Desenvolvimento trabalha na construção e evolução de software. Essas atividades podem se cruzar, e a divisão depende da equipe: não são fronteiras rígidas nem uma classificação de importância.</p>
@@ -215,40 +211,16 @@
 <li><a href="https://learn.microsoft.com/pt-br/troubleshoot/windows-client/networking/tcpip-addressing-and-subnetting">Microsoft Learn — endereçamento TCP/IP e sub-redes</a></li>
 </ul><p class="nota">Links conferidos em 24/10/2026. Guias de fabricante não definem menus universais.</p></section>
 <section class="passo" id="leia-tambem"><h2>Leia também</h2><ul><li><a href="/artigos/o-que-e-dhcp/">O que é DHCP e como funciona: IP, máscara, gateway e DNS</a></li><li><a href="/artigos/o-que-e-vlan/">O que é VLAN e quando separar uma rede em VLANs</a></li><li><a href="/artigos/192-168-1-1-nao-abre/">192.168.1.1 não abre? Como achar o IP do roteador</a></li><li><a href="/artigos/como-configurar-roteador/">Como configurar um roteador do zero: WAN, LAN e Wi-Fi</a></li></ul></section>
-    </article>
+
     <section class="artigo-cta" id="proximo-passo" aria-labelledby="cta-titulo">
 <h2 id="cta-titulo">Quer praticar com método?</h2>
 <p>Conheça o Fundamentos de Rede, o curso de entrada da TI Ninja.</p>
 <a class="placa placa-lima" href="/lp/fundamentos-de-rede/?utm_source=site&amp;utm_medium=artigo&amp;utm_content=carreira-em-redes">Conhecer o Fundamentos de Rede</a>
-</section>
-  </main>
-  <!-- rodape:inicio -->
-  <footer class="rodape">
-    <div class="rodape-marca">
-      <a class="marca" href="/">
-        <img src="/assets/img/marca.svg" alt="" width="64" height="64">
-        TI Ninja
-      </a>
-      <p>TI Ninja · Campinas/SP</p>
-    </div>
-    <nav aria-label="No rodapé">
-      <a href="/">Início</a>
-      <a href="/calculadora-sub-rede/">Sub-rede</a>
-      <a href="/artigos/">Artigos</a>
-      <a href="/minha-hora/">Minha hora</a>
-      <a href="/quanto-cobrar/">E-book</a>
-      <a href="https://comunidade.tininja.net/">Comunidade</a>
-      <a href="https://avaliacao.tininja.net/">Autoavaliação</a>
-      <a href="/lp/fundamentos-de-rede/">Curso</a>
-      <a href="/comandos/">Comandos dos vídeos</a>
-    </nav>
-    <nav aria-label="Redes">
-      <a href="https://www.youtube.com/@tininjaconsult">YouTube</a>
-      <a href="https://www.instagram.com/consult.tininja/">Instagram</a>
-    </nav>
-    <p><a href="/politica-de-privacidade/">Política de Privacidade</a> · DIGITAL RAPIDO COMERCIO E SERVICOS LTDA · CNPJ 10.491.185/0001-38 · <a href="mailto:contato@tininja.net">contato@tininja.net</a></p>
-    <p>© 2026 TI Ninja</p>
-  </footer>
-  <!-- rodape:fim -->
+</section></article></div></main>
+<!-- rodape:inicio -->
+<footer><div class="wrap">
+<div class="footrow"><span class="brand"><img alt="" width="40" height="40" src="/assets/img/marca-clara.svg">TI Ninja</span><a href="/lp/comunidade/">Comunidade</a><a href="/lp/avaliacao/">Autoavaliação</a><a href="https://www.youtube.com/@tininjaconsult">YouTube</a><a href="https://www.instagram.com/consult.tininja/">Instagram</a></div>
+<div class="legal"><span>Digital Rápido Comércio e Serviços Ltda. · CNPJ 10.491.185/0001-38</span><a href="mailto:contato@tininja.net">contato@tininja.net</a><a href="/politica-de-privacidade/">Privacidade</a></div></div></footer>
+<!-- rodape:fim -->
 </body>
 </html>

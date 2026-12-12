@@ -7,7 +7,7 @@
   <meta name="description" content="Assistente TI Ninja, consultor opcional para quem faz o Fundamentos de Rede. Envie um print da prática pelo navegador. R$ 9,90 em pagamento único.">
   <link rel="canonical" href="https://tininja.net/lp/agente-ia-fundamentos/">
   <meta name="author" content="Eduardo Honorato">
-  <meta name="theme-color" content="#0E223D">
+  <meta name="theme-color" content="#070707">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="TI Ninja">
@@ -19,14 +19,9 @@
   <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css">
-  <link rel="stylesheet" href="/assets/css/labs.css">
-
-  <!-- Meta Pixel: PageView na página; InitiateCheckout em clique para o checkout da Hotmart.
-       A Compra NÃO sai do navegador: chega só pela API de Conversões da Hotmart.
-       Teste sem sujar o pixel: ?tn_teste=1 (liga neste navegador) e ?tn_teste=0 (desliga). -->
+  <link rel="preload" href="/assets/fonts/geist.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="/assets/img/teclado.webp" as="image">
+  <link rel="stylesheet" href="/assets/css/infra.css">
   <script>
   // Consentimento: o pixel só é baixado depois do "Aceitar" do aviso de cookies (assets/js/consentimento.js).
   (function(){var m=location.search.match(/[?&]tn_teste=([01])/);try{if(m)localStorage.setItem('tn_teste',m[1]);window.tnTeste=localStorage.getItem('tn_teste')==='1';}catch(e){window.tnTeste=false;}})();
@@ -43,50 +38,35 @@
   });
   </script>
   <script src="/assets/js/consentimento.js" defer></script>
+  <script src="/assets/js/infra.js" defer></script>
+  <script src="/assets/js/vendas.js" defer></script>
 </head>
-<body class="tn vendas assist">
-  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
-  <header class="tn-top"><div class="tn-wrap">
-    <span class="tn-brand"><img src="/assets/img/marca.svg" alt="" width="44" height="44">TI Ninja</span>
-    <nav aria-label="Principal"><a href="#diferenca">Como funciona</a><a href="#faq">Dúvidas</a></nav>
-    <a class="tn-button" href="#oferta">Ver oferta</a>
-  </div></header>
-  <main id="conteudo">
-    <section class="tn-hero"><div class="tn-wrap">
-      <div class="tn-copy">
-        <span class="kicker">Assistente TI Ninja · opcional</span>
-        <h1 id="titulo">Travou no lab?<br><em>Mostre a tela.</em></h1>
-        <p>Envie um print do teste pelo navegador e peça ajuda para interpretar o resultado. O Assistente de IA conhece o material do Fundamentos de Rede.</p>
-        <div class="tn-actions"><a class="tn-button" data-cta="hero" href="https://pay.hotmart.com/I108449575V?off=0oepalfy">Quero o Assistente por R$ 9,90</a></div>
-        <small>Pagamento único. Vendido separadamente do curso.</small>
-      </div>
-      <figure class="tn-shot"><img src="/assets/img/curso-dentro-agente-960.webp" alt="Exemplo real de conversa com o Assistente na Hotmart" width="960" height="635"></figure>
-    </div></section>
-    <section class="tn-block">
-      <h2 id="diferenca">Qual ajuda você precisa?</h2>
-      <div class="tn-split">
-        <div><h3>Tutor incluído no curso</h3><p>Para tirar uma dúvida sobre o vídeo, abra a aula e clique em “Tirar dúvidas”. Você já tem acesso ao Tutor com a matrícula.</p></div>
-        <div><h3>Assistente TI Ninja</h3><p>Converse por assunto e envie arquivos de até 15 MB no navegador. O Assistente usa o conteúdo do curso. No app, a conversa é por texto.</p></div>
-      </div>
-      <p>Oculte dados pessoais, senhas e informações de clientes antes de enviar um arquivo. Confira as sugestões de IA com a aula e a documentação do fabricante.</p>
-    </section>
-    <section class="tn-blue lp-oferta" id="oferta" aria-labelledby="oferta-titulo">
-      <div class="tn-block">
-        <h2 id="oferta-titulo">Assistente TI Ninja</h2>
+<body class="lp tn vendas">
+<a class="skip" href="#inicio">Pular para o conteúdo</a>
+<header><div class="wrap top">
+<span class="brand"><img alt="" width="40" height="40" src="/assets/img/marca-clara.svg">TI Ninja</span>
+<nav id="nav" aria-label="Principal"><a data-cta="ver-curso" href="#conteudo">Como funciona</a><a href="#faq">Dúvidas</a><a data-cta="ver-preco" href="#oferta">Preço</a></nav>
+<a class="login" data-cta="ver-preco" href="#oferta">Ver oferta<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<button type="button" class="burger" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M2 7h20M2 17h20"/></svg></button>
+</div></header>
+<main id="inicio"><section class="hero tn-hero"><div class="scene">
+<img class="cover" src="/assets/img/teclado.webp" alt="" fetchpriority="high">
+<div class="wrap"><div class="copy">
+<span class="tag">Assistente TI Ninja</span><h1>Travou no lab?<br><em>Mostre a tela.</em></h1><p>Envie um print do teste pelo navegador e peça ajuda para interpretar o resultado. O Assistente conhece o material do Fundamentos de Rede.</p>
+<div class="price"><b>R$ 9,90</b> em pagamento único</div>
+<div class="actions"><a class="btn hot" data-cta="ver-preco" href="#oferta">Ver oferta<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="btn ghost" data-cta="ver-curso" href="#conteudo">Como funciona</a></div></div></div></div></section>
+<div class="benefits"><div class="wrap"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="m4 12 5 5L20 6"/></svg>Produto opcional</span><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="m4 12 5 5L20 6"/></svg>Vendido separadamente</span><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="m4 12 5 5L20 6"/></svg>Sem assinatura</span></div></div>
+<section id="conteudo" class="wrap split sample"><div><span class="tag">Dentro da Hotmart</span><h2 id="diferenca">Qual ajuda você precisa?</h2><h3>Tutor incluído</h3><p>Para tirar uma dúvida sobre o vídeo, abra a aula e clique em “Tirar dúvidas”. O Tutor já vem com a matrícula.</p><h3>Assistente opcional</h3><p>Converse por assunto e envie arquivos de até 15 MB pelo navegador. No aplicativo, a conversa é por texto.</p><p>Oculte senhas e dados pessoais ou de clientes antes de enviar um arquivo. Confira a resposta com a aula e a documentação do fabricante.</p></div><img src="/assets/img/curso-dentro-agente-960.webp" alt="Exemplo de conversa com o Assistente na Hotmart"></section>
+
+<section class="dark" id="oferta"><div class="wrap split section"><div><span class="tag">Produto opcional</span><h2>Assistente TI Ninja</h2>
         <ul>
           <li>Consultor em chat, treinado no curso</li>
           <li>Tópicos, área de membros e aplicativo da Hotmart</li>
           <li>Arquivos de até 15 MB no navegador</li>
-        </ul>
-        <p class="lp-preco">R$ 9,90 <small>pagamento único</small></p>
-        <p class="lp-preco-nota">Não é assinatura.</p>
-        <p class="lp-acesso">Após a confirmação do pagamento, o Assistente aparece na área de membros da Hotmart, na vitrine ou na aba de produtos.</p>
-        <a class="tn-button" data-cta="oferta" href="https://pay.hotmart.com/I108449575V?off=0oepalfy">Quero o Assistente TI Ninja por R$ 9,90</a>
-      </div>
-    </section>
-
-    <section class="tn-block tn-faq" aria-labelledby="faq">
-      <h2 id="faq">Antes de levar o Assistente</h2>
+        </ul></div>
+<div class="buy"><div class="price lp-preco"><b>R$ 9,90</b> em pagamento único</div><p>Vendido separadamente. O Assistente aparece na área de membros após a confirmação do pagamento. Confira a garantia no checkout.</p>
+<a class="btn hot" rel="noopener" href="https://pay.hotmart.com/I108449575V?off=0oepalfy">Quero o Assistente<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M5 19 19 5M6 5h13v13"/></svg></a><small>Pagamento pela Hotmart</small></div></div></section>
+<section id="faq" class="wrap section split cols"><div><span class="tag">Perguntas frequentes</span><h2>Ficou com alguma dúvida?</h2></div><div>
       <details><summary>O Assistente substitui o Tutor?</summary><p>Não. O Tutor continua incluído no curso, de graça, dentro da aula. O Assistente é um produto à parte, para quando a dúvida chega com um print, uma config ou um laboratório aberto.</p></details>
       <details><summary>Eu preciso ter o Fundamentos de Rede?</summary><p>Este Assistente foi treinado no Fundamentos de Rede. Ele faz sentido para quem já tem, ou está levando, o curso.</p></details>
       <details><summary>Como eu acesso?</summary><p>Depois que o pagamento confirma, o Assistente aparece na área de membros da Hotmart vinculada à compra, na vitrine ou na aba de produtos. Dá para usar no navegador e no aplicativo.</p></details>
@@ -94,55 +74,8 @@
       <details><summary>Ele responde qualquer coisa?</summary><p>Ele foi treinado no conteúdo do curso, nos materiais, nos gabaritos e nos laboratórios. Ajuda a revisar um conceito ou a se orientar numa prática. Não substitui a aula, o laboratório nem o Eduardo.</p></details>
       <details><summary>É pagamento único?</summary><p>É. R$ 9,90, um pagamento só. Não é assinatura.</p></details>
       <details><summary>Qual é a garantia?</summary><p>Confira o prazo de garantia no checkout da Hotmart antes de confirmar o pagamento.</p></details>
-    </section>
-
-    <section class="tn-end lp-fim" aria-labelledby="fim">
-      <h2 id="fim">Quer analisar o seu teste com o Assistente?</h2>
-      <p class="lp-lede">O Eduardo continua respondendo nos comentários nesses dias. O Assistente fica no chat, para quando a pergunta já chega com o print.</p>
-      <div class="lp-cta">
-        <a class="tn-button" data-cta="fim" href="https://pay.hotmart.com/I108449575V?off=0oepalfy">Quero o Assistente TI Ninja por R$ 9,90</a>
-      </div>
-    </section>
-  </main>
-
-  <footer class="rodape">
-    <p><a href="/politica-de-privacidade/">Política de Privacidade</a> · DIGITAL RAPIDO COMERCIO E SERVICOS LTDA · CNPJ 10.491.185/0001-38 · <a href="mailto:contato@tininja.net">contato@tininja.net</a></p>
-    <p>© 2026 TI Ninja · Pagamento processado pela Hotmart</p>
-  </footer>
-  <script>
-    // Origem da venda: as utm_* da página seguem para o checkout; src leva fonte_meio e sck (que a Hotmart mostra em
-    // cada venda) leva o criativo (utm_content) ou, sem ele, a fonte. O fbclid também segue.
-    (() => {
-      const q = new URLSearchParams(location.search);
-      const campos = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "utm_id"];
-      const daUrl = (k) => (q.get(k) || "").trim().slice(0, 200);
-      let salvo = {};
-      try {
-        salvo = JSON.parse(localStorage.getItem("tn_origem")) || {};
-        if (Date.now() - (salvo.t || 0) > 30 * 864e5) salvo = {};
-      } catch {}
-      const veioComUtm = campos.some(daUrl);
-      const v = (k) => (veioComUtm ? daUrl(k) : salvo[k] || "");
-      if (veioComUtm) {
-        try {
-          localStorage.setItem("tn_origem", JSON.stringify(Object.fromEntries([["t", Date.now()], ...campos.map((k) => [k, daUrl(k)])])));
-        } catch {}
-      }
-      const utm = campos.filter(v);
-      const fbc = (document.cookie.match(/(?:^|;\s*)_fbc=fb\.\d+\.\d+\.([^;]+)/) || [])[1];
-      const fbclid = (q.get("fbclid") || (fbc ? decodeURIComponent(fbc) : "")).trim().slice(0, 500);
-      let ref = "";
-      try { ref = new URL(document.referrer).hostname.replace(/^www\./, ""); } catch {}
-      if (ref === location.hostname) ref = "site";
-      document.querySelectorAll('a[href*="pay.hotmart.com"]').forEach((a) => {
-        const u = new URL(a.href);
-        utm.forEach((k) => u.searchParams.set(k, v(k)));
-        u.searchParams.set("src", [v("utm_source"), v("utm_medium"), v("utm_term")].filter(Boolean).join("_").slice(0, 80) || ref || "direto");
-        u.searchParams.set("sck", v("utm_content") || v("utm_source") || v("utm_campaign") || v("utm_medium") || ref || "direto");
-        if (fbclid) u.searchParams.set("fbclid", fbclid);
-        a.href = u.toString();
-      });
-    })();
-  </script>
-</body>
-</html>
+    </div></section></main>
+<footer><div class="wrap">
+<div class="footrow"><span class="brand"><img alt="" width="40" height="40" src="/assets/img/marca-clara.svg">TI Ninja</span><a href="#inicio">Voltar ao topo</a></div>
+<div class="legal"><span>Digital Rápido Comércio e Serviços Ltda. · CNPJ 10.491.185/0001-38</span><a href="mailto:contato@tininja.net">contato@tininja.net</a><a href="/politica-de-privacidade/">Privacidade</a></div></div></footer>
+</body></html>

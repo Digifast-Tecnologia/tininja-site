@@ -7,7 +7,7 @@
   <meta name="description" content="Curso online de Proxmox VE 9 no seu PC: a VM certa campo por campo, com a documentação oficial, Windows Server 2025 com 4 GB, snapshot, backup e ProxMenux. Apostila em PDF por aula, autoavaliação, certificado e 7 dias de garantia.">
   <link rel="canonical" href="https://tininja.net/lp/proxmox-na-pratica/">
   <meta name="author" content="Eduardo Honorato">
-  <meta name="theme-color" content="#0E223D">
+  <meta name="theme-color" content="#070707">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="TI Ninja">
@@ -19,115 +19,9 @@
   <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="preload" href="/assets/fonts/chakra-petch-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css">
-  <style>
-    /* Página de vendas do Proxmox na Prática (Direção D: Planta de Rede; VTSD sem links de saída, preço público R$ 97). */
-    .lp .fascia { justify-content: center; }
-    .lp .marca { pointer-events: none; }
-    .lp-topo { width: min(var(--max-largura), calc(100% - var(--margem) * 2)); margin: 0 auto; display: flex; flex-direction: column; padding: 28px 0 32px; gap: 24px; }
-    .lp-hero-copy h1 { font-size: clamp(2rem, 3.8vw, 3.1rem); line-height: 1.15; margin-bottom: 14px; }
-    .lp-hero-copy h1 em { font-style: normal; color: var(--cobalto); }
-    .lp-lede { font-size: clamp(1.0625rem, 1.4vw, 1.2rem); color: var(--cota); line-height: 1.5; margin-bottom: 0; }
-    .lp-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 22px; }
-    .lp-cta .placa { min-height: 48px; font-size: 1.0625rem; padding: 12px 24px; }
-    .lp-cta small { color: var(--cota); font-size: 0.9375rem; line-height: 1.45; }
-    .lp-hero-preco { margin: 0; font-family: var(--mono); font-weight: 700; color: var(--nanquim); font-size: 0.9375rem; }
-    .lp-ver { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; color: var(--cobalto-escuro); }
-    .lp-pain { background: var(--prancha); border: 1px solid var(--linha-forte); padding: 24px; }
-    .lp-pain h2 { font-size: clamp(1.35rem, 2.2vw, 1.75rem); margin-bottom: 14px; }
-    .lp-dores { display: grid; gap: 12px; grid-template-columns: 1fr; margin: 0 0 14px; padding: 0; list-style: none; }
-    @media (min-width: 860px) { .lp-dores { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    .lp-dores li { padding: 16px 18px; border: 1px solid #DFABA9; background: var(--enlace-erro-suave); border-radius: var(--raio); font-weight: 700; color: var(--nanquim); line-height: 1.45; }
-    .lp-hero-img { margin: 0; background: var(--prancha); border: 1px solid var(--linha-forte); padding: 12px; border-radius: var(--raio); }
-    .lp-hero-img img { border: 1px solid var(--linha); border-radius: var(--raio); }
-    .lp-hero-img figcaption { font-size: 0.9rem; color: var(--cota); margin-top: 8px; }
-    @media (max-width: 979px) {
-      .lp-hero-copy .lp-cta small { display: none; }
-      .lp-cta { flex-direction: column; align-items: stretch; }
-      .lp-cta .placa { width: 100%; }
-      .lp-cta small, .lp-hero-preco, .lp-ver { text-align: center; justify-content: center; }
-      .lp-eduardo img { max-width: 160px; margin-inline: auto; }
-    }
-    @media (min-width: 980px) {
-      .lp-topo { display: grid; grid-template-columns: 1.05fr 0.95fr; column-gap: clamp(28px, 4vw, 56px); row-gap: 24px; align-items: center; padding-top: 36px; }
-      .lp-hero-copy { grid-column: 1; grid-row: 1; }
-      .lp-hero-img { grid-column: 2; grid-row: 1; margin: 0; }
-      .lp-pain { grid-column: 1 / -1; grid-row: 2; }
-    }
-    .lp-sec { width: min(var(--max-largura), calc(100% - var(--margem) * 2)); margin: 20px auto; padding: 28px 24px; background: var(--prancha); border: 1px solid var(--linha-forte); }
-    @media (min-width: 720px) { .lp-sec { padding: 34px 40px; } }
-    .lp-video { position: relative; display: grid; aspect-ratio: 16 / 9; padding: 8px; border: 1px solid var(--nanquim); border-radius: var(--raio); overflow: hidden; background: var(--prancha); }
-    .lp-video button { all: unset; cursor: pointer; position: relative; width: 100%; height: 100%; display: grid; place-items: center; background: var(--nanquim); overflow: hidden; }
-    .lp-video img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.85; }
-    .lp-video .lp-play { position: relative; z-index: 1; display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: var(--marcador); border: 2px solid var(--nanquim); }
-    .lp-video .lp-play::after { content: ""; margin-left: 5px; border-left: 22px solid var(--marcador-tinta); border-top: 13px solid transparent; border-bottom: 13px solid transparent; }
-    .lp-video .lp-legenda { position: absolute; z-index: 1; left: 12px; right: 12px; bottom: 12px; padding: 10px 14px; color: #FFFFFF; font-size: 0.9375rem; line-height: 1.4; background: rgba(14, 34, 61, 0.94); border: 1px solid var(--linha-forte); }
-    .lp-video iframe { width: 100%; height: 100%; border: 0; }
-    .lp-eduardo { display: grid; gap: 24px; grid-template-columns: 1fr; align-items: center; }
-    @media (min-width: 860px) { .lp-eduardo { grid-template-columns: 240px 1fr; } }
-    .lp-eduardo img { width: 100%; max-width: 240px; border-radius: 50%; aspect-ratio: 1; object-fit: cover; border: 2px solid var(--nanquim); }
-    .lp-provas { display: grid; gap: 16px; grid-template-columns: 1fr; margin-top: 20px; }
-    @media (min-width: 860px) { .lp-provas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    .lp-prova { margin: 0; padding: 20px; border: 1px solid var(--linha-forte); border-radius: var(--raio); background: var(--prancha-sutil); display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
-    .lp-prova blockquote { margin: 0; font-size: 1rem; font-weight: 700; line-height: 1.45; color: var(--nanquim); }
-    .lp-prova figcaption { font-size: 0.875rem; color: var(--cota); }
-    .lp-prova figcaption strong { display: block; color: var(--nanquim); }
-    .lp-provas-nota { margin-top: 16px; font-size: 0.9375rem; color: var(--cota); max-width: 70ch; }
-    .lp-duas { display: grid; gap: 16px; grid-template-columns: 1fr; margin-top: 20px; }
-    @media (min-width: 860px) { .lp-duas { grid-template-columns: 1fr 1fr; } }
-    .lp-caixa { padding: 22px; border-radius: var(--raio); border: 1px solid var(--linha-forte); background: var(--prancha-sutil); }
-    .lp-caixa h3 { margin-bottom: 12px; }
-    .lp-caixa ol, .lp-caixa ul { margin: 0; padding-left: 20px; }
-    .lp-caixa li { margin-bottom: 8px; }
-    .lp-errado { background: var(--enlace-erro-suave); border-color: #DFABA9; }
-    .lp-errado li { color: var(--nanquim); }
-    .lp-certo { background: var(--enlace-ok-suave); border-color: var(--enlace-ok); }
-    .lp-certo li { font-weight: 700; color: var(--nanquim); }
-    .lp-modulos { display: grid; gap: 16px; grid-template-columns: 1fr; margin-top: 20px; }
-    @media (min-width: 980px) { .lp-modulos { grid-template-columns: 1fr 1fr; } }
-    .lp-mod { border: 1px solid var(--linha-forte); border-radius: var(--raio); background: var(--prancha-sutil); padding: 22px; }
-    .lp-mod-cod { display: inline-block; font-family: var(--mono); font-size: 0.8125rem; font-weight: 700; color: var(--cobalto); margin-bottom: 6px; }
-    .lp-mod ul { margin: 10px 0 0; padding-left: 20px; }
-    .lp-mod li { margin-bottom: 6px; }
-    .lp-galeria { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 16px; }
-    .lp-galeria figure { margin: 0; }
-    .lp-galeria img { border: 1px solid var(--linha-forte); border-radius: var(--raio); aspect-ratio: 16 / 9; object-fit: cover; }
-    .lp-galeria.lp-dentro img { aspect-ratio: auto; object-fit: contain; background: var(--nanquim); }
-    .lp-galeria figcaption { font-size: 0.9rem; color: var(--cota); margin-top: 8px; }
-    .lp-recebe { display: grid; gap: 0; grid-template-columns: 1fr; margin: 8px 0 0; padding: 0; list-style: none; }
-    .lp-recebe li { padding: 12px 0; border-bottom: 1px solid var(--linha); }
-    .lp-recebe strong { display: block; font-family: var(--display); font-size: 1.0625rem; color: var(--nanquim); margin-bottom: 2px; }
-    .lp-recebe span { color: var(--cota); font-size: 1rem; }
-    .lp-video-autoav { margin-top: 16px; max-width: 820px; }
-    .lp-oferta { width: 100%; max-width: none; margin: 28px 0; padding: 48px 16px; display: grid; place-items: center; background: var(--cobalto-escuro); border: 0; border-top: 1px solid var(--nanquim); border-bottom: 1px solid var(--nanquim); }
-    .lp-cartao { width: 100%; max-width: 680px; padding: 32px 24px; border: 2px solid var(--nanquim); border-radius: var(--raio); background: var(--prancha); color: var(--nanquim); }
-    @media (min-width: 720px) { .lp-cartao { padding: 36px 40px; } }
-    .lp-cartao ul { margin: 18px 0 22px; padding: 0; list-style: none; border-top: 1px solid var(--linha); }
-    .lp-cartao li { padding: 10px 0 10px 26px; border-bottom: 1px solid var(--linha); position: relative; }
-    .lp-cartao li::before { content: "✓"; position: absolute; left: 0; color: var(--enlace-ok); font-weight: 700; }
-    .lp-preco { font-family: var(--display); font-size: clamp(2.25rem, 5vw, 3.1rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; color: var(--nanquim); margin-bottom: 6px; }
-    .lp-preco small { font-size: 1.0625rem; font-weight: 700; letter-spacing: 0; color: var(--cota); }
-    .lp-cartao .placa { width: 100%; font-size: 1.125rem; min-height: 52px; margin-top: 18px; }
-    .lp-preco-nota { margin: 8px 0 0; }
-    .lp-acesso { margin: 12px 0 0; font-weight: 700; color: var(--nanquim); }
-    .lp-garantia { margin-top: 14px; font-size: 0.9375rem; color: var(--cota); }
-    .lp-faq details { background: var(--prancha-sutil); border: 1px solid var(--linha-forte); margin-bottom: 10px; padding: 14px 18px; max-width: 820px; }
-    .lp-faq summary { cursor: pointer; font-family: var(--display); font-weight: 700; font-size: 1.0625rem; min-height: 44px; display: flex; align-items: center; color: var(--nanquim); }
-    .lp-faq details p { margin: 10px 0 0; color: var(--cota); }
-    .lp-fim { text-align: center; }
-    .lp-fim h2 { max-width: 24ch; margin-inline: auto; }
-    .lp-fim .lp-cta { justify-content: center; }
-    .lp .rodape { grid-template-columns: 1fr; }
-    .lp .rodape p { font-size: 0.875rem; }
-  </style>
-  <!-- Meta Pixel: PageView na página; InitiateCheckout em todo clique para o checkout da Hotmart (igual a antes, agora com o parâmetro cta);
-       CheckoutOferta = clique no botão do cartão de oferta ou do fim (a definição de checkout que valia até 12/11 08h44);
-       ViewContent = o preço do cartão de oferta apareceu inteiro na tela; VerCurso = clique em "Ver antes o que vem no curso".
-       A Compra NÃO sai do navegador: chega só pela API de Conversões da Hotmart.
-       Teste sem sujar o pixel: abrir com ?tn_teste=1 (liga neste navegador) e ?tn_teste=0 (desliga). -->
+  <link rel="preload" href="/assets/fonts/geist.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="/assets/img/servidor.webp" as="image">
+  <link rel="stylesheet" href="/assets/css/infra.css">
   <script>
   // Consentimento: o pixel só é baixado depois do "Aceitar" do aviso de cookies (assets/js/consentimento.js).
   (function(){var m=location.search.match(/[?&]tn_teste=([01])/);try{if(m)localStorage.setItem('tn_teste',m[1]);window.tnTeste=localStorage.getItem('tn_teste')==='1';}catch(e){window.tnTeste=false;}})();
@@ -153,131 +47,32 @@
   });
   </script>
   <script src="/assets/js/consentimento.js" defer></script>
+  <script src="/assets/js/infra.js" defer></script>
+  <script src="/assets/js/vendas.js" defer></script>
 </head>
-<body class="lp">
-  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
-  <header class="fascia">
-    <span class="marca"><img src="/assets/img/marca.svg" alt="" width="64" height="64"> TI Ninja</span>
-  </header>
-
-  <main id="conteudo">
-    <!-- 1. Primeira tela: título, subtítulo, botão e preço. A dor vem logo abaixo. -->
-    <div class="lp-topo">
-      <div class="lp-hero-copy">
-        <h1 id="titulo">Monte a VM certa no Proxmox, <em>campo por campo.</em></h1>
-        <p class="lp-lede">Proxmox VE 9 no seu próprio PC, dentro do VirtualBox. Cada opção da VM explicada com a documentação oficial, até um Windows Server 2025 rodando com 4 GB.</p>
-        <div class="lp-cta">
-          <a class="placa placa-lima" data-cta="hero" href="https://pay.hotmart.com/U108503490J?off=reszhoqv&amp;checkoutMode=10" rel="noopener">Quero entrar no Proxmox na Prática</a>
-          <small>5 módulos · apostila em PDF por aula · laboratório no seu PC · 7 dias de garantia</small>
-          <p class="lp-hero-preco">R$ 97 ou até 12x · 7 dias de garantia</p>
-          <a class="lp-ver" data-cta="ver-curso" href="#caminho">Ver antes o que vem no curso</a>
-        </div>
-      </div>
-
-      <section class="lp-pain" aria-labelledby="situacao">
-        <h2 id="situacao">Situações de quem está começando no Proxmox</h2>
-        <ul class="lp-dores">
-          <li>Você aceita os padrões do assistente "Criar VM" sem saber o que cada um faz.</li>
-          <li>A instalação do Windows não encontra o disco da VM.</li>
-          <li>Snapshot e backup parecem a mesma coisa, até o dia em que você precisa de um deles.</li>
-        </ul>
-        <p>No Proxmox na Prática, cada campo da VM tem um porquê, tirado da documentação oficial e testado na bancada.</p>
-      </section>
-
-      <figure class="lp-hero-img">
-        <img src="/assets/img/px-ws2025-4gb-960.webp" alt="Resumo da VM no Proxmox: Windows Server 2025 rodando com 4 GiB de memória" width="960" height="540">
-        <figcaption>Do curso: Windows Server 2025 rodando com 4 GB, medido no Resumo da VM.</figcaption>
-      </figure>
-    </div>
-
-    <!-- 2. Quem ensina -->
-    <section class="lp-sec" aria-labelledby="quem">
-      <div class="lp-eduardo">
-        <img src="/assets/img/curso-eduardo-560.webp" alt="Eduardo Honorato" width="560" height="560" loading="lazy">
-        <div>
-          <h2 id="quem">Eduardo Honorato</h2>
-          <p>Técnico de suporte que hoje toca o próprio MSP, uma empresa que cuida da TI de vários clientes.</p>
-          <p>No YouTube e no Instagram, falhas reais de rede e infraestrutura e o raciocínio para achar a causa.</p>
-          <p>O curso foi gravado numa bancada Proxmox de verdade, com cada decisão conferida na documentação oficial.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Prova: comentários públicos e literais (cortes em [...]) de YouTube, Instagram e TikTok.
-         Decisão do Eduardo em 18/11/2026: comentário público entra sem pedir autorização; quem pedir para sair, sai.
-         Fonte: ti-ninja/PESQUISA/2026-11-18-prova-social/CANDIDATOS.md. Nenhum fala do curso pago. -->
-    <section class="lp-sec" aria-labelledby="prova">
-      <h2 id="prova">O que escrevem sobre a explicação, nos vídeos do TI Ninja.</h2>
-      <div class="lp-provas">
-        <figure class="lp-prova">
-          <blockquote>"Conteúdo fantástico, muito didático e até eu que sou leigo entendi e consegui executar."</blockquote>
-          <figcaption><strong>@FernandoFelipetto</strong> no YouTube, no vídeo "A melhor forma de configurar um Windows no Proxmox"</figcaption>
-        </figure>
-        <figure class="lp-prova">
-          <blockquote>"Estou estudando para o exame AZ-801 da Microsoft e me ajudou muito! Aula melhor do que muito treinamento pago!"</blockquote>
-          <figcaption><strong>@marlonprates-m365</strong> no YouTube, no vídeo sobre Alta Disponibilidade com Hyper-V Replica</figcaption>
-        </figure>
-        <figure class="lp-prova">
-          <blockquote>"Trabalho na área de Cybersecurity e TI nos Estados Unidos, [...] Ouvir esse tipo de explicação em português desata qualquer nó que ainda exista na cabeça."</blockquote>
-          <figcaption><strong>@projetoutah</strong> no YouTube, no vídeo "Todos os conceitos de rede explicados"</figcaption>
-        </figure>
-        <figure class="lp-prova">
-          <blockquote>"não sou de comentar em vídeo nenhum, normalmente assisto e saio fora. [...] Vou enviar esse vídeo para meus estagiarios aqui da empresa."</blockquote>
-          <figcaption><strong>@rafaellfariass</strong> no YouTube, no vídeo "Todos os conceitos de rede explicados"</figcaption>
-        </figure>
-        <figure class="lp-prova">
-          <blockquote>"Sou ANALISTA, e o conteúdo e a didática estão excelentes!"</blockquote>
-          <figcaption><strong>@silvioluizsilva</strong> no YouTube, no vídeo "Todos os conceitos de rede explicados"</figcaption>
-        </figure>
-        <figure class="lp-prova">
-          <blockquote>"Ontem resolvi um problema no Hospital que trabalho só vendo seus vídeos [...] quando vir aparecer a mensagem problema no seu DHCP ja corri ver seus vídeos e resolvi o problema."</blockquote>
-          <figcaption><strong>@ricardo_silva_ns</strong> no Instagram, no Reel "Aprenda todos os conceitos de rede em 2 minutos"</figcaption>
-        </figure>
-      </div>
-      <p class="lp-provas-nota">Comentários públicos nos vídeos gratuitos do TI Ninja no YouTube e no Instagram. Falam do jeito de ensinar, não do curso.</p>
-    </section>
-
-    <!-- 3. Jeito errado × jeito certo -->
-    <section class="lp-sec" aria-labelledby="metodo">
-      <h2 id="metodo">A diferença não é decorar o assistente. É saber o que cada campo muda.</h2>
-      <div class="lp-duas">
-        <div class="lp-caixa lp-errado">
-          <h3>Como costuma ser</h3>
-          <ul>
-            <li>Segue um tutorial antigo e a tela não bate com a sua.</li>
-            <li>Dá à VM toda a memória que sobrou, "para garantir".</li>
-            <li>Deixa o disco e a placa de rede no padrão porque "funciona".</li>
-            <li>Confia num snapshot como se fosse backup.</li>
-          </ul>
-        </div>
-        <div class="lp-caixa lp-certo">
-          <h3>Como você vai trabalhar</h3>
-          <ol>
-            <li>Lê o que a documentação oficial diz de cada campo.</li>
-            <li>Começa a VM pequena, mede no Resumo e ajusta.</li>
-            <li>Usa VirtIO e carrega os drivers na instalação do Windows.</li>
-            <li>Sabe quando usar snapshot e quando usar backup.</li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. O caminho -->
-    <section class="lp-sec" aria-labelledby="caminho">
-      <h2 id="caminho">Cinco módulos. Da bancada no seu PC ao checklist da VM ideal.</h2>
-      <div class="lp-modulos">
-        <article class="lp-mod"><div>
-          <span class="lp-mod-cod">Módulo 1 · a bancada</span>
-          <h3>Sua bancada Proxmox</h3>
+<body class="lp tn vendas">
+<a class="skip" href="#inicio">Pular para o conteúdo</a>
+<header><div class="wrap top">
+<span class="brand"><img alt="" width="40" height="40" src="/assets/img/marca-clara.svg">TI Ninja</span>
+<nav id="nav" aria-label="Principal"><a data-cta="ver-curso" href="#conteudo">Conteúdo</a><a href="#faq">Dúvidas</a><a data-cta="ver-preco" href="#oferta">Preço</a></nav>
+<a class="login" data-cta="ver-preco" href="#oferta">Ver matrícula<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<button type="button" class="burger" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M2 7h20M2 17h20"/></svg></button>
+</div></header>
+<main id="inicio"><section class="hero tn-hero"><div class="scene">
+<img class="cover" src="/assets/img/servidor.webp" alt="" fetchpriority="high">
+<div class="wrap"><div class="copy">
+<span class="tag">Proxmox na Prática</span><h1>Monte sua VM<br><em>no Proxmox.</em></h1><p>Instale o Proxmox VE 9 no seu PC com o VirtualBox. Escolha os recursos da máquina virtual e veja o Windows Server 2025 rodar com 4 GB de memória.</p>
+<div class="price"><b>R$ 97</b> ou em até 12x no cartão</div>
+<div class="actions"><a class="btn hot" data-cta="ver-preco" href="#oferta">Ver matrícula<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="btn ghost" data-cta="ver-curso" href="#conteudo">Ver módulos</a></div></div></div></div></section>
+<div class="benefits"><div class="wrap"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="m4 12 5 5L20 6"/></svg>5 módulos</span><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="m4 12 5 5L20 6"/></svg>1 ano de acesso</span><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="m4 12 5 5L20 6"/></svg>Certificado após aprovação</span><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="m4 12 5 5L20 6"/></svg>7 dias de garantia</span></div></div>
+<section class="wrap split sample" id="metodo"><div><span class="tag">Tela da aula</span><h2>Quanto de memória a VM usa?</h2><p>Acompanhe a instalação do Windows Server e confira o consumo no painel do Proxmox. Clique na tela para ampliar.</p></div><a href="/assets/img/px-ws2025-4gb-960.webp" target="_blank" rel="noopener"><img src="/assets/img/px-ws2025-4gb-960.webp" alt="Consumo de recursos da VM no Proxmox"></a></section>
+<section class="pale" id="conteudo"><div id="caminho" class="wrap section split cols"><div><span class="tag">Conteúdo do curso</span><h2>O que você vai praticar</h2></div><div class="lessons"><details open><summary><small>Módulo 1</small>Sua bancada Proxmox</summary>
           <ul>
             <li>Preparar o PC e a VM do Proxmox no VirtualBox.</li>
             <li>Instalar o Proxmox VE 9 passo a passo.</li>
             <li>Primeiro acesso: certificado, aviso de assinatura, repositório e atualização.</li>
           </ul>
-        </div></article>
-        <article class="lp-mod"><div>
-          <span class="lp-mod-cod">Módulo 2 · a VM ideal</span>
-          <h3>A VM ideal, peça por peça</h3>
+        </details><details ><summary><small>Módulo 2</small>A VM ideal, peça por peça</summary>
           <ul>
             <li>Geral, SO e Sistema: máquina, BIOS, EFI, TPM e agente.</li>
             <li>Disco: barramento, cache, discard e IO thread.</li>
@@ -285,91 +80,33 @@
             <li>Rede: VirtIO, bridge, VLAN e firewall.</li>
             <li>Dimensionar: começar pequeno, medir e ajustar.</li>
           </ul>
-        </div></article>
-        <article class="lp-mod"><div>
-          <span class="lp-mod-cod">Módulo 3 · Windows Server</span>
-          <h3>Windows Server 2025 com 4 GB</h3>
+        </details><details ><summary><small>Módulo 3</small>Windows Server 2025 com 4 GB</summary>
           <ul>
             <li>ISO de avaliação, ISO dos drivers VirtIO e a VM nas boas práticas.</li>
             <li>Instalar carregando os drivers VirtIO.</li>
             <li>Depois da instalação: drivers, agente e os 4 GB medidos.</li>
           </ul>
-        </div></article>
-        <article class="lp-mod"><div>
-          <span class="lp-mod-cod">Módulos 4 e 5 · operação</span>
-          <h3>Dia a dia e ProxMenux</h3>
+        </details><details ><summary><small>Módulos 4 e 5</small>Dia a dia e ProxMenux</summary>
           <ul>
             <li>Container LXC: quando usar no lugar de uma VM.</li>
             <li>Snapshot e backup: duas coisas diferentes, com restauração.</li>
             <li>ProxMenux: o que é, como ler o script e instalar com segurança.</li>
             <li>Tour do ProxMenux e o checklist da VM ideal.</li>
           </ul>
-        </div></article>
-      </div>
-    </section>
+        </details></div></div></section>
 
-    <!-- 5. O que vem no curso -->
-    <section class="lp-sec" aria-labelledby="recebe">
-      <h2 id="recebe">Tela real, apostila por aula e uma prova no fim de cada módulo.</h2>
-      <ul class="lp-recebe">
-        <li><strong>Aulas com a tela real do Proxmox</strong><span>Gravadas na bancada, campo por campo, sem slide genérico.</span></li>
-        <li><strong>Apostila em PDF por aula</strong><span>O que a aula mostrou, mais os detalhes que não cabem no vídeo.</span></li>
-        <li><strong>Laboratório no seu PC</strong><span>O Proxmox dentro do VirtualBox, para criar, quebrar e voltar sem medo.</span></li>
-        <li><strong>Documentação oficial em cada decisão</strong><span>Você aprende onde conferir, para quando a versão mudar.</span></li>
-        <li><strong>Autoavaliação por módulo</strong><span>Uma prova com 1 questão sorteada por aula. Errou? Ela mostra o que observar e abre a aula daquele assunto. Com 70%, libera o gabarito comentado.</span></li>
-        <li><strong>Certificado em PDF</strong><span>Fechou os cinco módulos com 70% ou mais, você emite na hora, com QR Code para qualquer pessoa conferir e atalho para o LinkedIn.</span></li>
-        <li><strong>Dúvidas nos comentários</strong><span>O Eduardo responde às quartas e aos sábados.</span></li>
-        <li><strong>Fórum dos alunos</strong><span>A Bancada técnica, pra caso real de rede, AD, Hyper-V/Proxmox e OPNsense. Discussão boa fica guardada por assunto.</span></li>
-        <li><strong>Grupo exclusivo de alunos no WhatsApp</strong><span>Fechado para quem comprou. Os avisos para a turma saem por lá.</span></li>
-      </ul>
-      <h3 style="margin-top:2rem">A autoavaliação, em menos de 2 minutos</h3>
-      <div class="lp-video lp-video-autoav" data-video="YcpvYTVEgHw">
-        <button type="button" aria-label="Assistir ao vídeo: como funciona a autoavaliação">
-          <img src="/assets/img/autoavaliacao-video-960.webp" alt="" width="960" height="540" loading="lazy">
-          <span class="lp-play" aria-hidden="true"></span>
-          <span class="lp-legenda">Como funciona a autoavaliação: da entrada sem senha ao certificado.</span>
-        </button>
-      </div>
-      <h3 style="margin-top:2rem">Por dentro do curso</h3>
-      <div class="lp-galeria lp-dentro">
-        <figure><img src="/assets/img/px-painel-960.webp" alt="Painel do Proxmox com um container e três VMs no nó pve01" width="960" height="540" loading="lazy"><figcaption>O laboratório: um container e três VMs dentro do Proxmox, no seu PC.</figcaption></figure>
-        <figure><img src="/assets/img/px-ws2025-4gb-960.webp" alt="Resumo da VM do Windows Server 2025 com 4 GiB" width="960" height="540" loading="lazy"><figcaption>O Windows Server 2025 com 4 GB, medido no Resumo da VM.</figcaption></figure>
-        <figure><img src="/assets/img/px-snapshot-960.webp" alt="Aba Snapshots com o snapshot antes-da-mudanca" width="960" height="540" loading="lazy"><figcaption>Snapshot antes de mexer: o estado limpo para voltar.</figcaption></figure>
-      </div>
-      <div class="lp-cta"><a class="placa placa-vidro" data-cta="ver-preco" href="#oferta">Ver preço e garantia</a></div>
-    </section>
-
-    <!-- 6. Para quem é -->
-    <section class="lp-sec" aria-labelledby="paraquem">
-      <h2 id="paraquem">Feito para quem vai montar, herdar ou cuidar de um Proxmox.</h2>
-      <div class="lp-duas">
-        <div class="lp-caixa lp-certo">
-          <h3>É para você se</h3>
-          <ul>
-            <li>Você já tem a base de rede e quer virtualizar com Proxmox.</li>
-            <li>Você vai montar ou herdar um Proxmox num cliente pequeno.</li>
-            <li>Você usa Hyper-V ou VirtualBox e quer aprender Proxmox com método.</li>
-          </ul>
-        </div>
-        <div class="lp-caixa lp-errado">
-          <h3>Não é para você se</h3>
-          <ul>
-            <li>Você já administra cluster Proxmox em produção e busca alta disponibilidade ou Ceph.</li>
-            <li>Você procura preparação para certificação.</li>
-            <li>Você só quer comandos para copiar e colar.</li>
-          </ul>
-        </div>
-      </div>
-      <p style="margin-top:1.4rem"><strong>Pré-requisitos:</strong> a base de rede (endereço IP, máscara e gateway). É o que o Fundamentos de Rede ensina.</p>
-      <p>Um PC com Windows 64 bits, processador com virtualização (Intel VT-x ou AMD-V) e o hipervisor do Windows desligado, porque o Proxmox roda dentro do VirtualBox.</p>
-      <!-- PENDENTE (Eduardo): requisito mínimo de memória não foi testado; VIABILIDADE.md pede teste antes de prometer. -->
-      <p>Na gravação, a VM do Proxmox tinha 16 GB de memória e 4 processadores.</p>
-    </section>
-
-    <!-- 7. Oferta -->
-    <section class="lp-sec lp-oferta" id="oferta" aria-labelledby="oferta-titulo">
-      <div class="lp-cartao">
-        <h2 id="oferta-titulo">Proxmox na Prática</h2>
+<section class="wrap split bio" id="eduardo"><img src="/assets/img/curso-eduardo-560.webp" loading="lazy" alt="Eduardo Honorato"><div><span class="tag">Quem ensina</span><h2 id="quem">Eduardo Honorato</h2><p>Comecei no suporte, passei por uma multinacional e hoje cuido da TI de empresas com meu próprio negócio, em Campinas.</p><p>Eu ajudo técnico de informática a se tornar analista de infraestrutura. Aqui você aprende a investigar um chamado e a explicar o que descobriu para a equipe ou para o cliente.</p></div></section>
+<section class="pale"><div class="wrap section"><span class="tag">Comentários públicos</span><h2 id="prova">Quem acompanha as aulas abertas</h2><div class="grid quotes"><figure class="lp-prova">
+          <blockquote>"Conteúdo fantástico, muito didático e até eu que sou leigo entendi e consegui executar."</blockquote>
+          <figcaption><strong>@FernandoFelipetto</strong> no YouTube, no vídeo "A melhor forma de configurar um Windows no Proxmox"</figcaption>
+        </figure><figure class="lp-prova">
+          <blockquote>"Estou estudando para o exame AZ-801 da Microsoft e me ajudou muito! Aula melhor do que muito treinamento pago!"</blockquote>
+          <figcaption><strong>@marlonprates-m365</strong> no YouTube, no vídeo sobre Alta Disponibilidade com Hyper-V Replica</figcaption>
+        </figure><figure class="lp-prova">
+          <blockquote>"Trabalho na área de Cybersecurity e TI nos Estados Unidos, [...] Ouvir esse tipo de explicação em português desata qualquer nó que ainda exista na cabeça."</blockquote>
+          <figcaption><strong>@projetoutah</strong> no YouTube, no vídeo "Todos os conceitos de rede explicados"</figcaption>
+        </figure></div></div></section>
+<section class="dark" id="oferta"><div class="wrap split section"><div><span class="tag">Matrícula individual</span><h2>Proxmox na Prática</h2>
         <ul>
           <li><strong>5 módulos:</strong> bancada, VM ideal, Windows Server com 4 GB, operação e ProxMenux.</li>
           <li><strong>Apostila em PDF em todas as aulas.</strong></li>
@@ -377,18 +114,10 @@
           <li><strong>Autoavaliação por módulo e certificado em PDF</strong> com QR Code de verificação.</li>
           <li><strong>Dúvidas respondidas pelo Eduardo</strong> às quartas e aos sábados.</li>
           <li><strong>Fórum e grupo exclusivo de alunos no WhatsApp.</strong></li>
-        </ul>
-        <p class="lp-preco">R$ 97 <small>à vista</small></p>
-        <p class="lp-preco-nota">ou em até 12x no cartão.</p>
-        <p class="lp-acesso">Acesso de 1 ano pela Hotmart.</p>
-        <p class="lp-garantia"><strong>Você tem 7 dias para conferir por dentro.</strong> Entre, monte a bancada e assista às primeiras aulas. Se não for pra você, peça o reembolso pela Hotmart nesse prazo e recebe o valor integral.</p>
-        <a class="placa placa-lima" href="https://pay.hotmart.com/U108503490J?off=reszhoqv&amp;checkoutMode=10" rel="noopener">Entrar no Proxmox na Prática</a>
-      </div>
-    </section>
-
-    <!-- 8. Perguntas frequentes -->
-    <section class="lp-sec lp-faq" aria-labelledby="faq">
-      <h2 id="faq">Antes de entrar</h2>
+        </ul></div>
+<div class="buy"><div class="price lp-preco"><b>R$ 97</b> ou em até 12x no cartão</div><p>Um ano de acesso. Você tem sete dias para experimentar o curso e pedir reembolso integral pela Hotmart.</p>
+<a class="btn hot" rel="noopener" href="https://pay.hotmart.com/U108503490J?off=reszhoqv&amp;checkoutMode=10">Quero me matricular<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M5 19 19 5M6 5h13v13"/></svg></a><small>Pagamento pela Hotmart</small></div></div></section>
+<section id="faq" class="wrap section split cols"><div><span class="tag">Perguntas frequentes</span><h2>Ficou com alguma dúvida?</h2></div><div>
       <details><summary>Preciso ter um servidor?</summary><p>Não. O Proxmox roda numa máquina virtual do VirtualBox, no seu próprio PC. A aula 2 monta essa VM passo a passo.</p></details>
       <details><summary>Preciso ter feito o Fundamentos de Rede?</summary><p>Não é obrigatório. O curso pressupõe que você já entende endereço IP, máscara e gateway. A parte de rede da VM (bridge e VLAN) fica bem mais fácil com essa base, que é a do Fundamentos.</p></details>
       <details><summary>Meu Windows usa Hyper-V. Vai funcionar?</summary><p>Para o Proxmox rodar VMs dentro do VirtualBox, o hipervisor do Windows precisa estar desligado. Com ele ligado, o VirtualBox não oferece a virtualização aninhada. A aula 2 mostra o que conferir.</p></details>
@@ -402,67 +131,8 @@
       <details><summary>É pagamento único?</summary><p>É. R$ 97 à vista ou em até 12x no cartão. Não é assinatura.</p></details>
       <details><summary>Por quanto tempo eu tenho acesso?</summary><p>Por 1 ano, contado da compra, pela área de membros da Hotmart.</p></details>
       <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Peça o reembolso pela Hotmart nesse prazo e recebe o valor integral.</p></details>
-    </section>
-
-    <section class="lp-sec lp-fim" aria-labelledby="fim">
-      <h2 id="fim">A próxima VM que você criar vai ter um porquê em cada campo.</h2>
-      <div class="lp-cta">
-        <a class="placa placa-lima" href="https://pay.hotmart.com/U108503490J?off=reszhoqv&amp;checkoutMode=10" rel="noopener">Quero começar agora</a>
-      </div>
-    </section>
-  </main>
-
-  <footer class="rodape">
-    <p><a href="/politica-de-privacidade/">Política de Privacidade</a> · DIGITAL RAPIDO COMERCIO E SERVICOS LTDA · CNPJ 10.491.185/0001-38 · <a href="mailto:contato@tininja.net">contato@tininja.net</a></p>
-    <p>© 2026 TI Ninja · Pagamento processado pela Hotmart</p>
-  </footer>
-  <script>
-    // Origem da venda: as utm_* da página seguem para o checkout; src leva fonte_meio (instagram_anuncio, instagram_bio) e sck (que a Hotmart mostra em
-    // cada venda) leva o criativo (utm_content) ou, sem ele, a fonte. O fbclid (da URL ou do cookie _fbc do pixel)
-    // também segue: sem ele o pixel no checkout da Hotmart registra a Compra sem saber de qual anúncio veio.
-    (() => {
-      const q = new URLSearchParams(location.search);
-      const campos = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "utm_id"];
-      const daUrl = (k) => (q.get(k) || "").trim().slice(0, 200);
-      // Quem clica num link com UTM e volta depois sem ele mantém a origem por 30 dias.
-      let salvo = {};
-      try {
-        salvo = JSON.parse(localStorage.getItem("tn_origem")) || {};
-        if (Date.now() - (salvo.t || 0) > 30 * 864e5) salvo = {};
-      } catch {}
-      const veioComUtm = campos.some(daUrl);
-      const v = (k) => (veioComUtm ? daUrl(k) : salvo[k] || "");
-      if (veioComUtm) {
-        try {
-          localStorage.setItem("tn_origem", JSON.stringify(Object.fromEntries([["t", Date.now()], ...campos.map((k) => [k, daUrl(k)])])));
-        } catch {}
-      }
-      const utm = campos.filter(v);
-      const fbc = (document.cookie.match(/(?:^|;\s*)_fbc=fb\.\d+\.\d+\.([^;]+)/) || [])[1];
-      const fbclid = (q.get("fbclid") || (fbc ? decodeURIComponent(fbc) : "")).trim().slice(0, 500);
-      let ref = "";
-      try { ref = new URL(document.referrer).hostname.replace(/^www\./, ""); } catch {}
-      if (ref === location.hostname) ref = "site";
-      document.querySelectorAll('a[href*="pay.hotmart.com"]').forEach((a) => {
-        const u = new URL(a.href);
-        utm.forEach((k) => u.searchParams.set(k, v(k)));
-        // 13/11: o posicionamento (utm_term) vira o 3º pedaço do src (ex.: ig_anuncio_Instagram_Reels); os 2 primeiros não mudam.
-        u.searchParams.set("src", [v("utm_source"), v("utm_medium"), v("utm_term")].filter(Boolean).join("_").slice(0, 80) || ref || "direto");
-        u.searchParams.set("sck", v("utm_content") || v("utm_source") || v("utm_campaign") || v("utm_medium") || ref || "direto");
-        if (fbclid) u.searchParams.set("fbclid", fbclid);
-        a.href = u.toString();
-      });
-    })();
-    document.querySelectorAll(".lp-video").forEach((box) => {
-      box.querySelector("button").addEventListener("click", () => {
-        const f = document.createElement("iframe");
-        f.src = `https://www.youtube-nocookie.com/embed/${box.dataset.video}?autoplay=1&rel=0`;
-        f.title = "Vídeo: como funciona a autoavaliação";
-        f.allow = "autoplay; encrypted-media; picture-in-picture";
-        f.allowFullscreen = true;
-        box.replaceChildren(f);
-      });
-    });
-  </script>
-</body>
-</html>
+    </div></section></main>
+<footer><div class="wrap">
+<div class="footrow"><span class="brand"><img alt="" width="40" height="40" src="/assets/img/marca-clara.svg">TI Ninja</span><a href="#inicio">Voltar ao topo</a></div>
+<div class="legal"><span>Digital Rápido Comércio e Serviços Ltda. · CNPJ 10.491.185/0001-38</span><a href="mailto:contato@tininja.net">contato@tininja.net</a><a href="/politica-de-privacidade/">Privacidade</a></div></div></footer>
+</body></html>
