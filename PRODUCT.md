@@ -38,7 +38,7 @@ Quem ensina é Eduardo Honorato (Campinas/SP), técnico que saiu do suporte e ho
 ## Capabilities and Constraints
 
 - **Ofertas e valores reais vigentes (nunca inventar preços, bônus ou condições):**
-  - *Fundamentos de Rede:* R$ 197 à vista ou 12x de R$ 20,37, acesso de 1 ano pela Hotmart, 7 dias de garantia; inclui Módulo 0 (Método), Módulo 1 (Redes e TCP/IP), Bônus de Virtualização, PDFs por aula, laboratório no VirtualBox, autoavaliação, certificado PDF, agente de IA na área de membros, fórum e grupo Exclusivo Alunos no WhatsApp. Não exibir carga horária nem contagem total de aulas na LP.
+  - *Fundamentos de Rede:* R$ 197 à vista ou 12x de R$ 20,37 com juros no cartão, acesso de 1 ano pela Hotmart, 7 dias de garantia; inclui Módulo 0 (Método), Módulo 1 (Redes e TCP/IP), Bônus de Virtualização, material em PDF nos módulos principais, TI Ninja Labs no navegador, laboratório no VirtualBox, autoavaliação, certificado PDF mediante aprovação, Tutor da Hotmart, fórum e grupo Exclusivo Alunos no WhatsApp. Não exibir carga horária nem contagem total de aulas na LP.
   - *Proxmox na Prática:* R$ 97 à vista ou até 12x, 5 módulos, acesso de 1 ano, 7 dias de garantia, apostila em PDF por aula, laboratório em VirtualBox.
   - *Assistente TI Ninja:* R$ 9,90 pagamento único (upsell consultor em chat treinado no curso, aceita arquivos de até 15 MB no navegador).
 - **Ferramentas gratuitas:** Calculadora da hora (`Custo = (CF + R) / H`, `Preço mínimo = Custo / (1 - I - M)`, exemplo padrão R$ 75,00 custo e R$ 93,75 mínimo) e Calculadora de sub-rede.
@@ -52,6 +52,12 @@ Quem ensina é Eduardo Honorato (Campinas/SP), técnico que saiu do suporte e ho
 - **Voz:** português do Brasil direto, técnico para técnico, sem promessa fácil de renda nem jargão de guru.
 - **Canais oficiais:** YouTube `https://www.youtube.com/@tininjaconsult` e Instagram `https://www.instagram.com/consult.tininja/`.
 - **Rodapé institucional:** DIGITAL RAPIDO COMERCIO E SERVICOS LTDA · CNPJ 10.491.185/0001-38 · `contato@tininja.net`.
+
+## Demonstração pública do TI Ninja Labs
+
+A home e a página de Fundamentos compartilham a demonstração em `#simulador`. As práticas de ping e DNS usam a cópia de `web/engine.js` do projeto ti-ninja-labs (2ad1ba4) em `assets/js/labs-engine.js`, sem login, requisições de rede do simulador ou progresso de matrícula. O Labs completo exige o e-mail da matrícula ativa e um código. A LP do Assistente vende um produto opcional, separado do Tutor.
+
+Ao atualizar o motor, verificar o contrato com `node --test tests/labs.test.mjs`. O layout dessas páginas fica em `assets/css/labs.css`. A navegação da home continua em `scripts/layout.py`. A LP emite os eventos LabAberto, LabExecutado e LabConcluido pelo mesmo mecanismo de consentimento do pixel. Nunca use a demonstração como evento de compra.
 
 ## Evidence on Hand
 

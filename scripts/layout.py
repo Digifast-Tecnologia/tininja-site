@@ -57,6 +57,14 @@ def link(href, rotulo, atual):
 
 
 def cabecalho(atual):
+    if atual == "/":
+        return """<!-- nav:inicio -->
+  <header class="tn-top"><div class="tn-wrap">
+    <a href="/" class="tn-brand"><img src="/assets/img/marca.svg" alt="" width="44" height="44">TI Ninja</a>
+    <nav aria-label="Principal"><a href="#simulador">Simulador</a><a href="/lp/fundamentos-de-rede/">Curso</a><a href="#ferramentas">Ferramentas</a><a href="/artigos/">Artigos</a><a href="#eduardo">Sobre</a></nav>
+    <a class="tn-button outline" href="https://alunos.tininja.net/">Área do aluno <span aria-hidden="true">↗</span></a>
+  </div></header>
+  <!-- nav:fim -->"""
     itens = "\n".join(f"      {link(h, r, atual)}" for h, r in MENU)
     return f"""<!-- nav:inicio -->
   <header class="fascia">
