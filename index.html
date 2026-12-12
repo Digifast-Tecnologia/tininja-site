@@ -3,34 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TI Ninja — de técnico de suporte a quem cuida da rede da empresa</title>
-  <meta name="description" content="Para técnico de TI que quer sair do balcão e cuidar da rede de empresas, como CLT ou com contrato próprio. Calcule o preço mínimo da sua hora e veja a conta que quase ninguém ensina.">
+  <title>TI Ninja | Redes e infraestrutura na prática</title>
+  <meta name="description" content="Aprenda redes e infraestrutura com Eduardo Honorato. Teste o simulador TI Ninja Labs sem cadastro e use as calculadoras de sub-rede e hora técnica.">
   <link rel="canonical" href="https://tininja.net/">
   <meta name="author" content="Eduardo Honorato">
   <meta name="theme-color" content="#0E223D">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="TI Ninja">
-  <meta property="og:title" content="TI Ninja — de técnico de suporte a quem cuida da rede da empresa">
-  <meta property="og:description" content="Para técnico de TI que quer sair do balcão e cuidar da rede de empresas, como CLT ou com contrato próprio. Calcule o preço mínimo da sua hora e veja a conta que quase ninguém ensina.">
+  <meta property="og:title" content="TI Ninja | Redes e infraestrutura na prática">
+  <meta property="og:description" content="Aprenda redes e infraestrutura com Eduardo Honorato. Teste o simulador TI Ninja Labs sem cadastro e use as calculadoras de sub-rede e hora técnica.">
   <meta property="og:url" content="https://tininja.net/">
-  <meta property="og:image" content="https://tininja.net/assets/img/og-tininja.jpg">
+  <meta property="og:image" content="https://tininja.net/assets/img/og-labs.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Página do TI Ninja: um cabo de rede preto com os fios laranja, verde, azul e marrom saindo para o curso, a calculadora de sub-rede, a calculadora da hora e o e-book.">
+  <meta property="og:image:alt" content="TI Ninja Labs. Um notebook, um switch e um servidor conectados por cabos azuis.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="TI Ninja — de técnico de suporte a quem cuida da rede da empresa">
-  <meta name="twitter:description" content="Para técnico de TI que quer sair do balcão e cuidar da rede de empresas. Calcule o preço mínimo da sua hora e veja a conta que quase ninguém ensina.">
-  <meta name="twitter:image" content="https://tininja.net/assets/img/og-tininja.jpg">
+  <meta name="twitter:title" content="TI Ninja | Redes e infraestrutura na prática">
+  <meta name="twitter:description" content="Aprenda redes e infraestrutura com Eduardo Honorato. Teste o simulador TI Ninja Labs sem cadastro e use as calculadoras de sub-rede e hora técnica.">
+  <meta name="twitter:image" content="https://tininja.net/assets/img/og-labs.jpg">
   <link rel="icon" href="/assets/img/marca.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="/assets/favicon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="preload" href="/assets/media/hero/hero-final.jpg" as="image">
-  <link rel="preload" href="/assets/fonts/chakra-petch-700-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/labs.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -55,287 +54,63 @@
   }
   </script>
 </head>
-<body>
+<body class="tn home">
   <a class="skip" href="#conteudo">Ir para o conteúdo</a>
   <!-- nav:inicio -->
-  <header class="fascia">
-    <a class="marca" href="/">
-      <img src="/assets/img/marca.svg" alt="" width="64" height="64">
-      TI Ninja
-    </a>
-    <nav aria-label="Principal">
-      <a href="/" aria-current="page">Início</a>
-      <a href="/calculadora-sub-rede/">Sub-rede</a>
-      <a href="/artigos/">Artigos</a>
-      <a href="/minha-hora/">Minha hora</a>
-      <a href="/quanto-cobrar/">E-book</a>
-      <a href="https://comunidade.tininja.net/">Comunidade</a>
-      <a href="https://avaliacao.tininja.net/">Autoavaliação</a>
-      <a href="/lp/fundamentos-de-rede/">Curso</a>
-    </nav>
-  </header>
+  <header class="tn-top"><div class="tn-wrap">
+    <a href="/" class="tn-brand"><img src="/assets/img/marca.svg" alt="" width="44" height="44">TI Ninja</a>
+    <nav aria-label="Principal"><a href="#simulador">Simulador</a><a href="/lp/fundamentos-de-rede/">Curso</a><a href="#ferramentas">Ferramentas</a><a href="/artigos/">Artigos</a><a href="#eduardo">Sobre</a></nav>
+    <a class="tn-button outline" href="https://alunos.tininja.net/">Área do aluno <span aria-hidden="true">↗</span></a>
+  </div></header>
   <!-- nav:fim -->
 
   <main id="conteudo">
-    <section class="hero-planta" id="hero-intro" aria-labelledby="hero-titulo">
-      <div class="hero-midia" aria-hidden="true">
-        <img class="hero-final-img" src="/assets/media/hero/hero-final.jpg" alt="" width="1920" height="1080">
-        <video class="hero-video" id="hero-video" muted playsinline preload="metadata" poster="/assets/media/hero/hero-poster.jpg">
-          <source media="(max-width: 899px)" src="/assets/media/hero/hero-720.mp4" type="video/mp4">
-          <source src="/assets/media/hero/hero-1080.mp4" type="video/mp4">
-        </video>
-      </div>
-
-      <div class="hero-planta-camada" aria-hidden="true"></div>
-
-      <svg class="hero-rack-svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <rect class="rack-traco" x="688" y="96" width="544" height="904"/>
-        <rect class="rack-traco-fino" x="720" y="158" width="480" height="72"/>
-        <rect class="rack-traco-fino" x="720" y="256" width="480" height="76"/>
-        <rect class="rack-traco-fino" x="720" y="358" width="480" height="76"/>
-        <rect class="rack-marca-ambar" x="708" y="492" width="504" height="62"/>
-        <rect class="rack-traco" x="708" y="676" width="504" height="196"/>
-        <line class="rack-traco-fino" x1="708" y1="744" x2="1212" y2="744"/>
-        <line class="rack-traco-fino" x1="708" y1="808" x2="1212" y2="808"/>
-        <line class="rack-traco-fino" x1="590" y1="96" x2="590" y2="1000"/>
-        <line class="rack-traco-fino" x1="1330" y1="96" x2="1330" y2="1000"/>
-        <path class="rack-marca-ambar" d="M768 194 L768 390 M836 194 L836 390 M1030 194 L1030 390 M1136 194 L1136 390"/>
-        <path class="rack-traco-fino" d="M668 96 L646 96 M668 1000 L646 1000 M1252 96 L1274 96 M1252 1000 L1274 1000"/>
-      </svg>
-
-      <div class="conteiner hero-grade">
-        <div class="hero-copy">
-          <h1 id="hero-titulo">Pare de apagar incêndio.<br> Administre a rede.</h1>
-          <p class="hero-lede">Para o técnico de suporte que quer entender a rede de verdade e cobrar um serviço todo mês.</p>
-          <div class="hero-acoes">
-            <a class="btn btn-marcador" href="/lp/fundamentos-de-rede/?utm_source=site&amp;utm_medium=home&amp;utm_content=topo">Conhecer o Fundamentos de Rede</a>
-            <a class="btn btn-contorno" href="#conta">Calcular minha hora</a>
+    <section class="tn-hero" aria-labelledby="titulo">
+      <div class="tn-wrap">
+        <div class="tn-copy">
+          <span class="kicker">Redes e infraestrutura de TI</span>
+          <h1 id="titulo">Aprenda redes<br><em>na prática.</em></h1>
+          <p>Aprenda a diagnosticar falhas de rede com Eduardo Honorato. No TI Ninja Labs, você acompanha cada pacote e testa suas hipóteses no navegador.</p>
+          <div class="tn-actions">
+            <a class="tn-button" href="#simulador"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.8v16.4L20 12Z" fill="currentColor"/></svg> Testar simulador</a>
+            <a class="tn-button outline" href="/lp/fundamentos-de-rede/?utm_source=site&amp;utm_medium=home&amp;utm_content=topo">Conhecer o curso <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
           </div>
-          <div class="hero-legenda-escala">
-            <span><i class="dot-solido" style="background: var(--cobalto);" aria-hidden="true"></i> Enlace principal</span>
-            <span><i class="dot-solido" style="background: var(--enlace-ok);" aria-hidden="true"></i> Rede validada</span>
-            <span><i class="dot-solido" style="background: var(--marcador);" aria-hidden="true"></i> Trilha recomendada</span>
-          </div>
+          <small>Simulador grátis, sem cadastro e sem instalação.</small>
         </div>
-
-        <div class="prancha prancha-forte prancha-topologia" aria-labelledby="topo-titulo">
-          <svg class="cruz-canto tl" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0v12M0 6h12" stroke="currentColor" stroke-width="1.2"/></svg>
-          <svg class="cruz-canto tr" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0v12M0 6h12" stroke="currentColor" stroke-width="1.2"/></svg>
-          <svg class="cruz-canto bl" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0v12M0 6h12" stroke="currentColor" stroke-width="1.2"/></svg>
-          <svg class="cruz-canto br" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0v12M0 6h12" stroke="currentColor" stroke-width="1.2"/></svg>
-
-          <div class="topo-cabeca">
-            <h2 id="topo-titulo">Topologia do Ecossistema TI Ninja</h2>
-            <span class="mono">GW 192.168.1.1/24 · VLAN 10-40</span>
-          </div>
-
-          <div class="svg-backbone-wrap">
-            <svg class="svg-backbone" viewBox="0 0 640 164" role="img" aria-label="Esquema de topologia: OPNsense como firewall e gateway 192.168.1.1 conectado ao Switch L2 e distribuído em quatro ramais para os quatro nós do ecossistema TI Ninja.">
-              <rect x="8" y="8" width="624" height="148" fill="#F8FBFF" stroke="#C2D4E6" stroke-width="1"/>
-              <rect x="28" y="26" width="176" height="58" fill="#0E223D" stroke="#0E223D" stroke-width="1.5"/>
-              <text x="42" y="48" fill="#FFFFFF" font-family="Chakra Petch, sans-serif" font-size="14" font-weight="700">OPNsense GW</text>
-              <text x="42" y="68" fill="#BFD8F2" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500">WAN -&gt; LAN 192.168.1.1</text>
-
-              <line x1="204" y1="55" x2="292" y2="55" stroke="#0F4C81" stroke-width="2.5"/>
-              <line class="pacote-fluxo" x1="204" y1="55" x2="292" y2="55" stroke="#E88B00" stroke-width="2.5"/>
-              <text x="248" y="45" text-anchor="middle" fill="#334E73" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">TRUNK</text>
-
-              <rect x="292" y="26" width="188" height="58" fill="#0F4C81" stroke="#0E223D" stroke-width="1.5"/>
-              <text x="306" y="48" fill="#FFFFFF" font-family="Chakra Petch, sans-serif" font-size="14" font-weight="700">Switch Core L2</text>
-              <text x="306" y="68" fill="#DCEBFA" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500">802.1Q · Portas 01-04</text>
-
-              <rect x="508" y="26" width="108" height="58" fill="#FFFFFF" stroke="#7D9AB7" stroke-width="1.2"/>
-              <text x="520" y="48" fill="#0E223D" font-family="Chakra Petch, sans-serif" font-size="13" font-weight="700">AD + DNS</text>
-              <text x="520" y="68" fill="#156E46" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">SRV 10.0.0.10</text>
-              <line x1="480" y1="55" x2="508" y2="55" stroke="#156E46" stroke-width="2"/>
-
-              <line x1="386" y1="84" x2="386" y2="114" stroke="#0F4C81" stroke-width="2"/>
-              <line x1="88" y1="114" x2="560" y2="114" stroke="#0F4C81" stroke-width="2"/>
-
-              <line x1="88" y1="114" x2="88" y2="164" stroke="#E88B00" stroke-width="2.5"/>
-              <circle cx="88" cy="114" r="4" fill="#E88B00" stroke="#0E223D" stroke-width="1.2"/>
-              <text x="88" y="106" text-anchor="middle" fill="#0E223D" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">P01</text>
-
-              <line x1="245" y1="114" x2="245" y2="164" stroke="#156E46" stroke-width="2.5"/>
-              <circle cx="245" cy="114" r="4" fill="#156E46" stroke="#0E223D" stroke-width="1.2"/>
-              <text x="245" y="106" text-anchor="middle" fill="#0E223D" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">P02</text>
-
-              <line x1="402" y1="114" x2="402" y2="164" stroke="#0F4C81" stroke-width="2.5"/>
-              <circle cx="402" cy="114" r="4" fill="#0F4C81" stroke="#0E223D" stroke-width="1.2"/>
-              <text x="402" y="106" text-anchor="middle" fill="#0E223D" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">P03</text>
-
-              <line x1="560" y1="114" x2="560" y2="164" stroke="#0E223D" stroke-width="2.5"/>
-              <circle cx="560" cy="114" r="4" fill="#0E223D"/>
-              <text x="560" y="106" text-anchor="middle" fill="#0E223D" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">P04</text>
-            </svg>
-          </div>
-
-          <div class="nos-grid">
-            <a class="no-item no-destaque" href="/lp/fundamentos-de-rede/?utm_source=site&amp;utm_medium=home&amp;utm_content=topo">
-              <div class="no-topo">
-                <span class="no-vlan vlan-ambar">VLAN 10 · CURSO</span>
-                <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
-              </div>
-              <span class="no-titulo">Fundamentos de Rede</span>
-              <span class="no-valor">Diagnóstico de rede · R$ 197</span>
-            </a>
-
-            <a class="no-item" href="/calculadora-sub-rede/">
-              <div class="no-topo">
-                <span class="no-vlan vlan-verde">VLAN 20 · FERRAMENTA</span>
-                <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
-              </div>
-              <span class="no-titulo">Calculadora de sub-rede</span>
-              <span class="no-valor">192.168.1.0/24 · 254 hosts</span>
-            </a>
-
-            <a class="no-item" href="#conta">
-              <div class="no-topo">
-                <span class="no-vlan vlan-cobalto">VLAN 30 · PRECIFICAÇÃO</span>
-                <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
-              </div>
-              <span class="no-titulo">Quanto vale a sua hora</span>
-              <span class="no-valor">R$&nbsp;93,75</span>
-            </a>
-
-            <a class="no-item" href="/quanto-cobrar/">
-              <div class="no-topo">
-                <span class="no-vlan vlan-nanquim">VLAN 40 · GUIA MSP</span>
-                <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
-              </div>
-              <span class="no-titulo">E-book</span>
-              <span class="no-valor">Quanto cobrar em TI</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="hero-entrar-wrap" id="hero-entrar-wrap" hidden>
-        <button class="btn-intro-entrar" type="button" id="btn-intro-entrar">
-          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7V5z" fill="currentColor"/></svg>
-          <span>Entrar no datacenter</span>
-        </button>
-      </div>
-      <div class="hero-controles" aria-label="Controles da entrada em vídeo">
-        <button class="btn-intro-ctrl" type="button" id="btn-intro-pausar" hidden>
-          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" fill="currentColor"/><rect x="14" y="5" width="4" height="14" fill="currentColor"/></svg>
-          <span>Pausar</span>
-        </button>
-        <button class="btn-intro-ctrl btn-intro-ctrl--primario" type="button" id="btn-intro-pular" hidden>
-          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l10 7-10 7V5zm12 0h2v14h-2V5z" fill="currentColor"/></svg>
-          <span>Pular intro</span>
-        </button>
-        <button class="btn-intro-ctrl" type="button" id="btn-intro-rever">
-          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7V5z" fill="currentColor"/></svg>
-          <span>Ver a entrada no datacenter</span>
-        </button>
+        <a href="#simulador" class="tn-art" aria-label="Abrir TI Ninja Labs e testar o ping entre estação e servidor">
+          <img src="/assets/img/rede-labs.webp" alt="" width="1484" height="1060" fetchpriority="high">
+          <span class="pin server">Servidor <b>192.168.50.10</b></span>
+          <span class="pin pc">Estação <b>192.168.50.130</b></span>
+          <span class="prompt"><i></i>ping 192.168.50.10<span>_</span></span>
+        </a>
       </div>
     </section>
-
-    <div class="segue-cabo">
-    <section class="conta" id="conta" aria-labelledby="conta-titulo">
-      <div class="faixa">
-        <form class="conta-grid" data-calc novalidate>
-          <div class="conta-intro">
-            <h2 id="conta-titulo" class="sai-do-cabo sai-azul">Quanto vale a sua hora</h2>
-            <p>Exemplo fictício: troque pelos seus números. O preço mínimo muda enquanto você digita.</p>
-            <p class="nota">Custos fixos R$ 1.000, retirada R$ 5.000, 80 horas faturáveis, imposto 10% e margem 10%. A conta dá custo R$ 75,00 e preço mínimo R$ 93,75. Não é um preço sugerido.</p>
-          </div>
-
-          <div class="resultado">
-            <span class="tubo-fixo" aria-hidden="true"></span>
-            <p class="resultado-rotulo">Preço mínimo da hora</p>
-            <p class="preco-valor" data-out="preco">R$&nbsp;93,75</p>
-            <p class="custo-linha">Custo da hora <strong data-out="custo">R$&nbsp;75,00</strong></p>
-            <p class="formula">Custo = (fixos + retirada) ÷ horas. Preço mínimo = custo ÷ (1 − imposto − margem).</p>
-            <div class="barra" data-bar role="img" aria-label="Divisão do preço mínimo: 80% cobre custo e retirada, 10% é imposto, 10% é margem.">
-              <span data-seg="custo"></span>
-              <span data-seg="imposto"></span>
-              <span data-seg="margem"></span>
-            </div>
-            <ul class="legenda">
-              <li><span class="amostra custo" aria-hidden="true"></span> Custo e retirada</li>
-              <li><span class="amostra imposto" aria-hidden="true"></span> Imposto</li>
-              <li><span class="amostra margem" aria-hidden="true"></span> Margem</li>
-            </ul>
-            <dl class="mes">
-              <div><dt>Faturamento mínimo no mês</dt><dd data-out="faturamento">R$&nbsp;7.500,00</dd></div>
-              <div><dt>Impostos</dt><dd data-out="impostos">R$&nbsp;750,00</dd></div>
-              <div><dt>Margem</dt><dd data-out="margem-mes">R$&nbsp;750,00</dd></div>
-              <div><dt>Cobre custos e retirada</dt><dd data-out="cobertura">R$&nbsp;6.000,00</dd></div>
-            </dl>
-            <div class="acoes">
-              <button class="placa placa-lima" type="button" data-copy>Copiar resultado</button>
-              <button class="placa placa-vidro" type="button" data-share hidden>Compartilhar</button>
-            </div>
-            <p class="status" data-status role="status"></p>
-            <p class="erro" data-error role="alert" hidden></p>
-          </div>
-
-          <div class="fields">
-            <label class="field">
-              <span class="field-nome">Custos fixos mensais <small>CF</small></span>
-              <span class="controle">
-                <span class="adorn" aria-hidden="true">R$</span>
-                <input name="cf" data-kind="money" inputmode="decimal" autocomplete="off" spellcheck="false" value="1.000,00" aria-describedby="ajuda-cf">
-              </span>
-              <span class="field-help" id="ajuda-cf">O que sai todo mês mesmo sem chamado: ferramentas, contador, internet, deslocamento fixo.</span>
-            </label>
-            <label class="field">
-              <span class="field-nome">Retirada desejada <small>R</small></span>
-              <span class="controle">
-                <span class="adorn" aria-hidden="true">R$</span>
-                <input name="r" data-kind="money" inputmode="decimal" autocomplete="off" spellcheck="false" value="5.000,00" aria-describedby="ajuda-r">
-              </span>
-              <span class="field-help" id="ajuda-r">O que você quer levar para casa no mês, no lugar de um salário.</span>
-            </label>
-            <label class="field">
-              <span class="field-nome">Horas faturáveis, não trabalhadas <small>H</small></span>
-              <span class="controle">
-                <span class="adorn" aria-hidden="true">h</span>
-                <input name="h" data-kind="hours" inputmode="decimal" autocomplete="off" spellcheck="false" value="80" aria-describedby="ajuda-h">
-              </span>
-              <span class="field-help" id="ajuda-h">Só as que dá para cobrar de um cliente. Deslocamento, estudo e administrativo ficam de fora.</span>
-            </label>
-            <label class="field">
-              <span class="field-nome">Impostos <small>I</small></span>
-              <span class="controle">
-                <span class="adorn" aria-hidden="true">%</span>
-                <input name="i" data-kind="percent" inputmode="decimal" autocomplete="off" spellcheck="false" value="10" aria-describedby="ajuda-i">
-              </span>
-              <span class="field-help" id="ajuda-i">Percentual que incide sobre a nota do serviço. Some os tributos que você recolhe.</span>
-            </label>
-            <label class="field">
-              <span class="field-nome">Margem de lucro <small>M</small></span>
-              <span class="controle">
-                <span class="adorn" aria-hidden="true">%</span>
-                <input name="m" data-kind="percent" inputmode="decimal" autocomplete="off" spellcheck="false" value="10" aria-describedby="ajuda-m">
-              </span>
-              <span class="field-help" id="ajuda-m">O que fica na empresa depois do custo e do imposto, para ela se manter.</span>
-            </label>
-          </div>
-          <div class="dock" aria-hidden="true">
-            <span>Preço mínimo</span>
-            <strong data-out="preco">R$&nbsp;93,75</strong>
-          </div>
-        </form>
-        <p class="planilha"><a href="https://docs.google.com/spreadsheets/d/1T56l2xeBYylC_3cJQ-Hs3r6veyafsEjzD5A6wfoIFFw/copy" target="_blank" rel="noopener noreferrer">Prefere planilha? Faça uma cópia no Google Sheets<span class="sr"> (abre em outra aba)</span></a></p>
-        <p class="nota"><a href="/minha-hora/">Abrir esta conta na página da calculadora</a></p>
+    <div class="tn-strip"><ul class="tn-wrap">
+      <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="15" rx="2"/><path d="M8 22h8m-4-4v4M7 8l3 3-3 3m6 0h4"/></svg>Simulador no navegador</li>
+      <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 8.5v7l6-3.5Z"/></svg>Aulas online</li>
+      <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="7"/><path d="m8 15-1 7 5-3 5 3-1-7M9 9l2 2 4-4"/></svg>Certificado verificável</li>
+      <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 4v5c0 6-5 9-9 11-4-2-9-5-9-11V6ZM8 12l3 3 5-6"/></svg>7 dias de garantia</li>
+    </ul></div>
+    <section id="ferramentas" class="tn-block">
+      <span class="kicker">Acesso gratuito</span>
+      <h2>Ferramentas para o dia a dia</h2>
+      <div class="tn-tools">
+        <a href="/calculadora-sub-rede/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="15" width="6" height="6" rx="1"/><rect x="16" y="15" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 15v-4h14v4m-7-4V8"/></svg><strong>Calcular sub-rede</strong><span>Confira a faixa de IPs, a máscara e o broadcast.</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+        <a href="#conta"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></svg><strong>Calcular minha hora</strong><span>Descubra quanto cobrar para cobrir seus custos.</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+        <a href="#diagnostico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="15" rx="2"/><path d="M8 22h8m-4-4v4M7 8l3 3-3 3m6 0h4"/></svg><strong>Diagnosticar uma falha</strong><span>Veja o que cada comando revela sobre a rede.</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+        <a href="/quanto-cobrar/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 4v15q5-1 10 2 5-3 10-2V4q-5-1-10 2v15"/></svg><strong>Baixar o e-book</strong><span>Veja como montar o preço de um serviço de TI.</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
       </div>
     </section>
-
-    <section class="faixa" id="para-quem" aria-labelledby="para-quem-titulo">
-      <h2 id="para-quem-titulo" class="sai-do-cabo sai-laranja">Para quem ainda atende o incêndio</h2>
-      <p>Se o dia é senha, impressora e o Wi-Fi que caiu, e você quer ser a pessoa que desenha a rede e segura um contrato, a casa é esta. Não é atalho. É o ofício, na ordem em que ele se aprende.</p>
-      <ol class="caminho">
-        <li>Técnico que apaga incêndio</li>
-        <li>Analista de infraestrutura</li>
-        <li>Dono do próprio MSP</li>
-      </ol>
-    </section>
-
+    <section class="tn-blue" id="curso"><div class="tn-block tn-split">
+      <div><span class="kicker">Curso online</span>
+        <h2>Fundamentos de Rede</h2>
+        <p>O cliente consegue abrir o sistema pelo IP, mas o nome falha. Como você confirma a causa? Aprenda a investigar casos assim no TI Ninja Labs e monte seu próprio laboratório no PC.</p>
+        <a class="tn-button" href="/lp/fundamentos-de-rede/?utm_source=site&amp;utm_medium=home&amp;utm_content=curso">Ver conteúdo e preço <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+      </div>
+      <img loading="lazy" src="/assets/img/curso-nslookup-960.webp" alt="Trecho da aula sobre consulta DNS com nslookup">
+    </div></section>
     <section class="faixa" id="diagnostico" aria-labelledby="diagnostico-titulo">
-      <h2 id="diagnostico-titulo" class="sai-do-cabo sai-azul">Sintoma não é causa: veja o diagnóstico em 3 comandos</h2>
+      <h2 id="diagnostico-titulo" class="sai-do-cabo sai-azul">O site não abre. E agora?</h2>
       <p>Caso típico de balcão: <em>“O site não abre, mas o WhatsApp funciona”</em>. Em vez de reiniciar máquina ou trocar cabo no escuro, o método separa <strong>Nome → Endereço → Caminho → Serviço</strong> em três testes rápidos.</p>
 
       <div class="console-diag" data-diag-console>
@@ -436,7 +211,7 @@ DNS request timed out.
     timeout was 2 seconds.
 *** Tempo limite da solicitação esgotado para UnKnown</span></code></pre>
           <div class="console-conclusao">
-            <p class="console-conclusao-texto"><strong>Conclusão:</strong> prova que o serviço de resolução DNS em <code>192.168.1.10</code> não respondeu; por isso o WhatsApp (que já tinha conexão/IP) seguia rodando enquanto novos sites não abriam.</p>
+            <p class="console-conclusao-texto"><strong>Conclusão:</strong> a consulta ao servidor DNS <code>192.168.1.10</code> ficou sem resposta. Confira o endereço configurado e o caminho até o servidor. Uma conexão já aberta pode continuar funcionando.</p>
             <div class="console-painel-acoes">
               <a class="console-link-curso" href="/lp/fundamentos-de-rede/?utm_source=site&amp;utm_medium=home&amp;utm_content=diagnostico">Ver o método completo no Fundamentos de Rede</a>
             </div>
@@ -445,105 +220,110 @@ DNS request timed out.
       </div>
     </section>
 
-    <section class="faixa" id="oficio" aria-labelledby="oficio-titulo">
-      <div class="duo inverso">
-        <div class="janela">
-          <picture>
-            <source type="image/webp" srcset="/assets/img/rede-640.webp 640w, /assets/img/rede-960.webp 960w, /assets/img/rede-1280.webp 1280w" sizes="(min-width: 900px) 46vw, 100vw">
-            <img src="/assets/img/rede-1280.jpg" width="1280" height="960" alt="Patch panel de 24 portas com cabos laranja, verde, azul e marrom ligados em ordem e presos com abraçadeiras." loading="lazy" decoding="async">
-          </picture>
-        </div>
-        <div>
-          <h2 id="oficio-titulo" class="sai-do-cabo sai-verde">O que entra na cabeça</h2>
-          <dl class="oficio-lista">
-            <div>
-              <dt>Rede</dt>
-              <dd>Endereço, máscara, gateway, DNS e DHCP, e o troubleshooting que acha a falha sem chutar.</dd>
+    <section class="conta" id="conta" aria-labelledby="conta-titulo">
+      <div class="faixa">
+        <form class="conta-grid" data-calc novalidate>
+          <div class="conta-intro">
+            <h2 id="conta-titulo" class="sai-do-cabo sai-azul">Quanto vale a sua hora</h2>
+            <p>Exemplo fictício: troque pelos seus números. O preço mínimo muda enquanto você digita.</p>
+            <p class="nota">Custos fixos R$ 1.000, retirada R$ 5.000, 80 horas faturáveis, imposto 10% e margem 10%. A conta dá custo R$ 75,00 e preço mínimo R$ 93,75. Não é um preço sugerido.</p>
+          </div>
+
+          <div class="resultado">
+            <span class="tubo-fixo" aria-hidden="true"></span>
+            <p class="resultado-rotulo">Preço mínimo da hora</p>
+            <p class="preco-valor" data-out="preco">R$&nbsp;93,75</p>
+            <p class="custo-linha">Custo da hora <strong data-out="custo">R$&nbsp;75,00</strong></p>
+            <p class="formula">Custo = (fixos + retirada) ÷ horas. Preço mínimo = custo ÷ (1 − imposto − margem).</p>
+            <div class="barra" data-bar role="img" aria-label="Divisão do preço mínimo: 80% cobre custo e retirada, 10% é imposto, 10% é margem.">
+              <span data-seg="custo"></span>
+              <span data-seg="imposto"></span>
+              <span data-seg="margem"></span>
             </div>
-            <div>
-              <dt>Infraestrutura</dt>
-              <dd>O que o canal mostra no ar: Hyper-V, OPNsense e Windows Server com Active Directory, sempre pela documentação oficial.</dd>
+            <ul class="legenda">
+              <li><span class="amostra custo" aria-hidden="true"></span> Custo e retirada</li>
+              <li><span class="amostra imposto" aria-hidden="true"></span> Imposto</li>
+              <li><span class="amostra margem" aria-hidden="true"></span> Margem</li>
+            </ul>
+            <dl class="mes">
+              <div><dt>Faturamento mínimo no mês</dt><dd data-out="faturamento">R$&nbsp;7.500,00</dd></div>
+              <div><dt>Impostos</dt><dd data-out="impostos">R$&nbsp;750,00</dd></div>
+              <div><dt>Margem</dt><dd data-out="margem-mes">R$&nbsp;750,00</dd></div>
+              <div><dt>Cobre custos e retirada</dt><dd data-out="cobertura">R$&nbsp;6.000,00</dd></div>
+            </dl>
+            <div class="acoes">
+              <button class="placa placa-lima" type="button" data-copy>Copiar resultado</button>
+              <button class="placa placa-vidro" type="button" data-share hidden>Compartilhar</button>
             </div>
-            <div>
-              <dt>Recorrência</dt>
-              <dd>Cobrar por resultado, não por hora: contrato mensal para a rede ficar de pé, e não só a visita do susto.</dd>
-            </div>
-          </dl>
-        </div>
+            <p class="status" data-status role="status"></p>
+            <p class="erro" data-error role="alert" hidden></p>
+          </div>
+
+          <div class="fields">
+            <label class="field">
+              <span class="field-nome">Custos fixos mensais <small>CF</small></span>
+              <span class="controle">
+                <span class="adorn" aria-hidden="true">R$</span>
+                <input name="cf" data-kind="money" inputmode="decimal" autocomplete="off" spellcheck="false" value="1.000,00" aria-describedby="ajuda-cf">
+              </span>
+              <span class="field-help" id="ajuda-cf">O que sai todo mês mesmo sem chamado: ferramentas, contador, internet, deslocamento fixo.</span>
+            </label>
+            <label class="field">
+              <span class="field-nome">Retirada desejada <small>R</small></span>
+              <span class="controle">
+                <span class="adorn" aria-hidden="true">R$</span>
+                <input name="r" data-kind="money" inputmode="decimal" autocomplete="off" spellcheck="false" value="5.000,00" aria-describedby="ajuda-r">
+              </span>
+              <span class="field-help" id="ajuda-r">O que você quer levar para casa no mês, no lugar de um salário.</span>
+            </label>
+            <label class="field">
+              <span class="field-nome">Horas faturáveis, não trabalhadas <small>H</small></span>
+              <span class="controle">
+                <span class="adorn" aria-hidden="true">h</span>
+                <input name="h" data-kind="hours" inputmode="decimal" autocomplete="off" spellcheck="false" value="80" aria-describedby="ajuda-h">
+              </span>
+              <span class="field-help" id="ajuda-h">Só as que dá para cobrar de um cliente. Deslocamento, estudo e administrativo ficam de fora.</span>
+            </label>
+            <label class="field">
+              <span class="field-nome">Impostos <small>I</small></span>
+              <span class="controle">
+                <span class="adorn" aria-hidden="true">%</span>
+                <input name="i" data-kind="percent" inputmode="decimal" autocomplete="off" spellcheck="false" value="10" aria-describedby="ajuda-i">
+              </span>
+              <span class="field-help" id="ajuda-i">Percentual que incide sobre a nota do serviço. Some os tributos que você recolhe.</span>
+            </label>
+            <label class="field">
+              <span class="field-nome">Margem de lucro <small>M</small></span>
+              <span class="controle">
+                <span class="adorn" aria-hidden="true">%</span>
+                <input name="m" data-kind="percent" inputmode="decimal" autocomplete="off" spellcheck="false" value="10" aria-describedby="ajuda-m">
+              </span>
+              <span class="field-help" id="ajuda-m">O que fica na empresa depois do custo e do imposto, para ela se manter.</span>
+            </label>
+          </div>
+          <div class="dock" aria-hidden="true">
+            <span>Preço mínimo</span>
+            <strong data-out="preco">R$&nbsp;93,75</strong>
+          </div>
+        </form>
+        <p class="planilha"><a href="https://docs.google.com/spreadsheets/d/1T56l2xeBYylC_3cJQ-Hs3r6veyafsEjzD5A6wfoIFFw/copy" target="_blank" rel="noopener noreferrer">Prefere planilha? Faça uma cópia no Google Sheets<span class="sr"> (abre em outra aba)</span></a></p>
+        <p class="nota"><a href="/minha-hora/">Abrir esta conta na página da calculadora</a></p>
       </div>
     </section>
 
-    <section class="faixa" id="msp" aria-labelledby="msp-titulo">
-      <div class="duo inverso">
-        <div>
-          <h2 id="msp-titulo" class="sai-do-cabo sai-marrom">Ter o próprio negócio de TI</h2>
-          <p><strong>MSP é o cliente pagando para a rede ficar de pé, não para você aparecer só quando ela cai.</strong> Para chegar lá, o chamado avulso vira serviço gerenciado, com um preço que fecha a conta.</p>
-          <p><a class="placa placa-lima" href="#conta">Ver o preço da minha hora</a></p>
-        </div>
-        <div class="janela">
-          <picture>
-            <source type="image/webp" srcset="/assets/img/msp-640.webp 640w, /assets/img/msp-960.webp 960w, /assets/img/msp-1280.webp 1280w" sizes="(min-width: 900px) 48vw, 100vw">
-            <img src="/assets/img/msp-1280.jpg" width="1280" height="960" alt="Rack de parede pequeno e organizado com switch, firewall e patch panel, cabos coloridos bem arrumados." loading="lazy" decoding="async">
-          </picture>
-        </div>
+    <section class="tn-block tn-bio" id="eduardo">
+      <img src="/assets/img/curso-eduardo-560.webp" width="560" height="560" loading="lazy" alt="Eduardo Honorato">
+      <div><span class="kicker">Quem ensina</span>
+        <h2 id="quem">Eduardo Honorato</h2>
+        <p>Comecei no suporte, passei por uma multinacional e hoje cuido da TI de empresas com meu próprio negócio, em Campinas.</p>
+        <p>Eu ajudo técnico de informática a se tornar analista de infraestrutura. Aqui você aprende a investigar um chamado e a explicar o que descobriu para a equipe ou para o cliente.</p>
+        <a href="https://www.youtube.com/@tininjaconsult">YouTube ↗</a> &nbsp; <a href="https://www.instagram.com/consult.tininja/">Instagram ↗</a>
       </div>
     </section>
-
-    <section class="faixa eduardo" id="eduardo" aria-labelledby="eduardo-titulo">
-      <h2 id="eduardo-titulo" class="sai-do-cabo sai-azul">Eduardo Honorato</h2>
-      <p>Técnico de TI em Campinas/SP. Começou no suporte, passou por uma multinacional e hoje toca o próprio MSP. <strong>Ele ensina o caminho que precisou fazer:</strong> achar a falha na rede, ler a documentação do fabricante e transformar isso em serviço que se cobra todo mês.</p>
-      <!-- TODO: cena real do Eduardo (o chamado que o fez sair do balcão), 2 linhas, que só ele pode contar. Não inventar. -->
+    <section class="tn-end"><h2>Por onde passa a resposta do ping?</h2>
+      <a class="tn-button" href="#simulador">Abrir o simulador</a>
+      <a class="tn-button outline" href="/comandos/">Comandos dos vídeos</a>
     </section>
-
-    <!-- TODO: prova social (depoimentos, alunos, clientes, faturamento) somente com dado real. Não inventar. -->
-
-    <section class="faixa" id="comecar" aria-labelledby="comecar-titulo">
-      <h2 id="comecar-titulo" class="sai-do-cabo sai-laranja">Por onde começar</h2>
-      <ul class="comecar">
-        <li><strong>Se você cobra por hora:</strong> <a class="prosa-link" href="/minha-hora/">faça a conta da sua</a></li>
-        <li><strong>Se a rede do cliente “funciona pela metade”:</strong> <a class="prosa-link" href="/calculadora-sub-rede/">a calculadora de sub-rede e o vídeo da impressora</a></li>
-        <li><strong>Se quer a proposta pronta:</strong> <a class="prosa-link" href="/quanto-cobrar/">o guia Quanto cobrar em TI em 2026, grátis</a></li>
-      </ul>
-      <p>Para quem quer treinar o diagnóstico com método, há o <a class="prosa-link" href="/lp/fundamentos-de-rede/?utm_source=site&amp;utm_medium=home&amp;utm_content=texto">curso Fundamentos de Rede</a>.</p>
-    </section>
-
-    <section class="faixa" id="no-ar" aria-labelledby="no-ar-titulo">
-      <h2 id="no-ar-titulo" class="sai-do-cabo sai-verde">No ar</h2>
-      <p>Os vídeos de rede e infraestrutura saem no YouTube; os cortes curtos, no Instagram.</p>
-      <div class="canais">
-        <a href="https://www.youtube.com/@tininjaconsult">
-          <span class="canal-nome">
-            <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.8 31.8 0 0 0 0 12a31.8 31.8 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.8 31.8 0 0 0 24 12a31.8 31.8 0 0 0-.5-5.8zM9.75 15.5v-7l6.5 3.5-6.5 3.5z"/></svg>
-            YouTube
-          </span>
-          <span>@tininjaconsult</span>
-        </a>
-        <a href="https://www.instagram.com/consult.tininja/">
-          <span class="canal-nome">
-            <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.75"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.75"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor"/></svg>
-            Instagram
-          </span>
-          <span>@consult.tininja</span>
-        </a>
-      </div>
-    </section>
-    </div>
-
-    <section class="chamada" aria-labelledby="curso-titulo">
-      <div class="miolo">
-        <h2 id="curso-titulo">Fundamentos de Rede</h2>
-        <p>Curso de diagnóstico de rede. Endereço, máscara, gateway, DNS e DHCP, com método.</p>
-        <a class="placa placa-lima" href="/lp/fundamentos-de-rede/?utm_source=site&amp;utm_medium=home&amp;utm_content=chamada">Conhecer o Fundamentos de Rede</a>
-      </div>
-    </section>
-
-    <section class="ebook" aria-labelledby="ebook-titulo">
-    <div class="miolo">
-      <h2 id="ebook-titulo">Quanto cobrar em TI em 2026</h2>
-      <p>Guia gratuito: o preço mínimo da sua hora e uma proposta de uma página para levar ao cliente.</p>
-      <a class="placa placa-lima" href="/quanto-cobrar/">Quero o guia grátis</a>
-    </div>
-  </section>
   </main>
 
   <!-- rodape:inicio -->
@@ -575,7 +355,9 @@ DNS request timed out.
   </footer>
   <!-- rodape:fim -->
   <script type="module" src="/assets/js/site.js"></script>
-  <script src="/assets/js/hero-intro.js" defer></script>
+  <noscript><p class="tn-block" id="simulador">Ative o JavaScript para abrir as práticas do TI Ninja Labs.</p></noscript>
+  <script src="/assets/js/labs-engine.js" defer></script>
+  <script src="/assets/js/labs.js" defer></script>
   <script src="/assets/js/diagnostico.js" defer></script>
 </body>
 </html>

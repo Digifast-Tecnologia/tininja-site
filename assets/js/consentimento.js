@@ -49,7 +49,7 @@
     aviso.setAttribute('aria-label', 'Aviso de cookies');
     aviso.innerHTML =
       '<div class="tn-cookies-in">' +
-      '<p>Uso o pixel da Meta (Facebook e Instagram) para saber quais anúncios trazem gente para cá. Ele só liga se você aceitar, e dá para mudar a escolha quando quiser. ' +
+      (document.body.classList.contains('tn') ? '<p>Com seu aceite, usamos o pixel da Meta para medir anúncios. ' : '<p>Uso o pixel da Meta (Facebook e Instagram) para saber quais anúncios trazem gente para cá. Ele só liga se você aceitar, e dá para mudar a escolha quando quiser. ') +
       '<a href="/politica-de-privacidade/#cookies">Saiba mais</a></p>' +
       '<div class="tn-cookies-bt">' +
       '<button type="button" class="tn-nao">Recusar</button>' +
@@ -63,7 +63,9 @@
       // Quem aceitou antes e agora recusa: recarrega para descarregar o pixel desta aba.
       if (antes === 'sim' && window.fbq) location.reload();
     });
-    document.body.appendChild(aviso);
+    const hero = document.querySelector('.tn .tn-hero');
+    if (hero) hero.after(aviso);
+    else document.body.appendChild(aviso);
   };
 
   var iniciar = function () {
