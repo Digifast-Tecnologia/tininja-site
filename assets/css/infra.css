@@ -100,7 +100,7 @@ small{color:#6b6b6b}
 .split h3{margin:28px 0 -8px}
 .split .btn{margin-top:10px}
 .bio{border-top:1px solid var(--hair);grid-template-columns:.74fr 1.26fr}
-.bio img{max-width:360px;justify-self:center}
+.bio img{max-width:360px;height:auto;justify-self:center;align-self:center}
 .footrow,.legal{flex-wrap:wrap;gap:24px;padding:40px 0;font-size:15px}
 .footrow .brand{margin-right:auto}
 .legal{border-top:1px solid #444;padding:25px 0;color:#bfbfbf;font-size:14px}
@@ -209,7 +209,7 @@ h1,.lp h1{font-size:clamp(41px,12.1vw,74px);line-height:1;letter-spacing:-.043em
 .grid{margin-top:22px;gap:20px}
 .product>div{padding:21px}
 .split p{font-size:16px}
-.bio img{width:55%}
+.bio img{width:min(78%,300px)}
 .footrow,.legal{gap:16px;padding-block:24px}
 .footrow .brand{width:100%}
 .price{gap:8px;margin-top:15px;font-size:14px}
@@ -243,4 +243,27 @@ body:has(.tn-cookies) footer{padding-bottom:130px}
   .tn .tn-cookies-bt{flex:1}
   .tn .tn-cookies-bt button{flex:1}
   .tn:has(.tn-cookies) footer{padding-bottom:0}
+}
+/* Relatos das aulas gratuitas */
+.relatos{background:var(--paper);padding-block:clamp(38px,4.6vw,76px)}
+.relatos+#conteudo{border-top:1px solid var(--hair)}
+.relatos .tag{margin-bottom:12px}
+.relatos h2{font-size:clamp(32px,3.1vw,53px);max-width:31ch}
+.relatos-grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 5vw;margin-top:clamp(24px,2.8vw,52px)}
+.relato{display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.relato blockquote{font-size:clamp(21px,1.75vw,30px);line-height:1.38;font-weight:480;letter-spacing:-.025em;text-wrap:pretty}
+.relatos-grade .relato{border-top:1px solid #c9c9c4;padding-top:24px;position:relative}
+.relatos-grade .relato:before{content:"";position:absolute;left:0;top:-2px;background:var(--orange);height:3px;width:52px}
+.relato figcaption{font-size:14px;font-weight:580;color:#595954}
+.relatos details{margin-top:28px}
+.relatos summary{display:flex;align-items:center;gap:12px;width:fit-content;color:var(--action);font-weight:620;padding:8px 0}
+.relatos summary:after{content:"+";font-size:22px;line-height:1}
+.relatos details[open] summary:after{content:"−"}
+.relatos details .relatos-grade{margin-top:24px}
+.relatos details blockquote{font-size:clamp(18px,1.38vw,23px)}
+@media(max-width:760px){
+.relatos-grade{grid-template-columns:1fr;gap:24px}
+.relato{gap:13px}
+.relatos-grade .relato{padding-top:18px}
+.relatos h2{text-wrap:pretty}
 }

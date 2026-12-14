@@ -104,3 +104,6 @@ main svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;str
 .tr-cases h3{font-size:28px}
 .tr-more{padding-block:5px}
 }
+.tr-cases .relato{margin:24px 0 12px;padding-left:19px;border-left:3px solid var(--orange);gap:12px}
+.tr-cases .relato blockquote{font-size:clamp(19px,1.55vw,25px)}
+.tr-cases .relato figcaption{color:#d0d0d0;font-size:14px}
