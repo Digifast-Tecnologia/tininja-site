@@ -1,13 +1,20 @@
 // Sem JavaScript, os três exemplos continuam visíveis e os links funcionam como âncoras.
 (() => {
-  // Na volta do desafio, restaura nesta aba a origem do vídeo ou artigo antes de vendas.js.
+  // Na volta do desafio, restaura nesta aba a origem do vídeo ou da página do site antes de vendas.js.
   const origem = new URL(location.href);
   const chave = "tn_desafio_yt";
   const campos = ["utm_source", "utm_medium", "utm_content", "utm_campaign"];
   const q = origem.searchParams;
-  const origemElegivel = dados => dados?.utm_source === "youtube" ||
-    (dados?.utm_source === "site" && ["artigo", "comandos"].includes(dados.utm_medium) &&
-      /^[a-z0-9-]+$/.test(dados.utm_content || ""));
+  const convites = new Set([
+    "home/topo", "home/cursos", "home/diagnostico", "home/labs",
+    "calculadora/sub-rede", "calculadora/labs", "quanto-cobrar/obrigado", "labs/simulador"
+  ]);
+  function origemElegivel(dados) {
+    if (dados?.utm_source === "youtube") return true;
+    if (dados?.utm_source !== "site") return false;
+    if (["artigo", "comandos"].includes(dados.utm_medium)) return /^[a-z0-9-]+$/.test(dados.utm_content || "");
+    return convites.has(dados.utm_medium + "/" + dados.utm_content);
+  }
   if (q.get("utm_source") === "labs" && q.get("utm_medium") === "demonstracao" && q.get("utm_content") === "visitantes") {
     try {
       const anterior = JSON.parse(sessionStorage.getItem(chave));

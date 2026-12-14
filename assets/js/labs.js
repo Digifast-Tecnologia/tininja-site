@@ -4,8 +4,7 @@
   const modal = document.createElement("dialog");
   modal.className = "lab";
   modal.setAttribute("aria-labelledby", "lab-title");
-  const curso = document.querySelector("#oferta")
-    ? "#oferta" : "/lp/fundamentos-de-rede/?utm_source=site&utm_medium=home&utm_content=labs";
+  const trilhas = document.currentScript.dataset.trilhas;
   modal.innerHTML = `
     <div class="lab-head">
       <strong id="lab-title">TI Ninja Labs</strong><span>Prática gratuita</span>
@@ -47,7 +46,7 @@
       <div class="lab-foot">
         <button id="lab-reset">Reiniciar</button>
         <button id="lab-next" hidden>Testar falha de DNS →</button>
-        <a href="${curso}" data-cta="ver-preco">Ver o curso completo →</a>
+        <a href="#oferta" data-cta="ver-preco">Ver o curso completo →</a>
       </div>
     </div>`;
   document.body.append(modal);
@@ -196,7 +195,12 @@
     opener?.focus({preventScroll:true});
   };
   find("[data-close]").onclick = () => modal.close();
-  find(".lab-foot a").onclick = () => modal.close();
+  const convite = find(".lab-foot a");
+  if (trilhas) {
+    convite.setAttribute("href", trilhas);
+    convite.textContent = "Comparar trilhas →";
+  }
+  convite.onclick = () => modal.close();
   window.addEventListener("hashchange",()=>{if(location.hash==="#simulador") openLab();});
   if (location.hash==="#simulador") openLab();
 })();

@@ -534,7 +534,7 @@ button.placa:disabled {
   border: 1px solid var(--linha);
 }
 
-.fascia nav a[href="/lp/fundamentos-de-rede/"],
+.fascia nav a[href="/lp/trilhas/"],
 .nav-ecossistema a.nav-curso {
   background: var(--marcador);
   color: var(--marcador-tinta);
@@ -542,7 +542,7 @@ button.placa:disabled {
   padding-inline: 12px;
 }
 
-.fascia nav a[href="/lp/fundamentos-de-rede/"]:hover,
+.fascia nav a[href="/lp/trilhas/"]:hover,
 .nav-ecossistema a.nav-curso:hover {
   background: var(--marcador-hover);
   color: var(--marcador-tinta);
@@ -570,7 +570,7 @@ button.placa:disabled {
     padding: 6px 8px;
     min-height: 44px;
   }
-  .fascia nav a[href="/lp/fundamentos-de-rede/"],
+  .fascia nav a[href="/lp/trilhas/"],
   .nav-ecossistema a.nav-curso {
     padding-inline: 10px;
   }

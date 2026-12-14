@@ -128,7 +128,7 @@ Todas as fontes são servidas localmente via `@font-face` (`font-display: swap`,
 ## Cabeçalho, navegação e rodapé
 
 - **Cabeçalho institucional (`.fascia` / `.topo-site`):** barra branca (`#FFFFFF`) com borda inferior `1px solid var(--linha-forte)` (`--linha-forte: #7D9AB7`), não flutuante e sem `backdrop-filter`.
-- **Menu gerenciado por `scripts/layout.py`:** `Início`, `Calculadora de hora`, `Quanto cobrar`, `Calculadora de sub-rede`, `Artigos`, `Comunidade` (`https://comunidade.tininja.net/`), `Autoavaliação` (`https://avaliacao.tininja.net/`), `Curso` (`/lp/fundamentos-de-rede/`, destaque âmbar) e `E-book`. Links externos nunca recebem `aria-current="page"`.
+- **Menu gerenciado por `scripts/layout.py`.** Em `Cursos`, use `Comparar trilhas` (`/lp/trilhas/`) como entrada única para Fundamentos de Rede e os pacotes com firewall. Mantenha os links de Proxmox na Prática e Assistente TI Ninja separados. Links externos nunca recebem `aria-current="page"`.
 - **Responsividade em 390px:** abaixo de `720px`, a navegação ocupa `100%` da largura abaixo da marca separada por `border-top: 1px solid var(--grade)`, quebrando em duas linhas limpas sem scroll horizontal e mantendo alvos de toque com `min-height: 44px`.
 
 ## Hero em vídeo do datacenter (`index.html` + `assets/js/hero-intro.js`)

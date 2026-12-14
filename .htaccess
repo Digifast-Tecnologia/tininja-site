@@ -28,15 +28,11 @@
   RewriteCond %{HTTP:X-Forwarded-SSL} !=on [NC]
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 
-  # Turma Fundadora encerrada em 10/11/2026: links antigos vão para a página de
-  # vendas, com a query (UTMs) preservada. 302 até conferir em produção.
-  RewriteRule ^fundadora(/.*)?$ https://tininja.net/lp/fundamentos-de-rede/ [R=302,L]
+  # As campanhas encerradas levam à comparação das trilhas com as UTMs originais.
+  RewriteRule ^fundadora(/.*)?$ https://tininja.net/lp/trilhas/ [R=302,L]
 
-  # Lançamento do NOC encerrado (aula de 26/11, carrinho até 01/12/2026): as
-  # páginas da aula e do NOC vão para a página de vendas do Fundamentos (VTSD),
-  # com a query preservada. Só a página em si: PDFs, alunos.json e /aula/obrigado/
-  # continuam servidos. 302 até conferir em produção.
-  RewriteRule ^(aula|noc)/?(index\.html)?$ https://tininja.net/lp/fundamentos-de-rede/ [R=302,L]
+  # Preservar PDFs, alunos.json e /aula/obrigado/.
+  RewriteRule ^(aula|noc)(/index\.html|/)?$ https://tininja.net/lp/trilhas/ [R=302,L]
 </IfModule>
 
 <IfModule mod_headers.c>
