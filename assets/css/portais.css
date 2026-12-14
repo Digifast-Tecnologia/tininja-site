@@ -53,3 +53,23 @@
 .tnportal .tp-list{padding:24px 18px}
 .tnportal summary{font-size:16px}
 }
+
+/* Guia de acesso por matrícula */
+.guia-links{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:20px}
+.guia-links a{padding:9px 14px;border-radius:7px;background:white;border:1px solid #ccc;font-size:15px;font-weight:560}
+.guia-links a:first-child{background:#111;color:#fff;border-color:#111}
+.guia-links a:hover{background:var(--orange);color:#111;border-color:var(--orange)}
+.guia-tools{background:#101010;color:white}
+.guia-tools .wrap,.guia-help{padding-block:clamp(48px,6vw,88px)}
+.guia-tools .tag{color:#ccc}
+.guia-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;margin-block:35px}
+.guia-grid article{border-top:1px solid #555;padding-top:24px;display:flex;flex-direction:column}
+.guia-grid p{color:#c6c6c6;font-size:16px}
+.guia-grid a,.guia-help a{font-weight:570;text-decoration:underline;text-underline-offset:4px}
+.guia-grid a{color:var(--orange);margin-top:auto}
+.guia-help p{max-width:68ch}
+@media(max-width:740px){
+  .tnportal .tp-bar>div{display:grid;grid-template-columns:1fr 1fr;text-align:center;gap:0 8px}
+  .tnportal .tp-bar a{font-size:14px;padding:12px 0 9px}
+  .guia-grid{grid-template-columns:1fr;gap:32px}
+}
