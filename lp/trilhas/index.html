@@ -73,7 +73,12 @@
         <div class="tr-type"><svg aria-hidden="true" viewBox="0 0 36 36"><path d="M18 2 31 7v10c0 8-6 13-13 17C11 30 5 25 5 17V7Z"/><path d="m12 17 4 4 8-9"/></svg>Firewall com OPNsense</div>
         <h3>Fundamentos<br>+ OPNsense</h3>
         <p>O visitante precisa navegar sem entrar no sistema interno. Monte as regras e teste os dois acessos.</p>
-        <ul><li>Tudo de Fundamentos de Rede</li><li>Simulador de OPNsense no Labs</li><li>Regras, NAT e separação de redes</li><li>VPN de acesso remoto e ligação entre redes</li></ul>
+        <ul>
+          <li>Tudo de Fundamentos de Rede</li>
+          <li class="tr-sim"><strong>Simulador de OPNsense incluído</strong> 17 práticas no TI Ninja Labs, direto no navegador.</li>
+          <li>Regras, NAT e separação de redes</li>
+          <li>VPN de acesso remoto e ligação entre redes</li>
+        </ul>
         <div class="tr-pay">
           <strong>R$ 297</strong> à vista
           <span>12x de R$ 24,75 sem juros</span>
@@ -130,8 +135,8 @@
         </article>
         <article id="pratica-opn">
           <span>02 / Segmentação</span><h3>Fundamentos + OPNsense</h3>
-          <p>O mesmo servidor deve atender um funcionário e recusar um visitante. Teste das duas redes e consulte o registro do firewall para descobrir qual regra decidiu cada acesso.</p>
-          <p>Na bancada, o destino externo é simulado. As aulas extras mostram como interligar redes por VPN.</p>
+          <p>O funcionário precisa acessar o servidor pelo Wi-Fi da empresa. O visitante deve conseguir navegar sem entrar nesse servidor. Como saber se a regra funcionou?</p>
+          <p>No simulador de OPNsense do TI Ninja Labs, crie a regra e teste o acesso das duas redes. Acompanhe o pacote e veja no registro qual regra permitiu ou bloqueou cada conexão. O acesso à internet é simulado.</p>
           <p><a data-visitantes href="https://labs.tininja.net/visitantes">Resolver o desafio gratuito no Labs ↗</a></p>
           <figure class="relato">
           <blockquote>“Ti Ninja sempre com conteúdos sobre Opnsense que são relevantes.”</blockquote>
@@ -170,7 +175,8 @@
   <section class="wrap tr-faq" id="requisitos">
     <h2>Antes da matrícula</h2>
     <div>
-      <details open><summary>O que preciso para fazer as práticas?</summary><p>O Labs funciona no navegador. As aulas de Fundamentos também usam VirtualBox. Para as bancadas de firewall, reserve um PC com Windows 11 Pro ou Enterprise, Hyper-V, virtualização ativa, internet e recursos para cinco máquinas virtuais. A estação virtual usa Windows 11 Pro e requer licença de uso.</p></details>
+      <details open><summary>O que preciso para fazer as práticas?</summary><p>As 12 práticas de Fundamentos rodam no navegador. O pacote Fundamentos + OPNsense inclui mais 17 práticas no simulador de OPNsense do TI Ninja Labs. Você pode começar sem instalar máquinas virtuais.</p><p>Recomendamos repetir os testes na sua própria bancada. As aulas de Fundamentos também usam VirtualBox. Para montar a bancada de firewall das aulas, reserve um PC com Windows 11 Pro ou Enterprise, Hyper-V, virtualização ativa, internet e recursos para cinco máquinas virtuais. A estação virtual usa Windows 11 Pro e requer licença de uso.</p></details>
+      <details><summary>Qual a diferença entre o desafio gratuito e o simulador de OPNsense?</summary><p>No desafio gratuito, você corrige uma regra e faz três testes sem cadastro. Com o pacote Fundamentos + OPNsense, você entra no simulador com sua matrícula, cria regras de firewall, configura NAT, VLANs e VPN e investiga falhas nos sete cenários das aulas. O Labs registra seu progresso nas 17 práticas.</p></details>
       <details><summary>Matrícula · “O seu curso é Grátis ou Pago? Onde está o link, por favor!”</summary><p>As aulas abertas são gratuitas. O pacote Fundamentos de Rede + OPNsense custa R$ 297 à vista ou 12x de R$ 24,75 sem juros. <a href="#opnsense">Veja o pacote</a> e clique em “Quero o pacote OPNsense” para abrir o pagamento na Hotmart.</p></details>
       <details><summary>Regras do OPNsense · “mostra para a gente também como criar bloqueios de endereços e sites dentro do OPNsense.”</summary><p>Na prática de segmentação, você cria regras para que o funcionário acesse o servidor e o visitante só consiga navegar. Depois, testa as duas redes e consulta os registros do firewall. O foco é controlar o acesso entre redes. A prática não cobre filtragem de sites por categoria.</p></details>
       <details><summary>OPNsense ou pfSense?</summary><p>Se sua empresa já usa um deles, escolha a mesma plataforma para acompanhar os menus. Se o objetivo é ligar redes por VPN, escolha OPNsense. Para praticar a entrega de um escritório com revogação de acesso no pfSense, escolha pfSense. Cada pacote inclui um firewall.</p></details>

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
+import { runInNewContext } from "node:vm";
 
 const page = slug => readFileSync(new URL("../lp/" + slug + "/index.html", import.meta.url), "utf8");
 const sales = page("trilhas");
@@ -53,4 +54,59 @@ test("o desafio gratuito fica visível na comparação e no caso do OPNsense", (
   assert.equal(sales.split(href).length - 1, 2);
   assert.ok(sales.split('id="pratica-opn"')[1].split("</article>")[0].includes(href));
   assert.ok(sales.indexOf("/assets/js/trilhas.js") < sales.indexOf("/assets/js/vendas.js"));
+});
+
+test("o simulador completo está em destaque no pacote com OPNsense", () => {
+  const cards = [...sales.matchAll(/<article id="([^"]+)" class="tr-card">([\s\S]*?)<\/article>/g)];
+  assert.equal(cards.length, 3);
+  for (const [, name, content] of cards) {
+    if (name === "opnsense") {
+      assert.match(content, /class="tr-sim"><strong>Simulador de OPNsense incluído<\/strong> 17 práticas no TI Ninja Labs/);
+    } else assert.doesNotMatch(content, /simulador de OPNsense/i);
+  }
+  assert.match(sales, /sem instalar máquinas virtuais/);
+});
+
+const articles = readdirSync(new URL("../artigos/", import.meta.url), { withFileTypes: true })
+  .filter(item => item.isDirectory()).map(item => ["artigos/" + item.name, "artigo", item.name]);
+articles.push(["artigos", "artigo", "indice"], ["comandos/firewall-do-windows", "comandos", "firewall-do-windows"]);
+
+test("cada convite editorial identifica a origem na comparação das trilhas", () => {
+  for (const [path, medium, slug] of articles) {
+    const html = readFileSync(new URL("../" + path + "/index.html", import.meta.url), "utf8");
+    const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
+    assert.doesNotMatch(main, /href="[^"]*\/(?:lp\/fundamentos-de-rede|fundadora)\//, path);
+    assert.ok(main.includes('href="/lp/trilhas/?utm_source=site&amp;utm_medium=' + medium +
+      '&amp;utm_content=' + slug + '">Comparar trilhas</a>'), path);
+  }
+});
+
+function visit(storage, query) {
+  const location = new URL("https://tininja.net/lp/trilhas/?" + query);
+  let click;
+  const cta = {addEventListener: (_, cb) => {click = cb;}};
+  const document = {querySelectorAll: selector => selector === "[data-visitantes]" ? [cta] : []};
+  const history = {replaceState: (_, __, href) => {location.href = href;}};
+  const sessionStorage = {
+    getItem: k => storage.get(k), setItem: (k,v) => storage.set(k,v), removeItem: k => storage.delete(k)
+  };
+  runInNewContext(readFileSync(new URL("../assets/js/trilhas.js", import.meta.url), "utf8"), {
+    URL, URLSearchParams, document, location, history, sessionStorage,
+    localStorage: {getItem: () => null}, window: {addEventListener() {}}
+  });
+  return {click, query: location.search.slice(1)};
+}
+test("a volta do desafio preserva a origem do artigo ou vídeo uma única vez na mesma aba", () => {
+  const back = "utm_source=labs&utm_medium=demonstracao&utm_content=visitantes";
+  const origins = articles.map(([, m, s]) => "utm_source=site&utm_medium=" + m + "&utm_content=" + s);
+  origins.push("utm_source=youtube&utm_medium=video&utm_content=abc&utm_campaign=trilhas1412");
+  for (const source of origins) {
+    const storage = new Map();
+    visit(storage, source).click();
+    assert.equal(visit(storage, back).query, source);
+    assert.equal(visit(storage, back).query, back);
+  }
+  const storage = new Map();
+  visit(storage, "utm_source=site&utm_medium=home&utm_content=teste").click();
+  assert.equal(visit(storage, back).query, back);
 });
