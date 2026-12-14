@@ -59,6 +59,8 @@ def cabecalho(atual):
 <!-- nav:fim -->"""
     if atual:
         bloco = bloco.replace(f'href="{atual}"', f'href="{atual}" aria-current="page"', 1)
+    if atual in ("/", "/lp/trilhas/"):
+        bloco = bloco.replace('href="/#eduardo"', 'href="#eduardo"')
     return bloco
 
 

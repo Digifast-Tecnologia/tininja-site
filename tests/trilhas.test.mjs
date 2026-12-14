@@ -114,17 +114,41 @@ test("nenhuma página anuncia a LP antiga e o menu oferece uma única comparaç�
   assert.equal(sitemap.match(/\/lp\/trilhas\//g)?.length, 1);
 });
 
-test("campanhas encerradas levam às trilhas e preservam os materiais da aula", () => {
+test("endereços antigos levam às trilhas e preservam o pós-compra e os materiais da aula", () => {
   const rules = readFileSync(new URL("../.htaccess", import.meta.url), "utf8");
   const routes = [...rules.matchAll(/RewriteRule (\S+) https:\/\/tininja\.net\/lp\/trilhas\/ \[R=302,L\]/g)]
     .map(([, pattern]) => new RegExp(pattern));
   const redirects = path => routes.some(rule => rule.test(path));
-  for (const name of ["fundadora", "aula", "noc"]) {
+  for (const name of ["fundadora", "aula", "noc", "lp/fundamentos-de-rede"]) {
     for (const suffix of ["", "/", "/index.html"]) assert.ok(redirects(name + suffix), name + suffix);
   }
-  for (const path of ["aula/obrigado/", "aula/material.pdf", "noc/alunos.json", "lp/fundamentos-de-rede/obrigado/"])
+  for (const path of ["aula/obrigado/", "aula/material.pdf", "noc/alunos.json", "lp/trilhas/",
+    "lp/fundamentos-de-rede/obrigado", "lp/fundamentos-de-rede/obrigado/", "lp/fundamentos-de-rede/obrigado/index.html"])
     assert.ok(!redirects(path), path);
   assert.ok(!rules.includes("https://tininja.net/lp/fundamentos-de-rede/"));
+});
+
+test("no GitHub Pages, o endereço antigo mantém os parâmetros e a âncora", () => {
+  const script = page("fundamentos-de-rede").match(/<script>([\s\S]*?)<\/script>/)[1];
+  const search = "?utm_source=youtube&utm_medium=video&utm_campaign=rede%20e%20infra&utm_content=a%2Bb&src=abc";
+  let target;
+  runInNewContext(script, {location: {search, hash: "#trilhas", replace(url) {target = url;}}});
+  assert.equal(target, "/lp/trilhas/" + search + "#trilhas");
+  assert.doesNotMatch(page("fundamentos-de-rede/obrigado"), /location\.replace\(/);
+});
+
+test("a apresentação do Eduardo está na home, em Proxmox e na comparação", () => {
+  const home = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  for (const html of [home, page("proxmox-na-pratica"), sales]) {
+    const sections = [...html.matchAll(/<section [^>]*id="eduardo">([\s\S]*?)<\/section>/g)];
+    assert.equal(sections.length, 1);
+    const bio = sections[0][1];
+    assert.match(bio, /Quem ensina[\s\S]*Eduardo Honorato/);
+    assert.match(bio, /30 anos de experiência em TI, 27 deles em infraestrutura e redes/);
+    assert.match(bio, /certificação MCSA da Microsoft em Windows Server/);
+    assert.match(bio, /Comecei no suporte/);
+  }
+  for (const html of [home, sales]) assert.ok(html.includes('href="#eduardo">Sobre</a>'));
 });
 
 function visit(storage, query) {
