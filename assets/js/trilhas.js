@@ -1,5 +1,31 @@
 // Sem JavaScript, os três exemplos continuam visíveis e os links funcionam como âncoras.
 (() => {
+  // Na volta do desafio, restaura apenas a campanha do vídeo nesta aba antes de vendas.js.
+  const origem = new URL(location.href);
+  const chave = "tn_desafio_yt";
+  const campos = ["utm_source", "utm_medium", "utm_content", "utm_campaign"];
+  const q = origem.searchParams;
+  if (q.get("utm_source") === "labs" && q.get("utm_medium") === "demonstracao" && q.get("utm_content") === "visitantes") {
+    try {
+      const anterior = JSON.parse(sessionStorage.getItem(chave));
+      sessionStorage.removeItem(chave);
+      if (anterior?.utm_source === "youtube" && Date.now() - anterior.t < 3600000) {
+        for (const k of campos) if (anterior[k]) q.set(k, anterior[k]);
+        history.replaceState(null, "", origem.href);
+      }
+    } catch {}
+  }
+  document.querySelectorAll("[data-visitantes]").forEach(link => {
+    link.addEventListener("click", () => {
+      try {
+        sessionStorage.removeItem(chave);
+        if (q.get("utm_source") !== "youtube") return;
+        const dados = {t: Date.now()};
+        for (const k of campos) dados[k] = (q.get(k) || "").slice(0, 200);
+        sessionStorage.setItem(chave, JSON.stringify(dados));
+      } catch {}
+    });
+  });
   const links = [...document.querySelectorAll('.tr-options a')];
   const examples = links.map(a => document.querySelector(a.hash));
   const show = (index) => {
