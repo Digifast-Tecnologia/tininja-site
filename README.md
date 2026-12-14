@@ -31,7 +31,8 @@ Abra `http://127.0.0.1:4173/`.
 | `/artigos/<slug>/` | Artigos com fontes oficiais, FAQ e dados estruturados |
 | `/comandos/` | Índice dos comandos mostrados nos vídeos |
 | `/comandos/<tema>/` | Comandos de um vídeo, com botão de copiar (`assets/js/comandos.js`) e fontes oficiais |
-| `/fundadora/` | Removida em 10/11/2026: redireciona para a página de vendas (`.htaccess`), mantendo as UTMs |
+| `/lp/trilhas/` | Comparação de Fundamentos de Rede e dos pacotes com OPNsense ou pfSense. Destino dos convites comerciais de redes em todo o site |
+| `/fundadora/`, `/aula/` e `/noc/` | Campanhas encerradas. O `.htaccess` redireciona para `/lp/trilhas/` mantendo as UTMs, os materiais da aula e `/aula/obrigado/` |
 | `/politica-de-privacidade/` | Política de privacidade. O controlador é a DIGITAL RAPIDO COMERCIO E SERVICOS LTDA; o contato é contato@tininja.net |
 | `/404.html` | Página não encontrada |
 | `/lp/<nome>/` | Landing pages novas |

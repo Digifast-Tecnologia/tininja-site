@@ -81,6 +81,52 @@ test("cada convite editorial identifica a origem na comparação das trilhas", (
   }
 });
 
+const invites = [
+  ["", "home", "topo"], ["", "home", "cursos"], ["", "home", "diagnostico"],
+  ["calculadora-sub-rede/", "calculadora", "sub-rede"], ["quanto-cobrar/obrigado/", "quanto-cobrar", "obrigado"],
+  ["", "home", "labs", true], ["calculadora-sub-rede/", "calculadora", "labs", true],
+  ["lp/labs/", "labs", "simulador", true]
+];
+
+test("a home, as ferramentas e o simulador apontam para a comparação", () => {
+  for (const [path, medium, content, modal] of invites) {
+    const html = readFileSync(new URL("../" + path + "index.html", import.meta.url), "utf8");
+    const attr = modal ? "data-trilhas" : "href";
+    assert.ok(html.includes(attr + '="/lp/trilhas/?utm_source=site&amp;utm_medium=' + medium +
+      '&amp;utm_content=' + content + '"'), medium + "/" + content);
+    // O link do diálogo precisa existir quando infra.js propagar as UTMs da visita.
+    if (modal) assert.match(html, /labs\.js"[\s\S]*infra\.js"/);
+  }
+  assert.match(sales, /class="tr-more" href="#pratica-base">Ver a prática de Fundamentos/);
+});
+
+test("nenhuma página anuncia a LP antiga e o menu oferece uma única comparação", () => {
+  const root = new URL("../", import.meta.url);
+  for (const path of readdirSync(root, {recursive: true})) {
+    if (!path.endsWith(".html") || path.includes("node_modules")) continue;
+    const html = readFileSync(new URL(path.replaceAll("\\", "/"), root), "utf8");
+    assert.doesNotMatch(html, /<a\b[^>]*\bhref=["'][^"']*\/lp\/fundamentos-de-rede\/?(?:index\.html)?[?#"']/i, path);
+    const nav = html.match(/<!-- nav:inicio -->([\s\S]*?)<!-- nav:fim -->/);
+    if (nav) assert.equal(nav[1].match(/href="\/lp\/trilhas\/"/g)?.length, 1, path);
+  }
+  const sitemap = readFileSync(new URL("sitemap.xml", root), "utf8");
+  assert.doesNotMatch(sitemap, /\/lp\/fundamentos-de-rede\//);
+  assert.equal(sitemap.match(/\/lp\/trilhas\//g)?.length, 1);
+});
+
+test("campanhas encerradas levam às trilhas e preservam os materiais da aula", () => {
+  const rules = readFileSync(new URL("../.htaccess", import.meta.url), "utf8");
+  const routes = [...rules.matchAll(/RewriteRule (\S+) https:\/\/tininja\.net\/lp\/trilhas\/ \[R=302,L\]/g)]
+    .map(([, pattern]) => new RegExp(pattern));
+  const redirects = path => routes.some(rule => rule.test(path));
+  for (const name of ["fundadora", "aula", "noc"]) {
+    for (const suffix of ["", "/", "/index.html"]) assert.ok(redirects(name + suffix), name + suffix);
+  }
+  for (const path of ["aula/obrigado/", "aula/material.pdf", "noc/alunos.json", "lp/fundamentos-de-rede/obrigado/"])
+    assert.ok(!redirects(path), path);
+  assert.ok(!rules.includes("https://tininja.net/lp/fundamentos-de-rede/"));
+});
+
 function visit(storage, query) {
   const location = new URL("https://tininja.net/lp/trilhas/?" + query);
   let click;
@@ -96,9 +142,9 @@ function visit(storage, query) {
   });
   return {click, query: location.search.slice(1)};
 }
-test("a volta do desafio preserva a origem do artigo ou vídeo uma única vez na mesma aba", () => {
+test("a volta do desafio preserva a origem do site ou vídeo uma única vez na mesma aba", () => {
   const back = "utm_source=labs&utm_medium=demonstracao&utm_content=visitantes";
-  const origins = articles.map(([, m, s]) => "utm_source=site&utm_medium=" + m + "&utm_content=" + s);
+  const origins = [...articles, ...invites].map(([, m, s]) => "utm_source=site&utm_medium=" + m + "&utm_content=" + s);
   origins.push("utm_source=youtube&utm_medium=video&utm_content=abc&utm_campaign=trilhas1412");
   for (const source of origins) {
     const storage = new Map();
