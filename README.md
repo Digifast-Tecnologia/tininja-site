@@ -32,6 +32,7 @@ Abra `http://127.0.0.1:4173/`.
 | `/comandos/` | Índice dos comandos mostrados nos vídeos |
 | `/comandos/<tema>/` | Comandos de um vídeo, com botão de copiar (`assets/js/comandos.js`) e fontes oficiais |
 | `/lp/trilhas/` | Comparação de Fundamentos de Rede e dos pacotes com OPNsense ou pfSense. Destino dos convites comerciais de redes em todo o site |
+| `/lp/fundamentos-de-rede/` | O endereço antigo, com ou sem barra e com `/index.html`, redireciona para `/lp/trilhas/` com a consulta original. O Apache responde com 302 e o GitHub Pages usa JavaScript. A confirmação `/lp/fundamentos-de-rede/obrigado/` continua disponível. |
 | `/fundadora/`, `/aula/` e `/noc/` | Campanhas encerradas. O `.htaccess` redireciona para `/lp/trilhas/` mantendo as UTMs, os materiais da aula e `/aula/obrigado/` |
 | `/politica-de-privacidade/` | Política de privacidade. O controlador é a DIGITAL RAPIDO COMERCIO E SERVICOS LTDA; o contato é contato@tininja.net |
 | `/404.html` | Página não encontrada |

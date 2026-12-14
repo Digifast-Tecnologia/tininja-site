@@ -31,8 +31,8 @@
   # As campanhas encerradas levam à comparação das trilhas com as UTMs originais.
   RewriteRule ^fundadora(/.*)?$ https://tininja.net/lp/trilhas/ [R=302,L]
 
-  # Preservar PDFs, alunos.json e /aula/obrigado/.
-  RewriteRule ^(aula|noc)(/index\.html|/)?$ https://tininja.net/lp/trilhas/ [R=302,L]
+  # Só as páginas de venda. Manter as confirmações de compra e os materiais da aula.
+  RewriteRule ^(aula|noc|lp/fundamentos-de-rede)(/index\.html|/)?$ https://tininja.net/lp/trilhas/ [R=302,L]
 </IfModule>
 
 <IfModule mod_headers.c>
