@@ -47,3 +47,10 @@ test("os portais do aluno levam ao guia", () => {
   for (const portal of ["labs", "avaliacao", "comunidade"])
     assert.ok(page(portal).includes('href="/lp/comece-por-aqui/"'));
 });
+
+test("o desafio gratuito fica visível na comparação e no caso do OPNsense", () => {
+  const href = 'data-visitantes href="https://labs.tininja.net/visitantes"';
+  assert.equal(sales.split(href).length - 1, 2);
+  assert.ok(sales.split('id="pratica-opn"')[1].split("</article>")[0].includes(href));
+  assert.ok(sales.indexOf("/assets/js/trilhas.js") < sales.indexOf("/assets/js/vendas.js"));
+});
