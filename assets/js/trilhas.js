@@ -61,7 +61,7 @@
       }
     });
   });
-  document.querySelectorAll('.tr-more[href^="#"]').forEach(a => {
+  document.querySelectorAll('.tr-more[href^="#pratica-"]').forEach(a => {
     a.addEventListener('click', () => show(links.findIndex(link => link.hash === a.hash)));
   });
 

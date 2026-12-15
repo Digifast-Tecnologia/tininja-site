@@ -51,7 +51,7 @@ main svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;str
 .tr-cases span{color:var(--orange);font:600 13px var(--mono);text-transform:uppercase;letter-spacing:.08em}
 .tr-cases h3{margin-top:20px;font-size:clamp(30px,2.4vw,44px)}
 .tr-cases a{display:inline-block;margin-top:12px}
-.tr-labs img{width:100%;border:1px solid var(--hair);border-radius:12px;box-shadow:0 15px 40px #13131310}
+.tr-labs img{width:100%;height:auto;border:1px solid var(--hair);border-radius:12px;box-shadow:0 15px 40px #13131310}
 .tr-avulsos{background:var(--paper)}
 .tr-avulsos h2{margin-bottom:38px}
 .tr-avulsos article{display:grid;grid-template-columns:1fr 1.4fr .7fr;gap:5%;border-top:1px solid #cecdca;padding:32px 0;align-items:start}

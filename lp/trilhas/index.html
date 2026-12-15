@@ -16,8 +16,10 @@
   <link rel="icon" href="/assets/img/marca.svg">
   <link rel="preload" href="/assets/fonts/geist.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="/assets/img/rede.webp" as="image">
+  <link rel="stylesheet" href="/assets/css/lab.css">
   <link rel="stylesheet" href="/assets/css/infra.css">
   <link rel="stylesheet" href="/assets/css/trilhas.css">
+  <script defer src="/assets/js/labs.js" data-trilhas="#trilhas"></script>
   <script defer src="/assets/js/infra.js"></script>
   <script defer src="/assets/js/trilhas.js"></script>
   <script defer src="/assets/js/vendas.js"></script>
@@ -66,7 +68,7 @@
           <span>12x de R$ 20,37 com juros</span>
           <span>Total parcelado de R$ 244,44</span>
           <a class="btn" data-course="fundamentos" href="https://pay.hotmart.com/C108187267L?off=zfw2ue6n&amp;checkoutMode=10">Quero Fundamentos</a>
-          <a class="tr-more" href="#pratica-base">Ver a prática de Fundamentos</a>
+          <a class="tr-more" href="#simulador">Fazer a prática grátis no Labs</a>
         </div>
       </article>
       <article id="opnsense" class="tr-card">
@@ -117,16 +119,17 @@
         <h2>Que chamado você quer resolver?</h2>
         <p>Escolha a situação mais próxima do seu trabalho para ver por onde começar.</p>
         <div class="tr-options" role="group" aria-label="Escolha um chamado">
-          <a href="#pratica-base">Um site só abre pelo endereço IP.</a>
+          <a href="#pratica-base">O ping local passa pelo gateway?</a>
           <a href="#pratica-opn">O Wi-Fi de visitas alcança o servidor.</a>
           <a href="#pratica-pf">Preciso retirar o acesso de uma pessoa.</a>
         </div>
       </div>
       <div class="tr-cases" aria-live="polite">
         <article id="pratica-base">
-          <span>01 / Diagnóstico de rede</span><h3>Fundamentos de Rede</h3>
-          <p>Se o serviço responde pelo endereço, parte do caminho já funciona. Compare o resultado da consulta de nome com o IP esperado. Essa diferença orienta o próximo teste antes de alterar o DNS.</p>
-          <p>No Labs, acompanhe o caminho de um pacote e veja onde a comunicação para.</p>
+          <span>01 / Comunicação local</span><h3>Fundamentos de Rede</h3>
+          <p>A estação e o servidor estão na mesma sub-rede. Se o ping falhar, vale a pena começar pelo gateway?</p>
+          <p>Antes de testar, escolha por onde a resposta deve voltar. Faça o ping para 192.168.50.10 e marque na captura a resposta que comprova o caminho.</p>
+          <p><a href="#simulador">Fazer a prática grátis no TI Ninja Labs →</a></p>
           <figure class="relato">
           <blockquote>“Comecei a entender fluxo de informações e diagnóstico com seus conteúdos.”</blockquote>
           <figcaption>Aula gratuita · Diagnóstico de redes</figcaption>
@@ -157,13 +160,14 @@
       </div>
     </div>
   </section>
-  <section class="wrap tr-pair tr-labs">
-    <div><span class="tag">Dentro de Fundamentos</span>
-      <h2>Veja por onde o pacote passa.</h2>
-      <p>Nas 12 práticas do TI Ninja Labs, você testa uma hipótese no navegador. Nas autoavaliações, cada erro indica a aula que vale rever. Depois, volte ao exercício e compare o resultado.</p>
-      <a class="btn hot" href="/lp/labs/">Experimentar o Labs grátis</a>
+  <section class="wrap tr-pair tr-labs" id="simulador">
+    <div><span class="tag">TI Ninja Labs · Prática 01</span>
+      <h2>Por onde volta a resposta do ping?</h2>
+      <p>Faça a prática de Comunicação local do começo ao fim, sem cadastro. É a primeira das 12 práticas de Fundamentos de Rede.</p>
+      <p>Confira o caminho na captura e repita o ping. O que muda quando a estação já tem o endereço físico do servidor no cache ARP?</p>
+      <a class="btn hot" href="#simulador">Fazer a prática grátis</a>
     </div>
-    <img loading="lazy" src="/assets/img/labs-aula.webp" alt="TI Ninja Labs com o desenho da rede, o terminal e as instruções da prática">
+    <a href="#simulador" aria-label="Abrir a prática de Comunicação local"><img loading="lazy" src="/assets/img/labs-aula.webp" width="1440" height="900" alt="TI Ninja Labs com o desenho da rede, o terminal e as instruções da prática"></a>
   </section>
   <section class="wrap split bio" id="eduardo">
     <img src="/assets/img/eduardo-redes.webp" width="800" height="800" loading="lazy" alt="Eduardo Honorato">

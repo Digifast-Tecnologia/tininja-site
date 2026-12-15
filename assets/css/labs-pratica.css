@@ -1,0 +1,119 @@
+#scene [data-node]:focus-visible,
+#board [data-node]:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+#actions:has(#proof:not([hidden])) #action {
+  background: var(--box);
+  color: var(--primary);
+  font-weight: 600;
+  flex: 0 1 40%;
+}
+#actions #proof {
+  background: var(--primary);
+  color: var(--panel);
+  font-weight: 700;
+}
+#proof[hidden] {
+  display: none;
+}
+dialog:has(.studyBox) {
+  width: min(94vw, 540px);
+  max-height: 92dvh;
+}
+.studyBox,
+.evidenceList {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+#body .studyBox {
+  margin-top: 14px;
+  line-height: 1.45;
+}
+#body .studyBox p {
+  margin: 0;
+  color: var(--muted);
+}
+.studyBox small {
+  color: var(--muted);
+  line-height: 1.5;
+}
+.studyBox .choice {
+  display: grid;
+  text-align: left;
+  white-space: normal;
+  gap: 4px;
+  border: 1px solid var(--line);
+  padding: 12px 15px;
+  font-size: 14px;
+  color: var(--fg);
+  background: var(--box);
+  overflow-wrap: anywhere;
+}
+.studyBox .choice:hover,
+.studyBox .choice:focus-visible {
+  background: var(--wash);
+  border-color: var(--primary);
+}
+.studyBox .choice span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.studyBox button.retry {
+  border-color: var(--warn);
+}
+.studyMsg {
+  font-size: 13px;
+  color: var(--warn);
+}
+.studyMsg:empty {
+  display: none;
+}
+.evidenceList {
+  overflow: auto;
+  max-height: 46dvh;
+  gap: 7px;
+}
+
+header { position: sticky; top: 0; z-index: 5; padding-right: 68px }
+#courses, #helpOpen, #branch { color: var(--primary) }
+#branch { margin-left: auto }
+.aside-note { color: var(--muted); font-size: 13px; margin: 26px 8px }
+nav button:disabled { opacity: .65; cursor: default }
+.guide .first-step { color: var(--muted); font-size: 13px; margin: 10px 0 0 }
+#actions button { white-space: normal }
+@media(max-width:1150px) {
+  aside { display: none }
+}
+@media(max-width:800px) {
+  header { padding-right: 60px; height: 50px }
+  #theme { display: none }
+  .guide #brief { margin-top: 8px; padding: 7px }
+  .guide #brief small { display: none }
+  .guide #brief code { margin: 0 }
+  .guide #guideBody { flex: auto }
+  .tools button { padding: 6px }
+  #cmd { font-size: 16px }
+  .map { scroll-margin-top: 52px }
+}
+@media(max-width:480px) {
+  #helpOpen { display:none }
+  header strong { font-size: 15px }
+  #courses { font-size: 12px }
+  .tools button { font-size: 11px }
+  #branch { margin-left: 0 }
+  .guide .first-step { display:none }
+}
+
+.guide > .row button { padding-inline: 5px; white-space: nowrap; font-size: 12px }
+#courses { white-space: nowrap }
+@media (min-width: 361px) {
+  #courses::after { content: " →" }
+}
+@media (max-width: 800px) {
+  .guide:has(#proof:not([hidden])) #actions { order: -1 }
+  .guide:has(#proof:not([hidden])) #status { order: -1 }
+  .guide:has(#proof:not([hidden])) #actions { scroll-margin-bottom: 62px }
+}

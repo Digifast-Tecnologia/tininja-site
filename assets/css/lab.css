@@ -1,57 +1,33 @@
-html:has(.lab[open]) {overflow:hidden}
-.lab {width:min(760px,96vw);max-width:none;max-height:94dvh;padding:0;border:0;border-radius:18px;color:var(--nanquim);overscroll-behavior:contain;font-size:16px}
-.lab::backdrop {background:#041327ab}
-.lab-head,.lab-bar,.lab-play,.lab-foot,.lab-repair,.lab-choices {display:flex;align-items:center;gap:10px}
-.lab-head {position:sticky;top:0;padding:10px 24px;color:white;background:var(--nanquim);z-index:2}
-.lab-head strong {font:800 27px/.95 var(--display);padding-bottom:6px}
-.lab-head span {font-size:14px;color:#c1d8ff}
-.lab-body {padding:18px 26px}
-.lab button,.lab select {font:700 16px var(--texto);color:inherit;border:1px solid #b9c8db;background:white;padding:9px 13px;border-radius:8px;cursor:pointer;min-height:42px}
-.lab button:hover:not(:disabled) {border-color:var(--action);color:var(--action)}
-.lab button:disabled {cursor:default;opacity:.6}
-.lab .lab-head button {margin-left:auto;background:transparent;border:none;color:white;font:28px/1 Arial;padding:0;width:42px}
-.lab .lab-head button:hover:not(:disabled) {color:white;background:#ffffff20}
-.lab .lab-head button:focus-visible {outline-color:white}
-.lab-choices button[aria-pressed=true] {color:#133db8;background:#e8f0ff;border-color:var(--action)}
-.lab .lab-view h2 {font-size:clamp(1.7rem,4vw,2.2rem);margin:16px 0 6px}
-.lab #lab-tip {margin-bottom:8px;max-width:none;line-height:1.35}
-.lab svg {width:100%;max-height:29vh;background:radial-gradient(#cfdff4 1px,transparent 1px) 0 0/16px 16px #f4f8ff;border-radius:10px 10px 0 0}
-.lab svg rect {fill:white;stroke:#9cb2cf;stroke-width:2}
-.lab svg g path {fill:none;stroke:#264974;stroke-width:3}
-.lab svg g.active rect {fill:#144bec;stroke:#0732ab}
-.lab svg g.active path {stroke:white}
-.lab svg text {font:700 22px var(--texto);text-anchor:middle;fill:var(--nanquim)}
-.lab svg .ip {font:500 18px var(--mono);fill:#32496a}
-.lab #device-dns text {text-anchor:start}
-.lab-bar {padding:9px 14px;background:#101d36;color:white;border-radius:0 0 10px 10px;justify-content:space-between}
-.lab-bar code {font:500 15px var(--mono)}
-.lab-bar code:before {content:"> ";color:#5debaf}
-.lab button.tn-button,.lab button.tn-button:hover:not(:disabled) {background:var(--action);color:white;border:0}
-.lab-play,.lab-repair,.lab-foot {margin-top:14px;flex-wrap:wrap}
-.lab-play button {padding-inline:12px}
-#lab-count {font:500 14px var(--mono)}
-#lab-skip,.lab-foot a {margin-left:auto;color:#1046c1}
-#lab-detail {margin-top:10px;border-left:3px solid var(--action);padding-left:12px;line-height:1.35}
-#lab-result:not(:empty) {margin-top:12px;background:#ebf6ff;border-radius:10px;padding:10px 14px;line-height:1.4}
-.lab pre {padding:14px;background:#101d36;color:white;border-radius:8px;font:500 14px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
-.lab-foot {padding-top:12px;border-top:1px solid var(--hair);font-weight:700}
-@media(max-width:600px) {
-  .lab {width:100%;max-height:100dvh;border-radius:10px;font-size:15px}
-  .lab-head {padding:4px 12px;gap:8px}
-  .lab-head strong {font-size:22px}
-  .lab-head span {font-size:12px}
-  .lab-body {padding:12px}
-  .lab button,.lab select {font-size:14px;padding:8px}
-  .lab-choices button {flex:1}
-  .lab-bar {padding:8px}
-  .lab-bar code {font-size:12px;overflow-wrap:anywhere}
-  .lab-bar button {flex:none}
-  .lab-play,.lab-foot,.lab-repair {gap:6px}
-  .lab-play button {padding-inline:7px}
-  .lab-play button:is(#lab-back,#lab-forward) {min-width:35px}
-  .lab-foot a {padding:8px 0}
-  .lab-repair label {width:100%}
-  #lab-count {font-size:12px}
-  .lab svg .ip {font-size:19px}
-  .lab svg {max-height:none}
+html:has(.lab-demo[open]) { overflow: hidden }
+.lab-demo {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  background: #f6f6fa;
+  border: 0;
+  padding: 0;
+  overflow: hidden;
+}
+.lab-demo iframe { display: block; width: 100%; height: 100%; border: none }
+.lab-demo::backdrop { background: #171626b3 }
+.lab-demo [data-close] {
+  position: absolute;
+  top: 5px;
+  right: 15px;
+  width: 36px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid #dedcea;
+  font: 23px/1 Arial, sans-serif;
+  cursor: pointer;
+  color: #242036;
+  background: white;
+}
+.lab-demo [data-close]:hover { color: #5943da; background: #efedf7 }
+@media (min-height:781px), (max-width:800px) {
+  .lab-demo [data-close] { top: 8px }
 }
