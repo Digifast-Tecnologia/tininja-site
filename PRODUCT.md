@@ -55,9 +55,9 @@ Quem ensina é Eduardo Honorato (Campinas/SP), técnico que saiu do suporte e ho
 
 ## Demonstração pública do TI Ninja Labs
 
-A home e a página de Fundamentos compartilham a demonstração em `#simulador`. As práticas de ping e DNS usam a cópia de `web/engine.js` do projeto ti-ninja-labs (2ad1ba4) em `assets/js/labs-engine.js`, sem login, requisições de rede do simulador ou progresso de matrícula. O Labs completo exige o e-mail da matrícula ativa e um código. A LP do Assistente vende um produto opcional, separado do Tutor.
+A home, a comparação de trilhas e o portal Labs abrem a mesma prática em #simulador. A calculadora também aceita o link direto. O diálogo de assets/js/labs.js carrega assets/labs.html sob demanda. A prática 01 de Fundamentos inclui previsão, ping, inspeção e comprovação pelo Echo Reply. O visitante pode repetir com o cache ARP e comparar a rota da filial. O estado existe só na janela aberta, sem login, chamadas ao serviço do aluno ou progresso de matrícula. O Labs completo exige o e-mail da matrícula ativa e um código. A LP do Assistente vende um produto opcional, separado do Tutor.
 
-Ao atualizar o motor, verificar o contrato com `node --test tests/labs.test.mjs`. O layout dessas páginas fica em `assets/css/labs.css`. A navegação da home continua em `scripts/layout.py`. A LP emite os eventos LabAberto, LabExecutado e LabConcluido pelo mesmo mecanismo de consentimento do pixel. Nunca use a demonstração como evento de compra.
+O motor, o mapa e o decodificador em assets/js/labs-{engine,iso,decoder}.js correspondem aos arquivos web/ do ti-ninja-labs (c75e45c). Os arquivos labs-replay.js, labs-pratica.js e assets/css/labs-{bancada,pratica}.css adaptam replay.js, app.js, practice.js e os estilos do Labs para uma lição. Mantenha o catálogo e os serviços autenticados fora da cópia pública. Rode node --test tests/labs.test.mjs e confira o fluxo no celular e no computador. A navegação da home continua em `scripts/layout.py`. O diálogo usa o gancho opcional tnEv da página para LabAberto, LabExecutado e LabConcluido. Só a seleção da evidência correta conclui a prática. Nunca use a demonstração como evento de compra.
 
 ## Evidence on Hand
 

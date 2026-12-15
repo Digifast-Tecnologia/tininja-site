@@ -32,9 +32,10 @@ test("Na falha de DNS, o gateway não resolve o nome e o servidor correto leva �
 });
 
 test("Home e LP oferecem prática aberta. A confirmação leva ao acesso dos alunos sem pixel", () => {
-  for (const html of [page(""),lp]) {
+  for (const html of [page(""), lp, page("lp/labs/"), page("lp/trilhas/")]) {
     assert.match(html, /href="#simulador"/);
-    assert.match(html, /labs-engine\.js[\s\S]*labs\.js/);
+    assert.match(html, /\/assets\/js\/labs\.js/);
+    assert.doesNotMatch(html, /labs-engine\.js/);
   }
   const obrigado = page("lp/fundamentos-de-rede/obrigado/");
   assert.match(obrigado, /https:\/\/labs\.tininja\.net\//);
@@ -50,4 +51,34 @@ test("Todos os botões de matrícula apontam para a oferta pública", () => {
     assert.equal(url.searchParams.get("off"), "zfw2ue6n");
     assert.equal(url.searchParams.get("checkoutMode"), "10");
   }
+});
+
+test("A demonstração carrega apenas a bancada pública sob demanda", () => {
+  const read = path => readFileSync(new URL("../assets/" + path, import.meta.url), "utf8");
+  const demo = read("labs.html");
+  assert.match(read("js/labs.js"), /frame\.src = "\/assets\/labs\.html"/);
+  assert.match(demo, /labs-engine\.js[\s\S]*labs-pratica\.js/);
+  assert.match(demo, /Comunicação local/);
+  assert.doesNotMatch(demo, /lessons\.js|session\.js|catalogo|https?:\/\//);
+  for (const [, asset] of demo.matchAll(/(?:src|href)="\/assets\/([^"]+)"/g)) {
+    assert.ok(read(asset).length > 0);
+  }
+  assert.match(page("lp/trilhas/"), /data-trilhas="#trilhas"/);
+});
+
+test("A primeira resposta local é o quadro 4 e, com o MAC em cache, o quadro 2", () => {
+  const network = new Lab();
+  for (const [count, first] of [[10, 4], [8, 2]]) {
+    network.run("ping " + DNS);
+    assert.equal(network.frames.length, count);
+    const evidence = network.frames.filter(f => f.seq === 1 && f.reply);
+    assert.deepEqual(evidence, [network.frames[first - 1]]);
+    assert.deepEqual(evidence[0].path, ["dns", "sw", "pc"]);
+    assert.equal(evidence[0].ttl, 64);
+  }
+  network.run("ping -n 1 " + REM);
+  const reply = network.frames.at(-1);
+  assert.equal(reply.src, REM);
+  assert.deepEqual(reply.path, ["gw", "sw", "pc"]);
+  assert.equal(reply.ttl, 63);
 });

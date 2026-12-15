@@ -28,8 +28,8 @@
 .tnportal .tp-sheet a{border-color:#666}
 .tnportal .tp-lab small{color:var(--orange);display:block;margin-bottom:18px}
 .tnportal .tp-lab h2{max-width:22ch}
-.tnportal .tp-topology{display:block;width:100%;height:auto;margin:34px 0 21px}
-.tnportal .tp-lab a{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid #444;padding-top:24px}
+.tnportal .tp-lab img{width:100%;height:auto;border-radius:8px;margin-bottom:5px}
+.tnportal .tp-lab a{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:24px}
 .tnportal .tp-lab code{font:500 clamp(13px,1.14vw,17px)/1.5 var(--mono);color:#eee}
 .tnportal .tp-lab code:before{content:"> ";color:var(--orange)}
 .tnportal .tp-lab a span{font-weight:570;font-size:15px;color:var(--orange)}
@@ -48,8 +48,7 @@
 .tnportal .tp-sig{margin-bottom:26px;min-height:54px;font-size:19px}
 .tnportal .tp-sheet,.tnportal .tp-lab{padding:23px 19px}
 .tnportal .btn{padding:12px 13px;min-height:48px;gap:8px;font-size:14px}
-.tnportal .tp-topology{margin:21px 0 14px}
-.tnportal .tp-lab a{padding-top:17px}
+.tnportal .tp-lab a{margin-top:17px;gap:10px}
 .tnportal .tp-list{padding:24px 18px}
 .tnportal summary{font-size:16px}
 }

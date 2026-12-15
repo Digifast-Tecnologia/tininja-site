@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TI Ninja Labs • Fundamentos de Rede</title>
+    <meta name="robots" content="noindex">
+    <link rel="stylesheet" href="/assets/css/labs-bancada.css">
+    <link rel="stylesheet" href="/assets/css/labs-pratica.css">
+  </head>
+  <body class="light">
+    <header>
+      <strong
+        ><svg viewBox="0 0 40 40" width="35" height="35">
+          <path
+            fill="currentColor"
+            d="M4 16Q5 3 19 3T36 16L34 29 20 38 6 29ZM5 21 0 16 2 26Z"
+          />
+          <path fill="#16151c" d="M7 16H33L29 25H11Z" />
+          <path
+            fill="currentColor"
+            d="M11 18L18 20 16 23ZM29 18L22 20 24 23Z"
+          /></svg
+        >TI NINJA <i>LABS</i></strong
+      ><span class="crumb">Fundamentos de Rede</span>
+      <div class="spacer"></div>
+      <button id="helpOpen">Ajuda</button>
+      <button id="theme" aria-label="Alternar tema" title="Alternar tema">☼</button>
+      <button id="courses">Comparar trilhas</button>
+    </header>
+    <main>
+      <aside>
+        <label>SEU PROGRESSO</label>
+        <h3>Fundamentos de Rede</h3>
+        <div id="progress"><span id="count">0 de 3 etapas</span><progress aria-label="Etapas concluídas" max="3" value="0"></progress></div>
+        <nav aria-label="Etapas da prática">
+          <button id="predict"><span>01</span>Prever o caminho</button>
+          <button id="observe"><span>02</span>Observar o ping</button>
+          <button id="validate"><span>03</span>Comprovar a resposta</button>
+        </nav>
+        <div class="aside-note">Você está na demonstração gratuita. O progresso vale só enquanto a prática estiver aberta.</div>
+      </aside>
+      <section>
+        <div class="row">
+          <div>
+            <label id="number">LAB 01 · DEMONSTRAÇÃO</label>
+            <h1 id="title">Comunicação local</h1>
+          </div>
+          <div class="spacer"></div>
+          <button id="reset">↺ Reiniciar</button>
+        </div>
+        <div class="lab">
+          <div class="map">
+            <div class="row tools">
+              <button id="config">⚙ Estação · IP fixo</button>
+              <button id="dnsLab">Servidor DNS</button>
+              <button id="branch">Testar filial</button>
+            </div>
+            <div class="viewport">
+              <div id="signal"></div>
+              <div class="switcher">
+                <button id="network" aria-pressed="true">Rede</button
+                ><button id="sequence" aria-pressed="false">Sequência</button>
+              </div>
+              <div id="flow" hidden></div>
+              <svg
+                id="scene"
+                viewBox="0 0 660 330"
+                role="group"
+                aria-label="Topologia da rede do escritório"
+              ></svg>
+            </div>
+            <div id="rail" aria-label="Fases do comando"></div>
+            <div class="row controls">
+              <button class="accent" id="play">▶ Reproduzir</button
+              ><button id="prev" aria-label="Quadro anterior" title="Anterior">
+                ‹</button
+              ><button id="next" aria-label="Próximo quadro" title="Próximo">
+                ›</button
+              ><span id="counter"></span
+              ><input
+                type="range"
+                aria-label="Passo da simulação"
+                id="seek"
+                min="0"
+                value="0"
+              />
+              <div class="rate">
+                <label for="speed">Velocidade</label
+                ><input
+                  type="range"
+                  id="speed"
+                  min="0.25"
+                  max="4"
+                  step="0.25"
+                  value="1"
+                /><output for="speed" id="rate">1×</output>
+              </div>
+            </div>
+          </div>
+          <div class="guide">
+            <div class="switchPanel">
+              <button data-pane="mission">Missão</button
+              ><button data-pane="live">Passo atual</button
+              ><button data-pane="summary">Resumo</button>
+            </div>
+            <div id="guideBody">
+              <div id="mission">
+                <p id="goal">Envie um ping ao servidor local. Por quais equipamentos a resposta vai passar?</p>
+                <p class="first-step">Primeiro, faça sua previsão. Depois, procure no fluxo de pacotes um quadro que comprove o caminho.</p>
+                <div id="brief"></div>
+              </div>
+              <div id="live" hidden>
+                <div id="stepLabel"></div>
+                <div id="phase" hidden></div>
+                <div id="facts"></div>
+              </div>
+              <div id="summary" hidden></div>
+            </div>
+            <div id="actions">
+              <button id="proof" class="accent" hidden>Comprovar resultado</button>
+              <button class="accent" id="action">Executar teste</button>
+            </div>
+            <div id="status" aria-live="polite"></div>
+            <div id="tip" role="status"></div>
+            <div class="row">
+              <button id="hint">Pista</button>
+              <button id="review">Onde revisar</button>
+              <button id="lessonHelp">Como usar</button>
+            </div>
+          </div>
+        </div>
+        <article>
+          <div class="row tabs">
+            <button data-tab="0">Fluxo de pacotes</button
+            ><button data-tab="1">❯_ Terminal</button
+            ><button data-tab="2">Camadas</button
+            ><button data-tab="3">Tabelas</button><span class="spacer"></span
+            ><select id="filter" aria-label="Filtrar protocolo"></select>
+            <span id="captureCount"></span>
+          </div>
+          <div id="packets"></div>
+          <div id="term" hidden>
+            <div id="examples" aria-label="Exemplos de comandos"></div>
+            <pre id="log"></pre>
+            <form id="shell">
+              <b>C:\Ninja&gt;</b
+              ><input
+                id="cmd" aria-label="Comando do terminal simulado"
+                placeholder="Digite help para ver os comandos"
+                autocomplete="off"
+                maxlength="100"
+              /><button>Enviar ↵</button>
+            </form>
+          </div>
+          <div id="layers" hidden></div>
+          <div id="tables" hidden></div>
+        </article>
+      </section>
+    </main>
+    <dialog aria-labelledby="dtitle">
+      <div class="row">
+        <h2 id="dtitle"></h2>
+        <div class="spacer"></div>
+        <button id="closeDialog" aria-label="Fechar">×</button>
+      </div>
+      <div id="body"></div>
+    </dialog>
+    <script src="/assets/js/labs-engine.js"></script>
+    <script src="/assets/js/labs-iso.js"></script>
+    <script src="/assets/js/labs-decoder.js"></script>
+    <script src="/assets/js/labs-replay.js"></script>
+    <script src="/assets/js/labs-pratica.js"></script>
+  </body>
+</html>

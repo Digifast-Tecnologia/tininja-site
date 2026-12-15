@@ -97,7 +97,7 @@ test("a home, as ferramentas e o simulador apontam para a comparação", () => {
     // O link do diálogo precisa existir quando infra.js propagar as UTMs da visita.
     if (modal) assert.match(html, /labs\.js"[\s\S]*infra\.js"/);
   }
-  assert.match(sales, /class="tr-more" href="#pratica-base">Ver a prática de Fundamentos/);
+  assert.match(sales, /class="tr-more" href="#simulador">Fazer a prática grátis no Labs/);
 });
 
 test("nenhuma página anuncia a LP antiga e o menu oferece uma única comparação", () => {
