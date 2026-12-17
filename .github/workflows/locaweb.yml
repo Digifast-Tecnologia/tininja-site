@@ -40,7 +40,7 @@ jobs:
       - name: Montar o site público
         run: |
           mkdir -p _site
-          cp -a index.html 404.html robots.txt sitemap.xml site.webmanifest .htaccess assets minha-hora quanto-cobrar comandos artigos politica-de-privacidade _site/
+          cp -a index.html 404.html robots.txt sitemap.xml site.webmanifest .htaccess assets minha-hora quanto-cobrar comandos artigos politica-de-privacidade ti-ninja-bot _site/
           rm _site/artigos/*.md
           mkdir -p _site/calculadora-sub-rede
           cp calculadora-sub-rede/index.html _site/calculadora-sub-rede/index.html

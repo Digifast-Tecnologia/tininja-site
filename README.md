@@ -4,7 +4,7 @@ Site estático de [tininja.net](https://tininja.net/). HTML, CSS e JavaScript na
 
 ## Como publicar
 
-O workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml) publica no GitHub Pages a partir da branch `main`. Ele copia só o que o visitante precisa (`index.html`, `404.html`, `minha-hora/`, `quanto-cobrar/`, `comandos/`, `artigos/` (sem os arquivos Markdown editoriais), `politica-de-privacidade/`, `fundadora/`, `calculadora-sub-rede/index.html`, `lp/` se existir, `assets/`, `robots.txt`, `sitemap.xml`, `site.webmanifest`, `CNAME`). `ebook-src/`, `scripts/` e `calculadora-sub-rede/src/` ficam de fora.
+O workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml) publica no GitHub Pages a partir da branch `main`. Ele copia só o que o visitante precisa (`index.html`, `404.html`, `minha-hora/`, `quanto-cobrar/`, `comandos/`, `artigos/` (sem os arquivos Markdown editoriais), `politica-de-privacidade/`, `ti-ninja-bot/`, `fundadora/`, `calculadora-sub-rede/index.html`, `lp/` se existir, `assets/`, `robots.txt`, `sitemap.xml`, `site.webmanifest`, `CNAME`). `ebook-src/`, `scripts/` e `calculadora-sub-rede/src/` ficam de fora.
 
 No repositório: Settings → Pages → Build and deployment → **GitHub Actions**.
 
@@ -34,6 +34,7 @@ Abra `http://127.0.0.1:4173/`.
 | `/lp/trilhas/` | Comparação de Fundamentos de Rede e dos pacotes com OPNsense ou pfSense. Destino dos convites comerciais de redes em todo o site |
 | `/lp/fundamentos-de-rede/` | O endereço antigo, com ou sem barra e com `/index.html`, redireciona para `/lp/trilhas/` com a consulta original. O Apache responde com 302 e o GitHub Pages usa JavaScript. A confirmação `/lp/fundamentos-de-rede/obrigado/` continua disponível. |
 | `/fundadora/`, `/aula/` e `/noc/` | Campanhas encerradas. O `.htaccess` redireciona para `/lp/trilhas/` mantendo as UTMs, os materiais da aula e `/aula/obrigado/` |
+| `/ti-ninja-bot/termos/` | Termos de uso do TI Ninja Bot, o assistente do Telegram. Os dados do bot ficam na política de privacidade, em `#ti-ninja-bot` |
 | `/politica-de-privacidade/` | Política de privacidade. O controlador é a DIGITAL RAPIDO COMERCIO E SERVICOS LTDA; o contato é contato@tininja.net |
 | `/404.html` | Página não encontrada |
 | `/lp/<nome>/` | Landing pages novas |

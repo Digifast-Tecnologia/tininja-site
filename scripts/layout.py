@@ -34,6 +34,7 @@ PAGINAS = {
     "comandos/index.html": "/comandos/",
     "comandos/firewall-do-windows/index.html": None,
     "politica-de-privacidade/index.html": None,
+    "ti-ninja-bot/termos/index.html": None,
     "calculadora-sub-rede/src/template.html": "/calculadora-sub-rede/",
 }
 
