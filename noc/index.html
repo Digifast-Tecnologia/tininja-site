@@ -110,6 +110,39 @@ summary span{font-size:12px}
 #labs{grid-template-columns:1fr}
 #labs img{max-width:400px;margin:auto}
 }
+
+#bonus{background:#101d30;color:white;border-radius:20px;padding:clamp(18px,4vw,38px);margin-top:36px;scroll-margin-top:20px}
+#bonus .tag{color:var(--hot)}
+#bonus h3{font-size:clamp(28px,4vw,40px);letter-spacing:-.04em;line-height:1.1}
+#bonus details{color:var(--ink);border:none}
+#bonus summary span{color:#914000}
+#bonus summary small{font:500 15px/1.4 Geist,Arial;color:#425875;display:block;margin-top:5px}
+#bonus summary:after{color:#14253c;background:#ffe3b8;border-radius:50%;text-align:center;min-width:32px;line-height:32px}
+#bonus dl{margin:24px 0 0}
+#bonus dt{font-weight:700;font-size:20px;margin-top:16px;color:#ffbf68}
+#bonus dd{margin:4px 0 0;color:#e0e7f2;font-size:17px}
+.atalho{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 20px;background:#101d30;border-radius:12px;color:white;font-weight:650;text-decoration:none;margin-bottom:20px}
+.atalho strong{color:#ffbf68}
+.atalho:hover strong{text-decoration:underline}
+summary img{width:clamp(96px,12vw,148px);height:auto;border-radius:6px;order:-1}
+.amostra{display:block;margin:18px auto;max-width:680px;font-size:15px;text-decoration:none}
+.amostra img{width:100%;height:auto;border-radius:9px;display:block;margin-bottom:8px}
+.amostra strong{text-decoration:underline}
+#foto{border:none;background:#101d30;color:white;border-radius:12px;padding:12px;width:min(96vw,1310px);max-width:96vw;max-height:96dvh}
+#foto::backdrop{background:#02050aec}
+#foto img{display:block;width:100%;max-height:78dvh;object-fit:contain}
+#foto form{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:10px;font-size:15px}
+#foto button{font:inherit;border:none;border-radius:6px;background:var(--hot);padding:8px 13px;cursor:pointer}
+html:has(#foto:modal){overflow:hidden}
+@media(max-width:600px){
+summary:has(img){display:grid;grid-template-columns:auto 1fr auto}
+summary img{grid-column:1/-1;width:100%}
+#bonus summary:has(img) b{grid-column:1/3}
+#bonus summary:has(img) span{grid-column:1/-1}
+#bonus summary:not(:has(img)){display:grid;grid-template-columns:1fr auto}
+#bonus summary:not(:has(img)) span{grid-column:1/-1}
+.atalho{font-size:16px}
+}
 </style>
 </head>
 <body>
@@ -153,6 +186,8 @@ summary span{font-size:12px}
 <h2>O que você vai aprender no NOC</h2>
 <p>Você começa pela bancada, põe os serviços da empresa no ar e, no fim, testa se consegue recuperá-los depois de uma falha.</p>
 <p>Abra cada módulo para ver as aulas. A liberação é gradual e ainda há aulas em produção em Hyper-V, backup e Linux.</p>
+<a class="atalho" href="#bonus"><span>Além dos 10 módulos, sua matrícula inclui <strong>6 bônus</strong></span><strong>Ver bônus ↓</strong></a>
+<p>Veja imagens das aulas na ementa. Abra o módulo e toque na imagem para ampliar.</p>
 <details>
   <summary><span>00</span> Método TI Ninja</summary>
   <p>Na aula inaugural, você conhece a formação. Depois, aprende a guardar os registros que ajudam a descobrir por que uma configuração falhou e a decidir o que testar em seguida.</p>
@@ -170,8 +205,9 @@ summary span{font-size:12px}
   </ul>
 </details>
 <details>
-  <summary><span>01</span> Redes e TCP/IP</summary>
+  <summary><span>01</span> Redes e TCP/IP<img loading="lazy" width="1280" height="720" alt="" src="/assets/img/noc/dns.webp"></summary>
   <p>A máquina abre um site pelo IP, mas dá erro quando você digita o nome. Como descobrir qual resposta o DNS devolveu?</p>
+  <a class="amostra" href="/assets/img/noc/dns.webp"><img loading="lazy" width="1280" height="720" alt="Redes · Aula 05A · DNS na rede do domínio" src="/assets/img/noc/dns.webp">Redes · Aula 05A · DNS na rede do domínio · <strong>Ampliar</strong></a>
   <ul>
     <li>00A · Laboratório no VirtualBox · preparar o PC e instalar</li>
     <li>00B · Laboratório no VirtualBox · criar e instalar as máquinas</li>
@@ -204,8 +240,9 @@ summary span{font-size:12px}
   </ul>
 </details>
 <details>
-  <summary><span>03</span> Infraestrutura e servidores</summary>
+  <summary><span>03</span> Infraestrutura e servidores<img loading="lazy" width="1280" height="720" alt="" src="/assets/img/noc/raid.webp"></summary>
   <p>Um servidor falhou e a empresa perdeu os dados. O que você mudaria na próxima instalação?</p>
+  <a class="amostra" href="/assets/img/noc/raid.webp"><img loading="lazy" width="1280" height="720" alt="Servidores · Aula 04 · Arranjos de discos em RAID" src="/assets/img/noc/raid.webp">Servidores · Aula 04 · Arranjos de discos em RAID · <strong>Ampliar</strong></a>
   <ul>
     <li>01 · O servidor que perdeu tudo</li>
     <li>02 · Hardware de servidor · comprovar antes de recomendar</li>
@@ -230,8 +267,9 @@ summary span{font-size:12px}
   </ul>
 </details>
 <details>
-  <summary><span>05</span> Firewall com OPNsense</summary>
+  <summary><span>05</span> Firewall com OPNsense<img loading="lazy" width="1280" height="720" alt="" src="/assets/img/noc/opnsense.webp"></summary>
   <p>Depois de configurar o acesso remoto, você revoga um perfil e testa se ele ainda consegue entrar na rede do escritório.</p>
+  <a class="amostra" href="/assets/img/noc/opnsense.webp"><img loading="lazy" width="1280" height="720" alt="OPNsense · Aula 05 · Regras de NAT para duas redes" src="/assets/img/noc/opnsense.webp">OPNsense · Aula 05 · Regras de NAT para duas redes · <strong>Ampliar</strong></a>
   <ul>
     <li>01 · Escolha consciente e transição do pfSense</li>
     <li>02 · Instalação, interfaces e estado base</li>
@@ -245,8 +283,9 @@ summary span{font-size:12px}
   </ul>
 </details>
 <details>
-  <summary><span>06</span> Windows Server e Active Directory</summary>
+  <summary><span>06</span> Windows Server e Active Directory<img loading="lazy" width="1280" height="720" alt="" src="/assets/img/noc/gpo.webp"></summary>
   <p>Uma política chegou a parte da equipe. Como descobrir por que ela ficou de fora das outras máquinas?</p>
+  <a class="amostra" href="/assets/img/noc/gpo.webp"><img loading="lazy" width="1280" height="720" alt="Windows Server · Aula 06A · Escopo da política de inatividade" src="/assets/img/noc/gpo.webp">Windows Server · Aula 06A · Escopo da política de inatividade · <strong>Ampliar</strong></a>
   <ul>
     <li>01 · Active Directory, a cola que une o ambiente</li>
     <li>02 · AD DS e promoção do Domain Controller</li>
@@ -263,8 +302,9 @@ summary span{font-size:12px}
   </ul>
 </details>
 <details>
-  <summary><span>07</span> File Server e DFS</summary>
+  <summary><span>07</span> File Server e DFS<img loading="lazy" width="1280" height="720" alt="" src="/assets/img/noc/dfs.webp"></summary>
   <p>Você configura as pastas da empresa e testa os acessos com usuários de setores diferentes. Depois, recupera uma versão anterior de um arquivo.</p>
+  <a class="amostra" href="/assets/img/noc/dfs.webp"><img loading="lazy" width="1280" height="720" alt="File Server · Aula 05 · Instalação do DFS pelo PowerShell" src="/assets/img/noc/dfs.webp">File Server · Aula 05 · Instalação do DFS pelo PowerShell · <strong>Ampliar</strong></a>
   <ul>
     <li>01 · O servidor de arquivos que o cliente merece</li>
     <li>02 · Instalando o File Server e criando compartilhamentos</li>
@@ -288,8 +328,9 @@ summary span{font-size:12px}
   </ul>
 </details>
 <details>
-  <summary><span>09</span> Backup por tipo de serviço (workload)</summary>
+  <summary><span>09</span> Backup por tipo de serviço (workload)<img loading="lazy" width="1280" height="720" alt="" src="/assets/img/noc/backup.webp"></summary>
   <p>Você monta um plano de recuperação para cada serviço da empresa. A primeira aula já está disponível. As aulas 02 a 06 estão em produção.</p>
+  <a class="amostra" href="/assets/img/noc/backup.webp"><img loading="lazy" width="1280" height="720" alt="Backup · Aula 01 · Espaço para o repositório" src="/assets/img/noc/backup.webp">Backup · Aula 01 · Espaço para o repositório · <strong>Ampliar</strong></a>
   <ul>
     <li>01 · Tipos de backup e deduplicação</li>
     <li>02 · Backup de controlador de domínio</li>
@@ -309,9 +350,13 @@ summary span{font-size:12px}
     <li>Infraestrutura no Azure</li>
   </ul>
 </details>
+<section id="bonus" aria-labelledby="titulo-bonus">
+<span class="tag">Incluídos na matrícula do NOC</span>
+<h3 id="titulo-bonus">Seis bônus para usar na bancada e no atendimento ao cliente</h3>
 <details>
-  <summary><span>Bônus</span> Firewall com pfSense</summary>
+  <summary><span>Bônus 01</span><b>Firewall com pfSense<small>12 aulas e 10 práticas no TI Ninja Labs</small></b><img loading="lazy" width="1280" height="720" alt="" src="/assets/img/noc/pfsense.webp"></summary>
   <p>Você monta a bancada com pfSense, configura as regras do escritório e confere o resultado no simulador do TI Ninja Labs.</p>
+  <a class="amostra" href="/assets/img/noc/pfsense.webp"><img loading="lazy" width="1280" height="720" alt="pfSense · Aula 03 · Tráfego permitido e bloqueado no firewall" src="/assets/img/noc/pfsense.webp">pfSense · Aula 03 · Tráfego permitido e bloqueado no firewall · <strong>Ampliar</strong></a>
   <ul>
     <li>00 · Bancada no Hyper-V</li>
     <li>00A · Ubuntu Server</li>
@@ -328,8 +373,9 @@ summary span{font-size:12px}
   </ul>
 </details>
 <details>
-  <summary><span>Bônus</span> Proxmox na Prática</summary>
+  <summary><span>Bônus 02</span><b>Proxmox na Prática<small>17 aulas para montar e ajustar sua primeira VM</small></b><img loading="lazy" width="1280" height="720" alt="" src="/assets/img/noc/proxmox.webp"></summary>
   <p>Você instala o Proxmox VE, cria uma máquina virtual com Windows Server e mede o consumo de recursos antes de ajustar a configuração.</p>
+  <a class="amostra" href="/assets/img/noc/proxmox.webp"><img loading="lazy" width="1280" height="720" alt="Proxmox · Aula 13 · Consumo de memória com o Windows Server" src="/assets/img/noc/proxmox.webp">Proxmox · Aula 13 · Consumo de memória com o Windows Server · <strong>Ampliar</strong></a>
   <ul>
     <li>01 · Boas-vindas · o que você vai construir</li>
     <li>02 · Preparar o PC e a VM do Proxmox no VirtualBox</li>
@@ -351,7 +397,7 @@ summary span{font-size:12px}
   </ul>
 </details>
 <details>
-  <summary><span>Bônus</span> Linux essencial</summary>
+  <summary><span>Bônus 03</span><b>Linux essencial<small>Em produção · 6 aulas previstas sobre Ubuntu</small></b></summary>
   <p>Você vai investigar falhas de serviço no Ubuntu usando os registros do sistema. Este bônus está em produção.</p>
   <ul>
     <li>01 · Instalação do Ubuntu e verificação do estado da máquina</li>
@@ -362,13 +408,18 @@ summary span{font-size:12px}
     <li>06 · UFW e diagnóstico de rede</li>
   </ul>
 </details>
+<dl>
+<dt>04 · Checklist Técnico de Novo Cliente</dt>
+<dd>Use o roteiro na primeira visita para levantar o que o cliente tem e gerar um relatório em PDF.</dd>
+<dt>05 · Ninja Bot no Telegram</dt>
+<dd>Converse com seu assistente individual de IA enquanto estuda. Experimente descrever uma falha e perguntar qual hipótese vale testar primeiro.</dd>
+<dt>06 · Encontro ao vivo sobre agentes de IA</dt>
+<dd>Veja comigo como usar agentes de IA no dia a dia de quem trabalha com infraestrutura.</dd>
+</dl>
+</section>
 <details>
-  <summary><span>Bônus</span> Ferramentas e materiais de apoio</summary>
-  <p>Na primeira visita a um cliente, o que você precisa levantar para poder propor melhorias? O checklist ajuda a organizar a visita e preparar o relatório.</p>
+  <summary>Materiais de apoio da formação</summary>
   <ul>
-    <li>Checklist Técnico de Novo Cliente com relatório em PDF</li>
-    <li>Ninja Bot, assistente individual de IA no Telegram</li>
-    <li>Encontro ao vivo sobre o uso de agentes de IA no trabalho</li>
     <li>Guias para preparar o computador e resolver problemas na bancada</li>
     <li>Modelos editáveis, fichas de teste e checklists de implantação</li>
     <li>Scripts de Active Directory e servidor de arquivos</li>
@@ -407,8 +458,23 @@ summary span{font-size:12px}
 <details><summary>Como entro nas aulas?</summary><p>Depois da aprovação do pagamento, use o e-mail da compra na <a href="https://alunos.tininja.net/">área do aluno</a>. O <a href="/lp/comece-por-aqui/">guia de primeiros passos</a> mostra onde encontrar as aulas disponíveis e as ferramentas da sua matrícula.</p></details>
 </section></main>
 <footer class="dark"><div class="wrap row"><b>TI Ninja</b><a href="mailto:contato@tininja.net">contato@tininja.net</a><a href="/politica-de-privacidade/">Privacidade</a><a href="https://alunos.tininja.net/">Área do aluno</a></div></footer>
+<dialog id="foto" aria-labelledby="legenda">
+<form method="dialog"><span id="legenda"></span><button>Fechar</button></form>
+<img alt="">
+</dialog>
 <script src="/assets/js/vendas.js"></script>
 <script>
+const foto = document.getElementById('foto');
+for(const amostra of document.querySelectorAll('.amostra')){
+  amostra.addEventListener('click', event=>{
+    if(event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    foto.querySelector('img').src=amostra.href;
+    document.getElementById('legenda').textContent=amostra.querySelector('img').alt;
+    foto.showModal();
+  });
+}
+foto.addEventListener('click',event=>{if(event.target===foto) foto.close()});
 const pratica = document.getElementById('pratica');
 const lab = pratica.querySelector('iframe');
 const amplo = matchMedia('(min-width:951px)');
