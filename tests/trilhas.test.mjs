@@ -119,10 +119,10 @@ test("endereços antigos levam às trilhas e preservam o pós-compra e os materi
   const routes = [...rules.matchAll(/RewriteRule (\S+) https:\/\/tininja\.net\/lp\/trilhas\/ \[R=302,L\]/g)]
     .map(([, pattern]) => new RegExp(pattern));
   const redirects = path => routes.some(rule => rule.test(path));
-  for (const name of ["fundadora", "aula", "noc", "lp/fundamentos-de-rede"]) {
+  for (const name of ["fundadora", "aula", "lp/fundamentos-de-rede"]) {
     for (const suffix of ["", "/", "/index.html"]) assert.ok(redirects(name + suffix), name + suffix);
   }
-  for (const path of ["aula/obrigado/", "aula/material.pdf", "noc/alunos.json", "lp/trilhas/",
+  for (const path of ["aula/obrigado/", "aula/material.pdf", "noc", "noc/", "noc/index.html", "noc/alunos.json", "lp/trilhas/",
     "lp/fundamentos-de-rede/obrigado", "lp/fundamentos-de-rede/obrigado/", "lp/fundamentos-de-rede/obrigado/index.html"])
     assert.ok(!redirects(path), path);
   assert.ok(!rules.includes("https://tininja.net/lp/fundamentos-de-rede/"));

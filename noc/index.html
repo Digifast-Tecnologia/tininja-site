@@ -1,379 +1,402 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
-  <title>NOC: inscrições da Turma 1 encerradas | TI Ninja</title>
-  <meta name="description" content="A formação completa da TI Ninja. No seu computador, você monta a rede de uma empresa: virtualização, Hyper-V, firewall OPNsense, Windows Server com Active Directory, arquivos e backup. A Turma 1 começa em 02/12.">
-  <meta name="author" content="Eduardo Honorato">
-  <meta name="theme-color" content="#FFFFFF">
-  <link rel="canonical" href="https://tininja.net/noc/">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="pt_BR">
-  <meta property="og:site_name" content="TI Ninja">
-  <meta property="og:title" content="NOC: o caminho do suporte ao Analista de Infraestrutura e Redes">
-  <meta property="og:description" content="Virtualização, firewall, Windows Server com Active Directory, arquivos e backup, em ordem e com laboratório. A Turma 1 começa em 02/12. Garantia de 15 dias.">
-  <meta property="og:url" content="https://tininja.net/noc/">
-  <meta property="og:image" content="https://tininja.net/assets/img/og-tininja.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="NOC: o caminho do suporte ao Analista de Infraestrutura e Redes">
-  <meta name="twitter:description" content="A rede de uma empresa, montada por você, em ordem. A Turma 1 começa em 02/12.">
-  <link rel="icon" href="/assets/img/marca.svg" type="image/svg+xml">
-  <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
-  <style>
-    @font-face { font-family: "Almarai"; src: url("/assets/fonts/almarai-latin-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-    @font-face { font-family: "Almarai"; src: url("/assets/fonts/almarai-latin-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
-    @font-face { font-family: "Almarai"; src: url("/assets/fonts/almarai-latin-800.woff2") format("woff2"); font-weight: 800; font-style: normal; font-display: swap; }
-    :root {
-      --branco: #ffffff;
-      --papel: #f6f5f1;
-      --linha: #e2e0d9;
-      --tinta: #16181d;
-      --tinta-2: #4a4f57;
-      --tinta-3: #6b7079;
-      --laranja: #f07f1a;
-      --laranja-hover: #f6943d;
-      --laranja-escuro: #a9530a;
-      --verde: #2ba84a;
-      --verde-faixa: #23943f;
-      --verde-claro: #e6f4ea;
-      --azul: #2b6cd9;
-      --azul-escuro: #1f55b3;
-      --falha: #b3261e;
-      --fonte: "Almarai", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-      --gutter: clamp(1rem, 4vw, 2.5rem);
-      --coluna: 70rem;
-      --raio: 6px;
-      color-scheme: light;
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-    body {
-      margin: 0;
-      background: var(--branco);
-      color: var(--tinta);
-      font-family: var(--fonte);
-      font-size: 1.0625rem;
-      line-height: 1.55;
-      font-variant-numeric: tabular-nums;
-      text-rendering: optimizeLegibility;
-    }
-    img { max-width: 100%; height: auto; display: block; }
-    p { margin: 0 0 1rem; max-width: 62ch; }
-    h1, h2, h3 { font-weight: 800; letter-spacing: -0.025em; line-height: 1.04; text-wrap: balance; margin: 0; }
-    a { color: var(--azul-escuro); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
-    :focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; border-radius: 2px; }
-    ::selection { background: var(--laranja); color: var(--tinta); }
-    .pular { position: absolute; left: var(--gutter); top: -4rem; z-index: 10; background: var(--tinta); color: var(--branco); padding: 0.6rem 0.95rem; font-weight: 700; border-radius: var(--raio); text-decoration: none; }
-    .pular:focus { top: 0.6rem; }
-    .miolo { width: min(var(--coluna), 100% - var(--gutter) * 2); margin-inline: auto; }
-    .neutra { display: inline; -webkit-box-decoration-break: clone; box-decoration-break: clone; margin-left: 0.3em; font-size: 0.86em; font-weight: 400; font-style: italic; color: var(--tinta-2); background: #f1f1ee; padding: 0 0.25em; border-radius: 2px; outline: 1px dashed var(--linha); }
-    .confirmar { -webkit-box-decoration-break: clone; box-decoration-break: clone; background: #fff1c2; color: var(--tinta); font-weight: 700; padding: 0 0.2em; border-radius: 2px; outline: 1px dashed var(--laranja-escuro); }
-    .topo { border-bottom: 1px solid var(--linha); }
-    .topo .miolo { display: flex; align-items: center; min-height: 3.6rem; }
-    .marca { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 800; font-size: 1.45rem; letter-spacing: -0.035em; line-height: 1; color: var(--tinta); }
-    .marca svg { width: 1.6rem; height: 1.6rem; flex: none; }
-    .placa {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 3.3rem;
-      padding: 0.75rem 1.4rem 0.65rem;
-      font-family: var(--fonte);
-      font-weight: 800;
-      font-size: 1.18rem;
-      line-height: 1.15;
-      text-align: center;
-      text-decoration: none;
-      border-radius: var(--raio);
-      background: var(--laranja);
-      color: var(--tinta);
-      transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .placa:hover { background: var(--laranja-hover); }
-    .placa:active { transform: translateY(1px); }
-    .acao { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem 1.1rem; margin-top: 1.5rem; }
-    .acao small { font-size: 0.95rem; line-height: 1.35; color: var(--tinta-2); max-width: 30ch; }
-    .hero .placa, .ficha-turma .placa { font-size: clamp(1.3rem, 4.6vw, 1.6rem); min-height: 4.4rem; padding: 1rem 2.2rem 0.9rem;
-      box-shadow: 0 10px 28px rgba(240, 127, 26, 0.45); }
-    .hero .placa::after, .ficha-turma .placa::after { content: "→"; margin-left: 0.6rem; }
-    .ficha-turma .placa { display: flex; width: 100%; margin-top: 1.2rem; font-size: 1.35rem; min-height: 4rem; padding: 0.9rem 1rem 0.8rem; }
-    .barra-cta { display: none; }
-    @media (max-width: 899px) {
-      .hero .placa { width: 100%; }
-      .hero h1 { font-size: clamp(2.05rem, 7.4vw, 3rem); }
-      .barra-cta { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
-        padding: 0.6rem 0.9rem calc(0.6rem + env(safe-area-inset-bottom)); background: rgba(22, 24, 29, 0.96); }
-      .barra-cta .placa { width: 100%; min-height: 3.7rem; font-size: 1.3rem; box-shadow: 0 6px 20px rgba(240, 127, 26, 0.4); }
-      body { padding-bottom: 5.2rem; }
-    }
-    .hero { padding: 1.4rem 0 2.8rem; }
-    .hero .miolo { display: grid; gap: 1.8rem; }
-    .produto { margin: 0 0 0.9rem; font-size: 1.05rem; color: var(--tinta-2); }
-    .produto b { color: var(--tinta); font-weight: 800; font-size: 1.3rem; letter-spacing: -0.02em; margin-right: 0.15rem; }
-    .hero h1 { font-size: clamp(2.3rem, 8.2vw, 4.6rem); line-height: 1.0; max-width: 14ch; }
-    .tese { margin: 1.1rem 0 0; font-size: 1.15rem; line-height: 1.45; max-width: 44ch; }
-    .promessa { margin: 0.9rem 0 0; font-size: 1.15rem; line-height: 1.45; font-weight: 700; max-width: 40ch; }
-    .ficha-turma {
-      align-self: start;
-      margin: 0;
-      padding: 1rem 1.1rem 1.1rem;
-      background: var(--tinta);
-      color: var(--branco);
-      border-left: 6px solid var(--laranja);
-      border-radius: 0 var(--raio) var(--raio) 0;
-    }
-    .ficha-turma .prazo { margin: 0 0 0.9rem; padding-bottom: 0.9rem; border-bottom: 1px solid #3a3d45; }
-    .ficha-turma .prazo strong { display: block; font-size: clamp(1.25rem, 4.4vw, 1.55rem); line-height: 1.15; letter-spacing: -0.02em; }
-    .ficha-turma .prazo span { display: block; margin-top: 0.35rem; font-size: 0.95rem; line-height: 1.35; color: #d9dbe0; }
-    .ficha-turma dl { margin: 0; display: grid; gap: 0.55rem; }
-    .ficha-turma dl div { display: grid; grid-template-columns: 6.2rem 1fr; gap: 0.6rem; font-size: 0.98rem; line-height: 1.35; }
-    .ficha-turma dt { color: #b9bcc4; }
-    .ficha-turma dd { margin: 0; font-weight: 700; }
-    @media (min-width: 900px) {
-      .hero { padding: 3.4rem 0 4.4rem; }
-      .hero .miolo { grid-template-columns: 1.25fr 0.75fr; column-gap: clamp(2.5rem, 5vw, 4.5rem); align-items: start; }
-      .ficha-turma { margin-top: 0.6rem; }
-      .hero { padding-top: 2.2rem; }
-      .hero h1 { font-size: clamp(2.6rem, 4.2vw, 3.6rem); max-width: 17ch; }
-    }
-    .secao { padding: clamp(2.8rem, 8vw, 5.5rem) 0; border-top: 1px solid var(--linha); }
-    .secao h2 { font-size: clamp(1.75rem, 4.6vw, 2.9rem); max-width: 22ch; margin-bottom: 1rem; }
-    .secao .abre { font-size: 1.12rem; color: var(--tinta-2); }
-    .fundo-papel { background: var(--papel); }
-    .papeis { display: grid; margin: 1.8rem 0 1.6rem; }
-    .papel { padding: 1.3rem 1.25rem 1.35rem; border-radius: var(--raio); }
-    .papel h3 { font-size: clamp(1.3rem, 3.2vw, 1.75rem); margin-bottom: 0.8rem; max-width: 18ch; }
-    .papel ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.6rem; }
-    .papel li { padding-top: 0.6rem; border-top: 1px solid; line-height: 1.4; }
-    .papel-suporte { background: var(--papel); }
-    .papel-suporte li { border-color: var(--linha); }
-    .papel-analista { background: var(--tinta); color: var(--branco); }
-    .papel-analista li { border-color: #3a3d45; }
-    .ponte { display: grid; justify-items: center; padding: 0.35rem 0; }
-    .ponte::before { content: ""; width: 4px; height: 2.2rem; background: var(--tinta); }
-    .ponte span { font-size: 0.92rem; font-weight: 700; color: var(--tinta-2); padding: 0.3rem 0; text-align: center; }
-    .ponte::after { content: ""; width: 4px; height: 1rem; background: var(--tinta); }
-    @media (min-width: 900px) {
-      .papeis { grid-template-columns: 1fr auto 1fr; align-items: stretch; }
-      .ponte { grid-template-columns: 1.4rem auto 1.4rem; align-items: center; padding: 0 0.4rem; }
-      .ponte::before, .ponte::after { width: 1.4rem; height: 4px; }
-      .ponte span { max-width: 9ch; padding: 0 0.5rem; }
-    }
-    .prazo-2027 { margin-top: 2rem; padding: 1.2rem 1.25rem; background: var(--papel); border-radius: var(--raio); max-width: 46rem; }
-    .prazo-2027 p:last-child { margin-bottom: 0; }
-    .fonte { font-size: 0.92rem; color: var(--tinta-3); }
-    .ordem-grade { display: grid; gap: 2rem; }
-    @media (min-width: 900px) { .ordem-grade { grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: start; } }
-    .ordem { margin: 1.4rem 0 1.4rem; padding: 0 0 0 1.4rem; display: grid; gap: 0.7rem; max-width: 40rem; }
-    .ordem li { padding-left: 0.3rem; line-height: 1.45; }
-    .ordem li::marker { font-weight: 800; }
-    .bancada { width: 100%; border-collapse: collapse; margin: 0.6rem 0 0.8rem; font-size: 0.98rem; }
-    .bancada caption { text-align: left; font-weight: 800; font-size: clamp(1.2rem, 3vw, 1.45rem); letter-spacing: -0.02em; padding-bottom: 0.5rem; }
-    .bancada th, .bancada td { text-align: left; vertical-align: top; padding: 0.6rem 0.5rem 0.55rem 0; border-top: 1px solid var(--linha); line-height: 1.35; }
-    .bancada tr:last-child th, .bancada tr:last-child td { border-bottom: 1px solid var(--linha); }
-    .bancada th { font-weight: 800; white-space: nowrap; padding-right: 0.8rem; }
-    .bancada td.ip { white-space: nowrap; color: var(--tinta-2); padding-right: 0; text-align: right; }
-    .bancada-nota { font-size: 0.92rem; color: var(--tinta-3); }
-    .turma-grade { display: grid; gap: 2rem; }
-    @media (min-width: 900px) {
-      .turma-grade { grid-template-columns: 0.8fr 1.2fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: start; }
-      .turma-grade > div:first-child { position: sticky; top: 1.5rem; }
-    }
-    .como { margin: 1.2rem 0 0; padding: 0; list-style: none; display: grid; gap: 0; max-width: 40rem; }
-    .como li { padding: 0.7rem 0; border-top: 1px solid var(--linha); line-height: 1.4; }
-    .como li:last-child { border-bottom: 1px solid var(--linha); }
-    .como-texto { margin: 1.2rem 0 0; max-width: 40rem; line-height: 1.5; }
-    .legenda { margin: 1.2rem 0 0; font-size: 0.92rem; color: var(--tinta-3); }
-    .trilha { position: relative; list-style: none; margin: 0; padding: 0; }
-    .trilha::before { content: ""; position: absolute; left: calc(1.25rem - 2px); top: 0.4rem; bottom: 1.2rem; width: 4px; background: var(--tinta); }
-    .dia { position: relative; padding: 0 0 1.5rem 3.6rem; }
-    .dia:last-child { padding-bottom: 0; }
-    .data {
-      display: inline-block;
-      margin: 0 0 0.8rem;
-      padding: 0.3rem 0.7rem 0.25rem;
-      background: var(--tinta);
-      color: var(--branco);
-      border-left: 5px solid var(--laranja);
-      border-radius: 0 var(--raio) var(--raio) 0;
-      font-weight: 800;
-      font-size: 1rem;
-      letter-spacing: -0.01em;
-    }
-    .item { position: relative; margin: 0 0 1.1rem; }
-    .item:last-child { margin-bottom: 0; }
-    .no {
-      position: absolute;
-      left: -3.6rem;
-      top: 0;
-      width: 2.5rem;
-      height: 2.5rem;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 1.15rem;
-      border: 3px solid var(--tinta);
-      border-radius: var(--raio);
-      background: var(--branco);
-      z-index: 1;
-    }
-    .item h3 { font-size: clamp(1.2rem, 3vw, 1.45rem); padding-top: 0.45rem; margin-bottom: 0.35rem; }
-    .item p { margin: 0; color: var(--tinta-2); }
-    .ao-vivo .no { width: 1.3rem; height: 1.3rem; left: calc(-3.6rem + 0.6rem); top: 0.15rem; border-radius: 50%; border-color: var(--azul); background: var(--azul); }
-    .ao-vivo h3 { padding-top: 0; font-size: 1.1rem; letter-spacing: -0.01em; }
-    .ao-vivo { margin-bottom: 0.7rem; }
-    .bonus .no { border-color: var(--verde-faixa); background: var(--verde-claro); }
-    .extra .no { border-style: dashed; }
-    .pausa .data { background: var(--papel); color: var(--tinta-2); border-left-color: var(--tinta-3); }
-    .pausa .data + p { margin: 0; color: var(--tinta-2); }
-    .pausa::before { content: ""; position: absolute; left: calc(1.25rem - 2px); top: -0.2rem; bottom: 0.2rem; width: 4px; background: repeating-linear-gradient(to bottom, var(--tinta-3) 0 8px, var(--branco) 8px 15px); }
-    .ja .data { background: var(--verde-faixa); border-left-color: var(--tinta); color: #fff; }
-    .ja-no-ar { margin: 0.3rem 0 1rem; font-weight: 700; color: var(--tinta); }
-    .pronto { margin: 1.6rem 0 0; font-size: 1rem; color: var(--tinta-2); }
-    .bonus-lista { list-style: none; margin: 1.6rem 0 0; padding: 0; display: grid; gap: 0; }
-    @media (min-width: 900px) { .bonus-lista { grid-template-columns: 1fr 1fr; column-gap: clamp(2rem, 5vw, 4rem); } }
-    .bonus-lista li { padding: 1.1rem 0 1.2rem; border-top: 3px solid var(--verde-faixa); }
-    .bonus-lista h3 { font-size: clamp(1.25rem, 3vw, 1.55rem); margin-bottom: 0.45rem; }
-    .bonus-lista p { margin: 0; color: var(--tinta-2); }
-    .depoimentos { margin: 0; padding: 1.6rem 1.3rem; border: 3px dashed var(--laranja-escuro); border-radius: var(--raio); background: #fff8e8; font-weight: 800; font-size: 1.15rem; }
-    .quem-grade { display: grid; gap: 1.6rem; }
-    @media (min-width: 900px) { .quem-grade { grid-template-columns: 17rem 1fr; gap: 3rem; align-items: start; } }
-    .foto { width: 100%; max-width: 17rem; aspect-ratio: 1; object-fit: cover; border-radius: var(--raio); background: var(--papel); border-top: 6px solid var(--laranja); }
-    .tempo { list-style: none; margin: 1.2rem 0 1.4rem; padding: 0; max-width: 40rem; }
-    .tempo li { display: grid; grid-template-columns: 6.4rem 1fr; gap: 0.8rem; padding: 0.65rem 0; border-top: 1px solid var(--linha); }
-    .tempo li:last-child { border-bottom: 1px solid var(--linha); }
-    .tempo b { font-weight: 800; }
-    .filtro { display: grid; gap: 1.2rem; margin-top: 1.6rem; }
-    @media (min-width: 900px) { .filtro { grid-template-columns: 1fr 1fr; gap: 1.6rem; } }
-    .filtro > div { padding: 1.3rem 1.25rem 1.4rem; border-radius: var(--raio); }
-    .filtro h3 { font-size: clamp(1.25rem, 3vw, 1.55rem); margin-bottom: 0.8rem; }
-    .filtro ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.6rem; }
-    .filtro li { padding-top: 0.6rem; border-top: 1px solid var(--linha); line-height: 1.42; }
-    .e-pra-voce { background: var(--branco); border: 2px solid var(--tinta); }
-    .nao-e { border: 2px solid var(--linha); }
-    .oferta { background: var(--tinta); color: var(--branco); border-top: 0; }
-    .oferta .miolo { display: grid; gap: 1.8rem; }
-    @media (min-width: 900px) { .oferta .miolo { grid-template-columns: 0.85fr 1.15fr; gap: clamp(2.5rem, 5vw, 4.5rem); align-items: start; } }
-    .oferta h2 { color: var(--branco); }
-    .oferta .abre { color: #d9dbe0; }
-    .cartao { padding: clamp(1.3rem, 4vw, 2.2rem); border-radius: var(--raio); background: var(--branco); color: var(--tinta); box-shadow: inset 0 6px 0 var(--laranja); }
-    .cartao h3 { font-size: clamp(1.35rem, 3.4vw, 1.8rem); margin: 0.3rem 0 1rem; }
-    .inclui { list-style: none; margin: 0 0 1.4rem; padding: 0; }
-    .inclui li { position: relative; padding: 0.55rem 0 0.55rem 1.6rem; border-top: 1px solid var(--linha); line-height: 1.4; }
-    .inclui li::before { content: ""; position: absolute; left: 0.1rem; top: 0.95rem; width: 0.7rem; height: 0.38rem; border-left: 3px solid var(--verde-faixa); border-bottom: 3px solid var(--verde-faixa); transform: rotate(-45deg); }
-    .precos { margin: 0 0 0.4rem; display: grid; gap: 0.6rem; }
-    .preco { display: grid; gap: 0.15rem; padding: 0.8rem 0.95rem; border-radius: var(--raio); border: 2px solid var(--linha); }
-    .preco dt { font-weight: 700; font-size: 0.98rem; line-height: 1.3; color: var(--tinta-2); }
-    .preco dd { margin: 0; font-weight: 800; font-size: clamp(1.7rem, 6vw, 2.2rem); letter-spacing: -0.03em; line-height: 1.05; }
-    .preco-abertura { border-color: var(--tinta); border-left: 6px solid var(--laranja); }
-    .preco-abertura dd { font-size: clamp(2.4rem, 9vw, 3.3rem); }
-    .parcelas { margin: 0.5rem 0 0; font-size: 0.98rem; color: var(--tinta-2); }
-    .cartao .placa { width: 100%; margin-top: 1.2rem; font-size: 1.25rem; min-height: 3.6rem; }
-    .cartao .depois { margin: 0.8rem 0 0; font-size: 0.95rem; color: var(--tinta-2); }
-    .aluno { margin: 1rem 0 0; padding-top: 1rem; border-top: 1px solid var(--linha); font-weight: 700; font-size: 1rem; }
-    .replay { background: var(--tinta); color: var(--branco); padding-block: clamp(2.5rem, 6vw, 4rem); }
-    .replay h2 { color: var(--branco); margin-top: 0; }
-    .replay p { color: #d9dbe0; }
-    .replay a:not(.placa) { color: #9cc2ff; }
-    .replay .video { position: relative; aspect-ratio: 16 / 9; width: 100%; max-width: 56rem; margin: 1.2rem 0 1.4rem; border-radius: var(--raio); overflow: hidden; background: #000; }
-    .replay .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-    .replay .acao small { color: #c4c7cd; }
-    .garantia { display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: start; margin-top: 0.4rem; }
-    .selo { margin: 0; display: grid; place-items: center; width: 4.6rem; height: 4.6rem; border: 3px solid var(--verde); border-radius: 50%; text-align: center; font-weight: 800; line-height: 1; color: var(--branco); }
-    .selo b { display: block; font-size: 1.6rem; letter-spacing: -0.03em; }
-    .selo span { display: block; font-size: 0.8rem; margin-top: 0.1rem; }
-    .garantia h3 { font-size: clamp(1.25rem, 3vw, 1.5rem); margin: 0.2rem 0 0.5rem; color: var(--branco); }
-    .garantia p { color: #d9dbe0; margin: 0; }
-    .faq { max-width: 50rem; margin-top: 1.2rem; }
-    .faq details { border-top: 1px solid var(--linha); padding: 0.95rem 0; }
-    .faq details:last-child { border-bottom: 1px solid var(--linha); }
-    .faq summary { cursor: pointer; font-weight: 800; font-size: 1.12rem; line-height: 1.3; list-style-position: outside; }
-    .faq summary::marker { color: var(--laranja-escuro); }
-    .faq details p { margin: 0.7rem 0 0; color: var(--tinta-2); }
-    .fim h2 { max-width: 20ch; }
-    .rodape { position: relative; padding: 2.2rem 0 2.4rem; background: var(--papel); color: var(--tinta-2); font-size: 0.95rem; }
-    .rodape::before {
-      content: "";
-      position: absolute;
-      inset: 0 0 auto 0;
-      height: 6px;
-      background: linear-gradient(90deg,
-        var(--laranja) 0 12.5%, #f9c79a 12.5% 25%,
-        var(--verde) 25% 37.5%, var(--azul) 37.5% 50%,
-        #a9c4f0 50% 62.5%, #9edcae 62.5% 75%,
-        #c9a98f 75% 87.5%, #7a4a26 87.5% 100%);
-    }
-    .rodape p { margin: 0 0 0.4rem; max-width: none; }
-    .rodape a { color: var(--tinta); font-weight: 700; }
-    dialog.escolha { width: min(32rem, calc(100% - 2rem)); padding: 0; border: 0; border-radius: var(--raio); color: var(--tinta); background: var(--branco); box-shadow: 0 18px 60px rgb(0 0 0 / 0.35); }
-    dialog.escolha::backdrop { background: rgb(22 24 29 / 0.7); }
-    .escolha .caixa { position: relative; padding: 1.6rem 1.5rem 1.4rem; }
-    .escolha h2 { margin: 0 2rem 0.4rem 0; font-size: 1.45rem; line-height: 1.2; letter-spacing: -0.02em; }
-    .escolha p { margin: 0 0 1rem; color: var(--tinta-2); line-height: 1.45; }
-    .escolha .opcoes { display: grid; gap: 0.7rem; }
-    .escolha .placa { width: 100%; }
-    .escolha .secundaria { flex-direction: column; background: var(--branco); color: var(--tinta); border: 2px solid var(--tinta); cursor: pointer; }
-    .escolha .secundaria:hover { background: var(--papel); }
-    .escolha .secundaria small { display: block; font-weight: 400; font-size: 0.9rem; margin-top: 0.2rem; }
-    .escolha button.placa { cursor: pointer; }
-    .escolha label { display: block; font-weight: 700; margin-bottom: 0.35rem; }
-    .escolha input[type=email] { width: 100%; font: inherit; font-size: 1.1rem; padding: 0.75rem 0.8rem; border: 2px solid var(--linha); border-radius: var(--raio); margin-bottom: 0.8rem; }
-    .escolha input[type=email]:focus { outline: 3px solid var(--azul); outline-offset: 1px; border-color: var(--azul); }
-    .escolha .msg { min-height: 1.4em; margin: 0 0 0.8rem; font-weight: 700; }
-    .escolha .msg.erro { color: var(--falha); }
-    .escolha .msg.ok { color: var(--verde-faixa); }
-    .escolha .fechar { position: absolute; top: 0.6rem; right: 0.6rem; width: 2.4rem; height: 2.4rem; border: 0; background: none; font-size: 1.6rem; line-height: 1; cursor: pointer; color: var(--tinta-2); }
-    .escolha .voltar { margin-top: 0.8rem; border: 0; background: none; color: var(--azul-escuro); font: inherit; text-decoration: underline; cursor: pointer; padding: 0; }
-    .escolha [hidden] { display: none !important; }
-      .encerrada { padding-block: clamp(3rem, 9vw, 6rem); min-height: 55vh; }
-    .encerrada h1 { font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1.05; letter-spacing: -0.03em; margin: 0.4rem 0 1.4rem; max-width: 18ch; }
-    .encerrada p { font-size: 1.15rem; }
-    .encerrada .produto { color: var(--tinta-2); }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOC | Formação em Infraestrutura e Redes · TI Ninja</title>
+<meta name="description" content="Monte a rede de uma empresa no seu computador com Eduardo Honorato. Confira a ementa do NOC e experimente o TI Ninja Labs.">
+<meta property="og:image" content="https://tininja.net/assets/img/og-tininja.jpg">
+<link rel="canonical" href="https://tininja.net/noc/">
+<link rel="icon" href="/assets/img/marca.svg">
+<link rel="stylesheet" href="/assets/css/lab.css">
+<link rel="preload" as="font" href="/assets/fonts/geist.ttf" crossorigin>
+<script defer src="/assets/js/labs.js" data-trilhas="#ementa"></script>
+<style>
+@font-face{font-family:Geist;src:url(/assets/fonts/geist.ttf);font-display:swap}
+*{box-sizing:border-box}
+:root{--ink:#101b2b;--hot:#ffa435;--line:#d7e1ec}
+body{margin:0;font:18px/1.55 Geist,Arial,sans-serif;color:var(--ink);overflow-wrap:anywhere}
+a{color:#145185;text-underline-offset:4px}
+.wrap{width:min(1140px,88%);margin:auto}
+.dark{background:#070809;color:white}
+header,footer{font-size:15px}
+header{border-bottom:1px solid #ffffff29}
+.row,.actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.row{justify-content:space-between;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-1px}
+.dark a{color:inherit}
+header a{text-decoration:none}
+header a:hover{text-decoration:underline}
+.hero{position:relative;isolation:isolate;background:#000;overflow:hidden}
+.hero img{position:absolute;right:0;top:0;height:100%;width:62%;object-fit:cover;object-position:right center;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 50%)}
+.hero .wrap{padding-block:clamp(62px,7vw,118px)}
+.hero p{max-width:535px;font-size:clamp(18px,1.5vw,21px);color:#dfdfe3;margin:22px 0 32px}
+h1,h2,h3,p,blockquote{margin:0 0 20px}
+h1,h2{letter-spacing:-.05em;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(48px,5vw,76px);max-width:10.4em}
+h2{font-size:clamp(34px,3.6vw,54px)}
+em{font-style:normal;color:var(--hot)}
+.tag,summary span{font:700 14px/1.5 Consolas,monospace;letter-spacing:.09em;text-transform:uppercase;color:#225884}
+.tag{display:block;margin-bottom:18px}
+.dark .tag{color:var(--hot)}
+a.btn{display:inline-flex;justify-content:center;align-items:center;gap:16px;font-size:17px;line-height:1.35;font-weight:750;color:#131719;background:var(--hot);padding:16px 23px;border-radius:9px;text-decoration:none}
+a.btn:hover{background:#ffc26b}
+.actions a:not(.btn){font-weight:600;font-size:16px}
+section.wrap,.band{padding-block:clamp(50px,6vw,90px)}
+.split{display:grid;grid-template-columns:1fr 1.1fr;gap:6%;align-items:center}
+.split img{display:block;width:100%;border-radius:15px}
+#labs img{box-shadow:0 14px 55px #15386226;border:1px solid var(--line)}
+.paper{background:#f2f6fb}
+.narrow{max-width:890px}
+details{background:white;border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:0 24px}
+details[open]{padding-bottom:14px}
+summary{font-size:20px;display:flex;align-items:center;gap:18px;cursor:pointer;list-style:none;font-weight:680;padding:20px 0;line-height:1.3}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:26px/1 Geist,sans-serif;margin-left:auto;color:#225884}
+summary:hover{color:#225884}
+details[open] summary:after{content:"−"}
+details[open] summary{border-bottom:1px solid var(--line);margin-bottom:18px}
+details p,li{font-size:17px;color:#324862}
+li{margin-bottom:8px}
+ul,ol{padding-left:1.4em}
+#ementa .btn{margin-top:20px}
+#eduardo{grid-template-columns: .7fr 1.3fr}
+blockquote{font-size:20px;border-left:3px solid var(--hot);padding-left:19px}
+cite{display:block;font-size:15px;margin-top:10px;font-style:normal}
+#oferta{background:#101d30}
+#oferta p{color:#e0e7f2}
+#oferta .actions{margin-top:24px}
+[hidden]{display:none!important}
+footer{padding-block:20px}
+@media(max-width:950px){
+.hero img{opacity:.65;width:70%}
+.hero p{max-width:54%}
+.split{grid-template-columns:1fr;gap:32px}
+#eduardo{grid-template-columns:1fr}
+#eduardo img{width:min(65%,300px)}
+}
+@media(max-width:720px){
+.wrap{width:89%}
+header nav a:first-child{display:none}header nav.actions{gap:12px}header nav.actions a:not(.btn){font-size:14px}
+.hero .wrap{padding:40px 0 20px}
+.hero img{position:relative;width:100%;height:210px;opacity:1;mask-image:linear-gradient(transparent,black 30%);object-position:right 45%}
+.hero p{max-width:none;margin:16px 0 24px}
+h1{font-size:clamp(36px,10vw,51px)}
+.tag{font-size:12px}
+.actions{gap:18px}
+.actions a.btn{width:100%}
+.hero .actions{justify-content:center}
+details{padding:0 15px}
+summary{gap:10px;font-size:17px}
+summary span{font-size:12px}
+.row{gap:14px}
+}
+</style>
 </head>
 <body>
-  <header class="topo">
-    <div class="miolo">
-      <span class="marca">
-        <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-          <rect x="22" y="3" width="20" height="9" rx="2.5" fill="#16181D"/>
-          <rect x="5" y="9" width="54" height="52" rx="11" fill="#16181D"/>
-          <rect x="11" y="24" width="42" height="16" rx="3.5" fill="#FFFFFF"/>
-          <rect x="13.5" y="26.5" width="3.6" height="11" rx="1" fill="#F07F1A"/><rect x="13.5" y="29" width="3.6" height="2" fill="#FFFFFF"/><rect x="13.5" y="33.5" width="3.6" height="2" fill="#FFFFFF"/>
-          <rect x="18.3" y="26.5" width="3.6" height="11" rx="1" fill="#F07F1A"/>
-          <rect x="23.1" y="26.5" width="3.6" height="11" rx="1" fill="#2BA84A"/><rect x="23.1" y="29" width="3.6" height="2" fill="#FFFFFF"/><rect x="23.1" y="33.5" width="3.6" height="2" fill="#FFFFFF"/>
-          <rect x="27.9" y="26.5" width="3.6" height="11" rx="1" fill="#2B6CD9"/>
-          <rect x="32.7" y="26.5" width="3.6" height="11" rx="1" fill="#2B6CD9"/><rect x="32.7" y="29" width="3.6" height="2" fill="#FFFFFF"/><rect x="32.7" y="33.5" width="3.6" height="2" fill="#FFFFFF"/>
-          <rect x="37.5" y="26.5" width="3.6" height="11" rx="1" fill="#2BA84A"/>
-          <rect x="42.3" y="26.5" width="3.6" height="11" rx="1" fill="#7A4A26"/><rect x="42.3" y="29" width="3.6" height="2" fill="#FFFFFF"/><rect x="42.3" y="33.5" width="3.6" height="2" fill="#FFFFFF"/>
-          <rect x="47.1" y="26.5" width="3.6" height="11" rx="1" fill="#7A4A26"/>
-        </svg>
-        TI Ninja
-      </span>
-    </div>
-  </header>
-  <main id="conteudo">
-    <section class="encerrada">
-      <div class="miolo">
-        <p class="produto"><b>NOC</b> Ninja Official Curriculum</p>
-        <h1>As inscrições da Turma 1 do NOC estão encerradas.</h1>
-        <p>Elas fecharam na terça, 01/12, às 23h59. Obrigado a quem assistiu à aula de 26/11 e a quem entrou na turma.</p>
-        <p>Se você comprou, o acesso chega pelo e-mail que você usou na Hotmart. Alguma dúvida, escreva para <a href="mailto:contato@tininja.net">contato@tininja.net</a>.</p>
-        <p>O conteúdo gratuito continua no <a href="/">site</a> e no <a href="https://www.youtube.com/@tininjaconsult" rel="noopener">canal do YouTube</a>.</p>
-      </div>
-    </section>
-  </main>
-  <footer class="rodape">
-    <div class="miolo">
-      <p><a href="/politica-de-privacidade/">Política de Privacidade</a></p>
-      <p>DIGITAL RAPIDO COMERCIO E SERVICOS LTDA, CNPJ 10.491.185/0001-38. <a href="mailto:contato@tininja.net">contato@tininja.net</a></p>
-      <p>© 2026 TI Ninja</p>
-    </div>
-  </footer>
-</body>
-</html>
+<header class="dark"><div class="wrap row">
+<a class="brand" href="/"><img width="36" height="36" src="/assets/img/marca-clara.svg" alt="">TI Ninja</a>
+<nav class="actions"><a href="#labs">Experimentar o Labs</a><a href="#ementa">Ementa</a><a href="#oferta">Inscrição</a></nav>
+</div></header>
+<main>
+<section class="hero dark">
+<div class="wrap">
+<span class="tag">NOC &nbsp; / &nbsp; Ninja Official Curriculum</span>
+<h1>Monte a rede de uma empresa <em>no seu computador.</em></h1>
+<p>Quer sair do suporte e trabalhar como analista de infraestrutura? No NOC, você monta o ambiente do escritório e aprende a investigar o que acontece quando alguma coisa para de funcionar.</p>
+<div class="actions"><a class="btn" href="#ementa">Ver a ementa completa ↓</a><a href="#oferta" data-label>Ver formas de pagamento</a></div>
+</div>
+<img fetchpriority="high" src="/assets/img/rede.webp" alt="">
+</section>
+<section class="wrap split" id="labs">
+<div><span class="tag">TI Ninja Labs · Teste grátis</span>
+<h2>O visitante entrou no Wi-Fi. Ele consegue acessar o financeiro?</h2>
+<p>Se ele consegue acessar o sistema da empresa, vale conferir qual regra do firewall deixou o tráfego passar. Ajuste a regra e refaça o teste. O visitante ainda navega? O financeiro ficou protegido? A equipe continua trabalhando?</p>
+<p>É assim que eu ensino no NOC. O resultado de um teste ajuda você a escolher o próximo.</p>
+<a class="btn" href="https://labs.tininja.net/visitantes" target="_blank" rel="noopener">Resolver o desafio do Wi-Fi ↗</a></div>
+<div><a href="#simulador"><img src="/assets/img/labs-aula.webp" width="1440" style="height:auto" alt="Abrir a prática de comunicação local no TI Ninja Labs"></a>
+<p style="margin:16px 0 0;font-size:16px">Começando em redes? <a href="#simulador">Faça um ping no simulador</a> e acompanhe o caminho do pacote sem instalar nada.</p></div>
+</section>
+<section class="paper band" id="ementa"><div class="wrap narrow">
+<span class="tag">Formação em infraestrutura e redes</span>
+<h2>O que você vai aprender no NOC</h2>
+<p>Você começa pela bancada, põe os serviços da empresa no ar e, no fim, testa se consegue recuperá-los depois de uma falha.</p>
+<p>Abra cada módulo para ver as aulas. A liberação é gradual e ainda há aulas em produção em Hyper-V, backup e Linux.</p>
+<details>
+  <summary><span>00</span> Método TI Ninja</summary>
+  <p>Na aula inaugural, você conhece a formação. Depois, aprende a guardar os registros que ajudam a descobrir por que uma configuração falhou e a decidir o que testar em seguida.</p>
+  <ul>
+    <li>01 · Boas-vindas, o mapa do curso e quem o mercado procura</li>
+    <li>02 · A minha história, e por que ela é o método</li>
+    <li>03A · A postura do resolvedor · o erro é o mapa</li>
+    <li>03B · Logs, similaridade e mentalidade</li>
+    <li>04 · Como usar documentação oficial</li>
+    <li>05A · Pesquisa técnica e o inglês como vantagem</li>
+    <li>05B · O papel correto da IA na pesquisa técnica</li>
+    <li>06A · Ferramenta que você nunca viu · o protocolo</li>
+    <li>06B · Ferramenta que você nunca viu · o método em ação</li>
+    <li>07 · O laboratório como hábito</li>
+  </ul>
+</details>
+<details>
+  <summary><span>01</span> Redes e TCP/IP</summary>
+  <p>A máquina abre um site pelo IP, mas dá erro quando você digita o nome. Como descobrir qual resposta o DNS devolveu?</p>
+  <ul>
+    <li>00A · Laboratório no VirtualBox · preparar o PC e instalar</li>
+    <li>00B · Laboratório no VirtualBox · criar e instalar as máquinas</li>
+    <li>00C · Laboratório no VirtualBox · configurar e validar a bancada</li>
+    <li>01 · O que é uma rede</li>
+    <li>02 · Endereçamento IP</li>
+    <li>03A · Máscara de sub-rede · o prefixo e os limites</li>
+    <li>03B · Máscara de sub-rede · quando está errada</li>
+    <li>04 · Gateway · a porta de saída da rede</li>
+    <li>05A · DNS · de nome para endereço</li>
+    <li>05B · nslookup · interrogando o DNS</li>
+    <li>05C1 · Registros DNS · A, AAAA, CNAME e PTR</li>
+    <li>05C2 · Registros DNS · MX, TXT, NS, SOA e SRV</li>
+    <li>06 · DHCP · quem distribui os endereços</li>
+    <li>07 · Ferramentas de diagnóstico</li>
+    <li>08 · Resolvendo o caso</li>
+  </ul>
+</details>
+<details>
+  <summary><span>02</span> Virtualização</summary>
+  <p>Você vai dividir os recursos de um servidor entre três máquinas virtuais e justificar quanto cada uma precisa.</p>
+  <ul>
+    <li>01 · O que é virtualização · e por que o servidor do seu cliente parece desperdiçar dinheiro</li>
+    <li>02A · Hipervisor, Tipo 1 e Tipo 2 · o que muda na arquitetura</li>
+    <li>02B · Escolher a plataforma · gestão, alternativas e licença</li>
+    <li>03A · VMs na prática · o que você entrega a cada máquina (CPU, memória e disco)</li>
+    <li>03B · VMs na prática · ponto de retorno ou cópia independente?</li>
+    <li>04 · Containers vs VMs · o que você precisa saber sem se perder</li>
+    <li>05 · Resolvendo o caso · o servidor que virou três</li>
+  </ul>
+</details>
+<details>
+  <summary><span>03</span> Infraestrutura e servidores</summary>
+  <p>Um servidor falhou e a empresa perdeu os dados. O que você mudaria na próxima instalação?</p>
+  <ul>
+    <li>01 · O servidor que perdeu tudo</li>
+    <li>02 · Hardware de servidor · comprovar antes de recomendar</li>
+    <li>03 · Storage · DAS, NAS e SAN</li>
+    <li>04 · RAID · capacidade, falha e reconstrução</li>
+    <li>05 · Dimensionamento · de onde saiu cada número</li>
+    <li>06 · Resolvendo o caso · entregar infraestrutura e recuperação</li>
+  </ul>
+</details>
+<details>
+  <summary><span>04</span> Hyper-V</summary>
+  <p>Você vai montar os caminhos de rede entre as máquinas virtuais e testar quem consegue se comunicar com quem. Este módulo está em produção.</p>
+  <ul>
+    <li>00 · Hyper-V no Windows 11</li>
+    <li>01 · Instalação do Hyper-V no servidor</li>
+    <li>02 · Switches virtuais e caminhos da rede</li>
+    <li>03A · Planejamento e criação dos servidores virtuais</li>
+    <li>03B · Criação da máquina cliente com Windows 11</li>
+    <li>04 · Checkpoints e limites da recuperação</li>
+    <li>05 · Gerenciamento pelo Windows Admin Center</li>
+    <li>06 · Resolução do caso e apresentação da entrega</li>
+  </ul>
+</details>
+<details>
+  <summary><span>05</span> Firewall com OPNsense</summary>
+  <p>Depois de configurar o acesso remoto, você revoga um perfil e testa se ele ainda consegue entrar na rede do escritório.</p>
+  <ul>
+    <li>01 · Escolha consciente e transição do pfSense</li>
+    <li>02 · Instalação, interfaces e estado base</li>
+    <li>03 · Regras, aliases e estados rastreáveis</li>
+    <li>04A · NAT de destino</li>
+    <li>04B · NAT de origem (Source NAT)</li>
+    <li>05 · Zonas, VLANs e serviços limitados</li>
+    <li>06A · OpenVPN, identidade e instância</li>
+    <li>06B · OpenVPN, acesso e revogação</li>
+    <li>07 · Entrega e revisão da política do escritório</li>
+  </ul>
+</details>
+<details>
+  <summary><span>06</span> Windows Server e Active Directory</summary>
+  <p>Uma política chegou a parte da equipe. Como descobrir por que ela ficou de fora das outras máquinas?</p>
+  <ul>
+    <li>01 · Active Directory, a cola que une o ambiente</li>
+    <li>02 · AD DS e promoção do Domain Controller</li>
+    <li>03 · Usuários e grupos · identidade e função</li>
+    <li>04 · AGDLP na prática · grupos e permissões</li>
+    <li>05 · OUs · organização, escopo e delegação</li>
+    <li>06A · GPOs · configuração que chega ao destino</li>
+    <li>06B · Group Policy Preferences · unidades de rede</li>
+    <li>07 · DNS integrado ao AD · encontrar antes de autenticar</li>
+    <li>08 · Segundo DC, replicação e funções FSMO</li>
+    <li>09 · Segurança básica do AD · contas, políticas e Windows LAPS</li>
+    <li>10 · Diagnóstico do AD · achar a causa antes de agir</li>
+    <li>11 · Resolvendo o caso · entrega com evidências</li>
+  </ul>
+</details>
+<details>
+  <summary><span>07</span> File Server e DFS</summary>
+  <p>Você configura as pastas da empresa e testa os acessos com usuários de setores diferentes. Depois, recupera uma versão anterior de um arquivo.</p>
+  <ul>
+    <li>01 · O servidor de arquivos que o cliente merece</li>
+    <li>02 · Instalando o File Server e criando compartilhamentos</li>
+    <li>03 · Permissões NTFS versus Share</li>
+    <li>04 · Integrando NTFS com AGDLP</li>
+    <li>05 · DFS Namespace · um caminho de negócio estável</li>
+    <li>06 · Shadow Copies e recuperação</li>
+    <li>07 · Resolvendo o caso · entrega do File Server</li>
+  </ul>
+</details>
+<details>
+  <summary><span>08</span> Backup com Veeam</summary>
+  <p>Se alguém apagar uma planilha, como recuperar só aquele arquivo? A primeira aula já está disponível. As aulas 02 a 06 estão em produção.</p>
+  <ul>
+    <li>01 · A estratégia 3-2-1, pensar recuperação antes da ferramenta</li>
+    <li>02 · Instalação do Veeam Community Edition</li>
+    <li>03 · Criação da primeira tarefa de backup</li>
+    <li>04 · Restauração da máquina virtual inteira ou de um arquivo</li>
+    <li>05 · Retenção e verificação das cópias</li>
+    <li>06 · Resolução do caso e teste de recuperação</li>
+  </ul>
+</details>
+<details>
+  <summary><span>09</span> Backup por tipo de serviço (workload)</summary>
+  <p>Você monta um plano de recuperação para cada serviço da empresa. A primeira aula já está disponível. As aulas 02 a 06 estão em produção.</p>
+  <ul>
+    <li>01 · Tipos de backup e deduplicação</li>
+    <li>02 · Backup de controlador de domínio</li>
+    <li>03 · Backup de servidor de arquivos</li>
+    <li>04 · Backup de banco · SQL Server e recuperação no tempo</li>
+    <li>05 · Backup de aplicações e ERPs</li>
+    <li>06 · Resolvendo o caso · estratégia completa por workload</li>
+    <li>Encerramento da formação</li>
+  </ul>
+</details>
+<details>
+  <summary><span>Extra</span> Introdução à nuvem</summary>
+  <p>Como a rede que você montou se conecta à nuvem? Este capítulo dá uma visão geral dos serviços da Microsoft.</p>
+  <ul>
+    <li>Identidade com o Microsoft Entra ID</li>
+    <li>Microsoft 365 e a rede da empresa</li>
+    <li>Infraestrutura no Azure</li>
+  </ul>
+</details>
+<details>
+  <summary><span>Bônus</span> Firewall com pfSense</summary>
+  <p>Você monta a bancada com pfSense, configura as regras do escritório e confere o resultado no simulador do TI Ninja Labs.</p>
+  <ul>
+    <li>00 · Bancada no Hyper-V</li>
+    <li>00A · Ubuntu Server</li>
+    <li>00B · Windows 11 e provas</li>
+    <li>01 · Escolha do pfSense · CE, Plus e versão</li>
+    <li>02 · Instalação e estado base</li>
+    <li>03 · Regras, aliases e estados</li>
+    <li>04A · NAT de destino (Port Forward)</li>
+    <li>04B · NAT de origem (Outbound)</li>
+    <li>05 · Zonas, VLANs e serviços</li>
+    <li>06A · OpenVPN · identidade e servidor</li>
+    <li>06B · OpenVPN · acesso e revogação</li>
+    <li>07 · Entrega e revisão</li>
+  </ul>
+</details>
+<details>
+  <summary><span>Bônus</span> Proxmox na Prática</summary>
+  <p>Você instala o Proxmox VE, cria uma máquina virtual com Windows Server e mede o consumo de recursos antes de ajustar a configuração.</p>
+  <ul>
+    <li>01 · Boas-vindas · o que você vai construir</li>
+    <li>02 · Preparar o PC e a VM do Proxmox no VirtualBox</li>
+    <li>03 · Instalar o Proxmox VE 9 passo a passo</li>
+    <li>04 · Primeiro acesso · certificado, assinatura e repositório</li>
+    <li>05 · Criar VM · Geral, SO e Sistema</li>
+    <li>06 · Disco · barramento, cache, discard, IO thread e SSD</li>
+    <li>07 · CPU · soquetes, núcleos, tipo, limite e peso</li>
+    <li>08 · Memória · fixa ou balão, mínimo e a memória do host</li>
+    <li>09 · Rede · VirtIO, bridge vmbr0, VLAN e firewall</li>
+    <li>10 · Dimensionar certo · começar pequeno, medir e ajustar</li>
+    <li>11 · Windows Server 2025 · preparar as ISOs e a VM</li>
+    <li>12 · Windows Server 2025 · instalar carregando os drivers VirtIO</li>
+    <li>13 · Windows Server 2025 · drivers, agente e os 4 GB medidos</li>
+    <li>14 · Container LXC · quando usar no lugar de uma VM</li>
+    <li>15 · Snapshot e backup · duas coisas diferentes</li>
+    <li>16 · ProxMenux · o que é e como instalar com segurança</li>
+    <li>17 · Tour do ProxMenux e checklist da VM ideal</li>
+  </ul>
+</details>
+<details>
+  <summary><span>Bônus</span> Linux essencial</summary>
+  <p>Você vai investigar falhas de serviço no Ubuntu usando os registros do sistema. Este bônus está em produção.</p>
+  <ul>
+    <li>01 · Instalação do Ubuntu e verificação do estado da máquina</li>
+    <li>02 · Sistema de arquivos e permissões</li>
+    <li>03 · SSH com chave</li>
+    <li>04 · Serviços com systemd</li>
+    <li>05 · Logs e investigação de falhas</li>
+    <li>06 · UFW e diagnóstico de rede</li>
+  </ul>
+</details>
+<details>
+  <summary><span>Bônus</span> Ferramentas e materiais de apoio</summary>
+  <p>Na primeira visita a um cliente, o que você precisa levantar para poder propor melhorias? O checklist ajuda a organizar a visita e preparar o relatório.</p>
+  <ul>
+    <li>Checklist Técnico de Novo Cliente com relatório em PDF</li>
+    <li>Ninja Bot, assistente individual de IA no Telegram</li>
+    <li>Encontro ao vivo sobre o uso de agentes de IA no trabalho</li>
+    <li>Guias para preparar o computador e resolver problemas na bancada</li>
+    <li>Modelos editáveis, fichas de teste e checklists de implantação</li>
+    <li>Scripts de Active Directory e servidor de arquivos</li>
+  </ul>
+</details>
+
+<a class="btn" href="#oferta">Ver condições de inscrição ↓</a>
+</div></section>
+<section class="wrap split" id="eduardo">
+<img loading="lazy" src="/assets/img/eduardo-redes.webp" alt="Eduardo Honorato">
+<div><span class="tag">Seu professor</span>
+<h2>Eu sou o Eduardo Honorato.</h2>
+<p>Comecei no suporte, trabalhei numa multinacional e hoje cuido da TI de empresas com meu próprio negócio em Campinas. Dos meus 30 anos em TI, passei 27 trabalhando com infraestrutura e redes.</p>
+<p>Quando você precisa explicar uma falha ao gerente ou a um cliente, ajuda muito ter o registro do que testou. Por isso, durante a formação, eu peço que você documente o que encontrou e mostre como verificou a solução.</p>
+<blockquote>“Comecei a entender fluxo de informações e diagnóstico com seus conteúdos.”<cite>Comentário na aula gratuita de diagnóstico de redes</cite></blockquote></div>
+</section>
+<section class="band dark" id="oferta"><div class="wrap narrow">
+<span class="tag">NOC · Formação completa</span>
+<div id="aberta" hidden>
+<h2><em>12x de R$ 168,80</em><br>no boleto ou no Pix</h2>
+<p>As inscrições desta turma terminam na sexta-feira, 18 de dezembro de 2026, às 20h, no horário de Brasília.</p>
+<p>Você parcela uma única compra em 12 prestações mensais iguais, com juros de 4,99% ao mês. O total parcelado é de R$ 2.025,60. À vista, o valor é de R$ 1.497,00. Sem renovação automática.</p>
+<p>Você tem 15 dias de garantia para pedir o reembolso pela Hotmart.</p>
+<div class="actions">
+<a class="btn" data-tipo="parc" href="https://pay.hotmart.com/M108602146Y?off=nvdslvey">Parcelar no boleto ou no Pix ↗</a>
+<a data-tipo="vista" href="https://pay.hotmart.com/M108602146Y?off=cqx5ihz6">Fazer inscrição à vista ↗</a>
+</div></div>
+<div id="fechada" hidden><h2>Inscrições encerradas para esta turma</h2><p>Você ainda pode consultar a ementa e experimentar o TI Ninja Labs.</p><a class="btn" href="/lp/trilhas/">Conhecer as trilhas disponíveis</a></div>
+<noscript>Ative o JavaScript para conferir a disponibilidade da turma ou escreva para contato@tininja.net.</noscript>
+</div></section>
+<section class="wrap narrow">
+<h2>Dúvidas sobre a formação</h2>
+<details><summary>Qual é a diferença entre as trilhas e o NOC?</summary><p>Nas <a href="/lp/trilhas/">trilhas individuais</a>, você pode estudar fundamentos de rede ou combinar redes com um firewall. No NOC, você trabalha com OPNsense, recebe o curso de pfSense como bônus e avança para servidores, domínio, arquivos e recuperação de backups.</p></details>
+<details><summary>Preciso ter um servidor em casa?</summary><p>Você pode montar a bancada com máquinas virtuais no computador. Para acompanhar o laboratório de firewall, prepare um PC com Windows 11 Pro ou Enterprise, virtualização ativa, Hyper-V e recursos para rodar cinco máquinas virtuais. A estação virtual com Windows 11 Pro requer licença. Já os desafios do Labs rodam no navegador.</p></details>
+<details><summary>Como tiro dúvidas com o Eduardo?</summary><p>Nos encontros ao vivo quinzenais, às 20h, você pode levar as dúvidas da bancada. Guarde o resultado dos testes para mostrar em que ponto o comportamento foi diferente do esperado.</p></details>
+<details><summary>Como entro nas aulas?</summary><p>Depois da aprovação do pagamento, use o e-mail da compra na <a href="https://alunos.tininja.net/">área do aluno</a>. O <a href="/lp/comece-por-aqui/">guia de primeiros passos</a> mostra onde encontrar as aulas disponíveis e as ferramentas da sua matrícula.</p></details>
+</section></main>
+<footer class="dark"><div class="wrap row"><b>TI Ninja</b><a href="mailto:contato@tininja.net">contato@tininja.net</a><a href="/politica-de-privacidade/">Privacidade</a><a href="https://alunos.tininja.net/">Área do aluno</a></div></footer>
+<script src="/assets/js/vendas.js"></script>
+<script>
+const prazo = Date.parse('2026-12-18T20:00:00-03:00');
+function atualizarOferta(){
+  const encerrou = Date.now() >= prazo;
+  document.getElementById('aberta').hidden = encerrou;
+  document.getElementById('fechada').hidden = !encerrou;
+  if(encerrou) document.querySelector('[data-label]').textContent='Inscrições encerradas';
+}
+atualizarOferta();
+window.addEventListener('pageshow', atualizarOferta);
+document.addEventListener('visibilitychange', atualizarOferta);
+if(Date.now()<prazo) setTimeout(atualizarOferta, prazo-Date.now()+50);
+for(const link of document.querySelectorAll('[data-tipo]')){
+  const url = new URL(link.href);
+  const q = url.searchParams;
+  if(q.get('utm_source')==='egoi' && q.get('utm_content')==='encerramento'){
+    q.set('src','egoi');
+    q.set('sck','noc-dez-encerramento-'+link.dataset.tipo);
+    link.href=url.href;
+  }
+  link.addEventListener('click',e=>{if(Date.now()>=prazo){e.preventDefault();atualizarOferta()}});
+}
+</script></body></html>
