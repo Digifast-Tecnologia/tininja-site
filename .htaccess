@@ -32,7 +32,7 @@
   RewriteRule ^fundadora(/.*)?$ https://tininja.net/lp/trilhas/ [R=302,L]
 
   # Só as páginas de venda. Manter as confirmações de compra e os materiais da aula.
-  RewriteRule ^(aula|noc|lp/fundamentos-de-rede)(/index\.html|/)?$ https://tininja.net/lp/trilhas/ [R=302,L]
+  RewriteRule ^(aula|lp/fundamentos-de-rede)(/index\.html|/)?$ https://tininja.net/lp/trilhas/ [R=302,L]
 </IfModule>
 
 <IfModule mod_headers.c>
