@@ -10,7 +10,7 @@
 <link rel="icon" href="/assets/img/marca.svg">
 <link rel="stylesheet" href="/assets/css/lab.css">
 <link rel="preload" as="font" href="/assets/fonts/geist.ttf" crossorigin>
-<script defer src="/assets/js/labs.js" data-trilhas="#ementa"></script>
+
 <style>
 @font-face{font-family:Geist;src:url(/assets/fonts/geist.ttf);font-display:swap}
 *{box-sizing:border-box}
@@ -91,12 +91,31 @@ summary{gap:10px;font-size:17px}
 summary span{font-size:12px}
 .row{gap:14px}
 }
+
+#bancada{padding-bottom:0}
+#bancada p{max-width:740px}
+#pratica{position:relative;inset:auto;width:100%;height:780px;border-radius:15px;margin-top:24px;box-shadow:0 8px 32px #101d3017;border:1px solid var(--line)}
+#pratica:modal{position:fixed;inset:0;margin:auto;height:100dvh;max-height:100dvh;border-radius:0;border:none}
+#pratica:not(:modal) button{display:none}
+#pratica:modal button{z-index:1}
+#bancada button.btn{background:#101d30;color:white;padding:15px 21px;border:0;border-radius:9px;font:650 16px Geist,Arial;cursor:pointer}
+#bancada button.btn:hover{background:#25466d}
+#vista{display:none}
+#labs{grid-template-columns:1fr 1fr}
+#labs img{border:none;box-shadow:none}
+#prazo{color:var(--hot);font-size:16px;font-weight:600;margin:24px 0 0}
+@media(max-width:950px){
+#vista{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:20px 0 0}
+#vista img{width:100%;display:block}
+#labs{grid-template-columns:1fr}
+#labs img{max-width:400px;margin:auto}
+}
 </style>
 </head>
 <body>
 <header class="dark"><div class="wrap row">
 <a class="brand" href="/"><img width="36" height="36" src="/assets/img/marca-clara.svg" alt="">TI Ninja</a>
-<nav class="actions"><a href="#labs">Experimentar o Labs</a><a href="#ementa">Ementa</a><a href="#oferta">Inscrição</a></nav>
+<nav class="actions"><a href="#bancada">Experimentar o Labs</a><a href="#ementa">Ementa</a><a href="#oferta">Inscrição</a></nav>
 </div></header>
 <main>
 <section class="hero dark">
@@ -104,18 +123,30 @@ summary span{font-size:12px}
 <span class="tag">NOC &nbsp; / &nbsp; Ninja Official Curriculum</span>
 <h1>Monte a rede de uma empresa <em>no seu computador.</em></h1>
 <p>Quer sair do suporte e trabalhar como analista de infraestrutura? No NOC, você monta o ambiente do escritório e aprende a investigar o que acontece quando alguma coisa para de funcionar.</p>
-<div class="actions"><a class="btn" href="#ementa">Ver a ementa completa ↓</a><a href="#oferta" data-label>Ver formas de pagamento</a></div>
+<div class="actions"><a class="btn" href="#ementa">Ver a ementa completa ↓</a><a href="#oferta" data-label>Ver formas de pagamento</a></div><p id="prazo" hidden>Até segunda, 21/12, às 20h de Brasília · Boleto ou Pix parcelado</p>
 </div>
 <img fetchpriority="high" src="/assets/img/rede.webp" alt="">
 </section>
+<section class="wrap" id="bancada">
+<span class="tag">TI Ninja Labs · Prática 01 de redes</span>
+<h2>O ping volta pelo gateway?</h2>
+<p>A estação e o servidor estão na mesma rede. Antes de mandar o primeiro pacote, tente prever por onde a resposta vai passar.</p>
+<p>No simulador, clique em <strong>Executar teste</strong> e escolha o caminho. Acompanhe os pacotes e procure a resposta do servidor. Depois, use <strong>Testar filial</strong>. Por que o caminho mudou?</p>
+<div class="actions"><button type="button" class="btn" data-abrir>Abrir simulador em tela cheia</button><span>Grátis, sem cadastro</span></div>
+<button type="button" id="vista" data-abrir aria-label="Abrir prática de comunicação local"><img src="/assets/img/labs-aula.webp" alt="Tela da prática de comunicação local do TI Ninja Labs"></button>
+<dialog id="pratica" class="lab-demo" aria-label="TI Ninja Labs, prática de comunicação local">
+<button type="button" data-close aria-label="Voltar à página do NOC">×</button>
+<iframe title="Simulador do TI Ninja Labs, comunicação local" loading="lazy"></iframe>
+</dialog>
+</section>
 <section class="wrap split" id="labs">
-<div><span class="tag">TI Ninja Labs · Teste grátis</span>
+<div><span class="tag">Desafio de firewall · OPNsense</span>
 <h2>O visitante entrou no Wi-Fi. Ele consegue acessar o financeiro?</h2>
 <p>Se ele consegue acessar o sistema da empresa, vale conferir qual regra do firewall deixou o tráfego passar. Ajuste a regra e refaça o teste. O visitante ainda navega? O financeiro ficou protegido? A equipe continua trabalhando?</p>
 <p>É assim que eu ensino no NOC. O resultado de um teste ajuda você a escolher o próximo.</p>
 <a class="btn" href="https://labs.tininja.net/visitantes" target="_blank" rel="noopener">Resolver o desafio do Wi-Fi ↗</a></div>
-<div><a href="#simulador"><img src="/assets/img/labs-aula.webp" width="1440" style="height:auto" alt="Abrir a prática de comunicação local no TI Ninja Labs"></a>
-<p style="margin:16px 0 0;font-size:16px">Começando em redes? <a href="#simulador">Faça um ping no simulador</a> e acompanhe o caminho do pacote sem instalar nada.</p></div>
+<div><img loading="lazy" src="/assets/img/rede-labs.webp" alt="Estação, switch e servidor interligados">
+<p>Com sua matrícula no NOC, você tem acesso às 12 práticas de redes, às 17 de OPNsense e às 10 de pfSense. No simulador, dá para repetir um teste sem interromper o trabalho de ninguém. Na bancada, você configura suas próprias máquinas virtuais.</p></div>
 </section>
 <section class="paper band" id="ementa"><div class="wrap narrow">
 <span class="tag">Formação em infraestrutura e redes</span>
@@ -358,7 +389,7 @@ summary span{font-size:12px}
 <span class="tag">NOC · Formação completa</span>
 <div id="aberta" hidden>
 <h2><em>12x de R$ 168,80</em><br>no boleto ou no Pix</h2>
-<p>As inscrições desta turma terminam na sexta-feira, 18 de dezembro de 2026, às 20h, no horário de Brasília.</p>
+<p>Prorroguei as inscrições desta turma até segunda-feira, 21 de dezembro de 2026, às 20h, no horário de Brasília.</p>
 <p>Você parcela uma única compra em 12 prestações mensais iguais, com juros de 4,99% ao mês. O total parcelado é de R$ 2.025,60. À vista, o valor é de R$ 1.497,00. Sem renovação automática.</p>
 <p>Você tem 15 dias de garantia para pedir o reembolso pela Hotmart.</p>
 <div class="actions">
@@ -378,10 +409,41 @@ summary span{font-size:12px}
 <footer class="dark"><div class="wrap row"><b>TI Ninja</b><a href="mailto:contato@tininja.net">contato@tininja.net</a><a href="/politica-de-privacidade/">Privacidade</a><a href="https://alunos.tininja.net/">Área do aluno</a></div></footer>
 <script src="/assets/js/vendas.js"></script>
 <script>
-const prazo = Date.parse('2026-12-18T20:00:00-03:00');
+const pratica = document.getElementById('pratica');
+const lab = pratica.querySelector('iframe');
+const amplo = matchMedia('(min-width:951px)');
+function iniciarLab(){
+  if(!lab.hasAttribute('src')) lab.src='/assets/labs.html';
+}
+function ajustarLab(){
+  if(pratica.matches(':modal')) return;
+  if(amplo.matches){
+    iniciarLab();
+    if(!pratica.open) pratica.show();
+  } else if(pratica.open) pratica.close();
+}
+function voltar(){
+  if(pratica.matches(':modal')) pratica.close();
+  ajustarLab();
+}
+function ampliar(){
+  if(pratica.open) pratica.close();
+  iniciarLab();
+  pratica.showModal();
+}
+document.querySelectorAll('[data-abrir]').forEach(el=>el.addEventListener('click',ampliar));
+pratica.querySelector('[data-close]').addEventListener('click',voltar);
+pratica.addEventListener('cancel',e=>{e.preventDefault();voltar()});
+lab.addEventListener('fechar',voltar);
+lab.addEventListener('comparar',()=>{voltar();location.hash='ementa'});
+amplo.addEventListener('change',ajustarLab);
+ajustarLab();
+if(location.hash==='#simulador') ampliar();
+const prazo = Date.parse('2026-12-21T20:00:00-03:00');
 function atualizarOferta(){
   const encerrou = Date.now() >= prazo;
   document.getElementById('aberta').hidden = encerrou;
+  document.getElementById('prazo').hidden = encerrou;
   document.getElementById('fechada').hidden = !encerrou;
   if(encerrou) document.querySelector('[data-label]').textContent='Inscrições encerradas';
 }
