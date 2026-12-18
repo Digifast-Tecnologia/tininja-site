@@ -1,4 +1,4 @@
-html:has(.lab-demo[open]) { overflow: hidden }
+html:has(.lab-demo:modal) { overflow: hidden }
 .lab-demo {
   position: fixed;
   inset: 0;
