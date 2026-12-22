@@ -180,3 +180,18 @@ test("a volta do desafio preserva a origem do site ou vídeo uma única vez na m
   visit(storage, "utm_source=site&utm_medium=home&utm_content=teste").click();
   assert.equal(visit(storage, back).query, back);
 });
+
+test("a ementa lista todas as aulas de cada trilha", () => {
+  const programa = slug => sales.split('id="ementa-' + slug + '"')[1].split(/class="tr-programa"|<\/section>/)[0];
+  const contar = html => html.match(/<li><span>\d\d/g).length;
+  const base = contar(programa("fundamentos"));
+  assert.equal(base, 31);
+  for (const [slug, total] of [["fundamentos", 31], ["opnsense", 45], ["pfsense", 43]]) {
+    const html = programa(slug);
+    assert.equal(slug === "fundamentos" ? base : base + contar(html), total);
+    assert.ok(html.includes("<strong>" + total + " aulas em vídeo</strong>"));
+    assert.ok(sales.includes('href="#ementa-' + slug + '">Ver a ementa das ' + total + " aulas</a>"));
+    for (const [, corpo, n] of html.matchAll(/<details>([\s\S]*?<em>(\d+) aulas[\s\S]*?)<\/details>/g))
+      assert.equal(contar(corpo), Number(n));
+  }
+});
