@@ -1,14 +1,22 @@
 # TI Ninja
 
-Site estático de [tininja.net](https://tininja.net/). HTML, CSS e JavaScript na raiz do repositório. Não há backend nem passo de build.
+O código de [tininja.net](https://tininja.net/) fica em [Digifast-Tecnologia/tininja-site](https://github.com/Digifast-Tecnologia/tininja-site). O site é estático, com HTML, CSS e JavaScript na raiz.
+
+Para atualizar um clone existente, execute na pasta do site
+
+```bash
+git remote set-url origin https://github.com/Digifast-Tecnologia/tininja-site.git
+git fetch origin
+```
 
 ## Como publicar
 
-O workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml) publica no GitHub Pages a partir da branch `main`. Ele copia só o que o visitante precisa (`index.html`, `404.html`, `minha-hora/`, `quanto-cobrar/`, `comandos/`, `artigos/` (sem os arquivos Markdown editoriais), `politica-de-privacidade/`, `ti-ninja-bot/`, `fundadora/`, `calculadora-sub-rede/index.html`, `lp/` se existir, `assets/`, `robots.txt`, `sitemap.xml`, `site.webmanifest`, `CNAME`). `ebook-src/`, `scripts/` e `calculadora-sub-rede/src/` ficam de fora.
+Cada push na `main` inicia dois workflows. Acompanhe as execuções em [Actions](https://github.com/Digifast-Tecnologia/tininja-site/actions).
 
-No repositório: Settings → Pages → Build and deployment → **GitHub Actions**.
+- **Produção** — [Locaweb](.github/workflows/locaweb.yml) verifica o menu e o rodapé, monta `_site/` com o `.htaccess`, versiona os links de CSS e JavaScript e envia os arquivos por FTP para `/public_html/`. As credenciais ficam no ambiente `locaweb`. O Cloudflare encaminha o tráfego de `tininja.net` e `www.tininja.net` para a Locaweb.
+- **Publicação paralela** — [GitHub Pages](.github/workflows/pages.yml) usa o ambiente `github-pages` e inclui o arquivo `CNAME` com `tininja.net`. Esse fluxo não controla o DNS de produção.
 
-O arquivo `CNAME` contém `tininja.net`. Os links canônicos e o Open Graph já usam `https://tininja.net/`. O DNS no provedor do domínio (apontando para o GitHub Pages) continua sendo um passo fora do repositório.
+Os dois workflows também aceitam execução manual. Antes de enviar mudanças, rode `python3 scripts/layout.py --check`. Depois da publicação, confira a página alterada em [tininja.net](https://tininja.net/).
 
 Para ver localmente, na raiz:
 
